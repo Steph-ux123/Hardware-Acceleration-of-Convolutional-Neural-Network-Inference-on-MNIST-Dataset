@@ -65,7 +65,7 @@ static void write_background(vga_ball_color_t *background)
 
 static void write_position(vga_position *pos)
 {
-	int combined = (pos->y << 16) | pos->x & 0xFFFF;
+	int combined = (pos->y << 16) | (pos->x & 0xFFFF);
 	iowrite32(combined, BASIC(dev.virtbase));
 }
 
@@ -97,7 +97,7 @@ static long vga_ball_ioctl(struct file *f, unsigned int cmd, unsigned long arg)
 		if (copy_from_user(&vla, (vga_ball_arg_t *) arg,
 				sizeof(vga_ball_arg_t)))
 			return -EACCES;
-		write_position(&vla.position)
+		write_position(&vla.position);
 		break;
 
 	default:
