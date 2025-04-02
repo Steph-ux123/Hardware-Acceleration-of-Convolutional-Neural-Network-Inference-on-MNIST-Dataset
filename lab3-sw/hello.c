@@ -20,7 +20,7 @@ int vga_ball_fd;
 /* Read and print the background color */
 void print_background_color() {
   vga_ball_arg_t vla;
-  
+
   if (ioctl(vga_ball_fd, VGA_BALL_READ_BACKGROUND, &vla)) {
       perror("ioctl(VGA_BALL_READ_BACKGROUND) failed");
       return;
@@ -38,6 +38,16 @@ void set_background_color(const vga_ball_color_t *c)
       perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
       return;
   }
+}
+
+void set_position(const vga_position *p)
+{
+	vga_ball_arg_t vla;
+	vla.position = *p;
+	if (ioctl(vga_ball_fd, VGA_BALL_WRITE_POSITION, &vla)) {
+		perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
+      return;
+	}
 }
 
 int main()
@@ -75,7 +85,13 @@ int main()
     print_background_color();
     usleep(400000);
   }
-  
+
+  vga_position p;
+  p.x = 0;
+  p.y = 0;
+
+  set_position(&p);
+
   printf("VGA BALL Userspace program terminating\n");
   return 0;
 }

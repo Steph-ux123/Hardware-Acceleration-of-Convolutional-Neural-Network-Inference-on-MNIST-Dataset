@@ -58,12 +58,9 @@ Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_m
 Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
 Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
 Info: Reusing file /homes/user/stud/fall23/iso2107/embedded-lab3/lab3-hw/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
-Info: vga_ball_0_avalon_slave_0_rsp_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "vga_ball_0_avalon_slave_0_rsp_width_adapter"
-Info: Reusing file /homes/user/stud/fall23/iso2107/embedded-lab3/lab3-hw/soc_system/synthesis/submodules/altera_merlin_address_alignment.sv
-Info: Reusing file /homes/user/stud/fall23/iso2107/embedded-lab3/lab3-hw/soc_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
 Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
 Info: border: "hps_io" instantiated altera_interface_generator "border"
 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
-Info: soc_system: Done "soc_system" with 22 modules, 79 files
+Info: soc_system: Done "soc_system" with 21 modules, 78 files
 Info: qsys-generate succeeded.
 Info: Finished: Create HDL design files for synthesis
