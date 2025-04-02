@@ -34,8 +34,8 @@ module vga_ball(input logic        clk,
       ball_x <= 16'd0;
       ball_y <= 16'd0;
      end else if (chipselect && write) begin
-       ball_x <= write_data[15:0];
-       ball_y <= write_data[31:16];
+       ball_x <= writedata[15:0];
+       ball_y <= writedata[31:16];
      end
    end
 
@@ -47,7 +47,7 @@ module vga_ball(input logic        clk,
 	    vcount[9:5] == 5'd3)
 	  {VGA_R, VGA_G, VGA_B} = {8'hff, 8'hff, 8'hff};
 	else 
-	  {VGA_R, VGA_G, VGA_B} =
+	  {VGA_R, VGA_G, VGA_B} 
              {8'hff, 8'h00, 8'h00};
    end
 	       
