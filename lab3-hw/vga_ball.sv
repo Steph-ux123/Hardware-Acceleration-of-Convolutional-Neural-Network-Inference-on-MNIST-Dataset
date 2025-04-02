@@ -6,10 +6,8 @@
  *
  * Register map:
  * 
- * Byte Offset  7 ... 0   Meaning
- *        0    |  Red  |  Red component of background color (0-255)
- *        1    | Green |  Green component
- *        2    | Blue  |  Blue component
+ 31              16 15                0
+| ball_y (16 bits) | ball_x (16 bits) |
  */
 
 module vga_ball(input logic        clk,
