@@ -14,7 +14,7 @@
 
 module vga_ball(input logic        clk,
 	        input logic 	   reset,
-		input logic [7:0]  writedata,
+		input logic [31:0]  writedata,
 		input logic 	   write,
 		input 		   chipselect,
 		input logic [2:0]  address,
@@ -27,21 +27,17 @@ module vga_ball(input logic        clk,
    logic [10:0]	   hcount;
    logic [9:0]     vcount;
 
-   logic [7:0] 	   background_r, background_g, background_b;
+   logic [15:0] 	   ball_x, ball_y;
 	
    vga_counters counters(.clk50(clk), .*);
 
    always_ff @(posedge clk)
      if (reset) begin
-	background_r <= 8'h0;
-	background_g <= 8'h0;
-	background_b <= 8'h80;
+      ball_x <= 16'd0;
+      ball_y <= 16'd0;
      end else if (chipselect && write)
-       case (address)
-	 3'h0 : background_r <= writedata;
-	 3'h1 : background_g <= writedata;
-	 3'h2 : background_b <= writedata;
-       endcase
+       ball_x <= write_data[15:0];
+       ball_y <= write_data[31:16];
 
    always_comb begin
       {VGA_R, VGA_G, VGA_B} = {8'h0, 8'h0, 8'h0};
