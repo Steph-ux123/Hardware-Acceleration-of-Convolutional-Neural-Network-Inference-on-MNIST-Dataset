@@ -39,7 +39,8 @@
 #define BG_RED(x) (x)
 #define BG_GREEN(x) ((x)+1)
 #define BG_BLUE(x) ((x)+2)
-#define BASIC(x) (x)
+#define BALL_X(x) ((x) + 3)
+#define BALL_Y(x) ((x) + 4)
 
 /*
  * Information about our device
@@ -65,8 +66,8 @@ static void write_background(vga_ball_color_t *background)
 
 static void write_position(vga_position *pos)
 {
-	int combined = (pos->y << 16) | (pos->x & 0xFFFF);
-	iowrite32(combined, BASIC(dev.virtbase));
+	iowrite16(pos->x, BALL_X(dev.virtbase));
+	iowrite16(pos->y, BALL_Y(dev.virtbase));
 }
 
 /*

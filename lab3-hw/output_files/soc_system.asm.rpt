@@ -1,5 +1,5 @@
 Assembler report for soc_system
-Tue Apr  1 23:32:28 2025
+Fri Apr  4 18:43:20 2025
 Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 
 
@@ -38,7 +38,7 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Tue Apr  1 23:32:28 2025 ;
+; Assembler Status      ; Successful - Fri Apr  4 18:43:20 2025 ;
 ; Revision Name         ; soc_system                            ;
 ; Top-level Entity Name ; soc_system_top                        ;
 ; Family                ; Cyclone V                             ;
@@ -58,7 +58,7 @@ https://fpgasoftware.intel.com/eula.
 +-----------------------------------------------------------------------------------+
 ; File Name                                                                         ;
 +-----------------------------------------------------------------------------------+
-; /homes/user/stud/fall23/iso2107/embedded-lab3/lab3-hw/output_files/soc_system.sof ;
+; /homes/user/stud/fall23/cje2136/embedded-lab3/lab3-hw/output_files/soc_system.sof ;
 +-----------------------------------------------------------------------------------+
 
 
@@ -78,14 +78,14 @@ https://fpgasoftware.intel.com/eula.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
-    Info: Processing started: Tue Apr  1 23:32:10 2025
+    Info: Processing started: Fri Apr  4 18:43:01 2025
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off soc_system -c soc_system
 Info (115030): Assembler is generating device programming files
 Info (11878): Hard Processor Subsystem configuration has not changed and a Preloader software update is not required
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 809 megabytes
-    Info: Processing ended: Tue Apr  1 23:32:28 2025
-    Info: Elapsed time: 00:00:18
+    Info: Peak virtual memory: 812 megabytes
+    Info: Processing ended: Fri Apr  4 18:43:20 2025
+    Info: Elapsed time: 00:00:19
     Info: Total CPU time (on all processors): 00:00:14
 
 
