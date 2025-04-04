@@ -73,10 +73,11 @@ int main()
   velocity.x = 5;
   velocity.y = 5;
 
-  /*while (1) {
+  while (1) {
 	p.x += velocity.x;
 	p.y += velocity.y;
-  }*/
+	usleep(40000);
+  }
 
   printf("VGA BALL Userspace program terminating\n");
   return 0;
