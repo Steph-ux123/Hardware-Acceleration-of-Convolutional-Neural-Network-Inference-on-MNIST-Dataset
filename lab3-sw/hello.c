@@ -56,20 +56,6 @@ int main()
   int i;
   static const char filename[] = "/dev/vga_ball";
 
-  static const vga_ball_color_t colors[] = {
-    { 0xff, 0x00, 0x00 }, /* Red */
-    { 0x00, 0xff, 0x00 }, /* Green */
-    { 0x00, 0x00, 0xff }, /* Blue */
-    { 0xff, 0xff, 0x00 }, /* Yellow */
-    { 0x00, 0xff, 0xff }, /* Cyan */
-    { 0xff, 0x00, 0xff }, /* Magenta */
-    { 0x80, 0x80, 0x80 }, /* Gray */
-    { 0x00, 0x00, 0x00 }, /* Black */
-    { 0xff, 0xff, 0xff }  /* White */
-  };
-
-# define COLORS 9
-
   printf("VGA ball Userspace program started\n");
 
   if ( (vga_ball_fd = open(filename, O_RDWR)) == -1) {
@@ -77,20 +63,21 @@ int main()
     return -1;
   }
 
-  printf("initial state: ");
-  print_background_color();
-
-  for (i = 0 ; i < 24 ; i++) {
-    set_background_color(&colors[i % COLORS ]);
-    print_background_color();
-    usleep(400000);
-  }
-
   vga_position p;
-  p.x = 0;
-  p.y = 0;
+  p.x = 400;
+  p.y = 105;
 
   set_position(&p);
+
+  vga_position velocity;
+  velocity.x = 5;
+  velocity.y = 5;
+
+  while (1) {
+	p.x += velocity.x;
+	p.y += velocity.y;
+	usleep(40000);
+  }
 
   printf("VGA BALL Userspace program terminating\n");
   return 0;
