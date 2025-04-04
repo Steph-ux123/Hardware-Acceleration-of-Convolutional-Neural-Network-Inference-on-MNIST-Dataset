@@ -64,8 +64,8 @@ int main()
   }
 
   vga_position p;
-  p.x = 400;
-  p.y = 105;
+  p.x = 0;
+  p.y = 0;
 
   set_position(&p);
 
