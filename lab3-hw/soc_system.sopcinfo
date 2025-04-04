@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="soc_system" kind="soc_system" version="1.0" fabric="QSYS">
  <!-- Format version 21.1 842 (Future versions may contain additional information.) -->
- <!-- 2025.04.04.18:30:58 -->
+ <!-- 2025.04.04.19:54:52 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
-  <value>1743805835</value>
+  <value>1743810869</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>false</visible>
@@ -16862,7 +16862,7 @@ parameters are a RESULT of the module parameters. -->
     <slaveName>avalon_slave_0</slaveName>
     <name>vga_ball_0.avalon_slave_0</name>
     <baseAddress>0</baseAddress>
-    <span>32</span>
+    <span>16</span>
    </memoryBlock>
   </interface>
  </module>
@@ -43447,7 +43447,7 @@ parameters are a RESULT of the module parameters. -->
     <slaveName>avalon_slave_0</slaveName>
     <name>vga_ball_0.avalon_slave_0</name>
     <baseAddress>0</baseAddress>
-    <span>32</span>
+    <span>16</span>
    </memoryBlock>
   </interface>
   <interface name="f2h_axi_clock" kind="clock_sink" version="21.1">
@@ -44974,7 +44974,7 @@ parameters are a RESULT of the module parameters. -->
     <slaveName>avalon_slave_0</slaveName>
     <name>vga_ball_0.avalon_slave_0</name>
     <baseAddress>4280287232</baseAddress>
-    <span>32</span>
+    <span>16</span>
    </memoryBlock>
    <memoryBlock>
     <isBridge>false</isBridge>
@@ -45805,7 +45805,7 @@ parameters are a RESULT of the module parameters. -->
     <slaveName>avalon_slave_0</slaveName>
     <name>vga_ball_0.avalon_slave_0</name>
     <baseAddress>4280287232</baseAddress>
-    <span>32</span>
+    <span>16</span>
    </memoryBlock>
    <memoryBlock>
     <isBridge>false</isBridge>
@@ -73410,12 +73410,24 @@ the requested settings for a module instance. -->
    <value>vga</value>
   </assignment>
   <assignment>
+   <name>embeddedsw.dts.group"</name>
+   <value>vga"</value>
+  </assignment>
+  <assignment>
    <name>embeddedsw.dts.name</name>
    <value>vga_ball</value>
   </assignment>
   <assignment>
+   <name>embeddedsw.dts.name"</name>
+   <value>vga_ball"</value>
+  </assignment>
+  <assignment>
    <name>embeddedsw.dts.vendor</name>
    <value>csee4840</value>
+  </assignment>
+  <assignment>
+   <name>embeddedsw.dts.vendor"</name>
+   <value>csee4840"</value>
   </assignment>
   <parameter name="deviceFamily">
    <type>java.lang.String</type>
@@ -73561,7 +73573,7 @@ parameters are a RESULT of the module parameters. -->
    </parameter>
    <parameter name="addressSpan">
     <type>java.math.BigInteger</type>
-    <value>32</value>
+    <value>16</value>
     <derived>true</derived>
     <enabled>true</enabled>
     <visible>false</visible>
@@ -73860,7 +73872,7 @@ parameters are a RESULT of the module parameters. -->
    <port>
     <name>writedata</name>
     <direction>Input</direction>
-    <width>32</width>
+    <width>16</width>
     <role>writedata</role>
    </port>
    <port>
