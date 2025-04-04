@@ -53,10 +53,10 @@ module vga_ball(input logic        clk,
    always_comb begin
       {VGA_R, VGA_G, VGA_B} = {8'h0, 8'h0, 8'h0};
       if (VGA_BLANK_n )
-	      dx = hcount - ball_x - 10;
-        dy = vcount - ball_y - 10;
+	      dx = hcount - ball_x -5;
+        dy = vcount - ball_y -5;
         dist_squared = dx * dx + dy * dy;
-        if (dist_squared < 100) 
+        if (dist_squared < 25) 
 	        {VGA_R, VGA_G, VGA_B} = {8'hff, 8'h0, 8'h0};
 	      else
 	        {VGA_R, VGA_G, VGA_B} = {background_r, background_g, background_b};
