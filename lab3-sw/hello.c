@@ -82,17 +82,10 @@ int main()
 
 	if (p.x <= 15 || p.x >= 625)
 		velocity.x *= -1;
-
-	set_position(&p);
-
-	usleep(10000);
-
-	p.y += velocity.y;
-
 	if (p.y <= 15 || p.y >= 465)
 		velocity.y *= -1;
 
-		set_position(&p);
+	set_position(&p);
 
 	usleep(40000);
   }
