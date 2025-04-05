@@ -70,6 +70,12 @@ static void write_position(vga_position *pos)
 	iowrite16(pos->x, BALL_X(dev.virtbase));
 	iowrite16(pos->y, BALL_Y(dev.virtbase));
 	dev.position = *pos;
+
+	// Dummy read to flush the write so that the peripheral sees distinct transactions.
+    if (ioctl(vga_ball_fd, VGA_BALL_READ_BACKGROUND, &vla)) {
+        perror("ioctl(VGA_BALL_READ_BACKGROUND) failed");
+        return;
+    }
 }
 
 /*
