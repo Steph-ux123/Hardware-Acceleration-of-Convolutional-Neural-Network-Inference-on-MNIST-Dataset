@@ -65,7 +65,7 @@ int main()
 
   static const vga_ball_color_t black_color = { 0x00, 0x00, 0x00 };
 
-  set_background_color(&black_color);
+  //set_background_color(&black_color);
 
   vga_position p;
   p.x = 100;

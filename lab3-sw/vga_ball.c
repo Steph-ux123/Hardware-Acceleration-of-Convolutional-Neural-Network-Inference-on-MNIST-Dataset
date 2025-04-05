@@ -36,11 +36,11 @@
 #define DRIVER_NAME "vga_ball"
 
 /* Device registers */
-#define BG_RED(x) (x)
-#define BG_GREEN(x) ((x)+1)
-#define BG_BLUE(x) ((x)+3)
-#define BALL_X(x) ((x) + 2)
-#define BALL_Y(x) ((x) + 4)
+//#define BG_RED(x) (x)
+//#define BG_GREEN(x) ((x)+1)
+//#define BG_BLUE(x) ((x)+2)
+#define BALL_X(x) ((x))
+#define BALL_Y(x) ((x) + 2)
 
 /*
  * Information about our device
@@ -157,7 +157,7 @@ static int __init vga_ball_probe(struct platform_device *pdev)
 	}
 
 	/* Set an initial color */
-        write_background(&beige);
+        //write_background(&beige);
 
 	return 0;
 
