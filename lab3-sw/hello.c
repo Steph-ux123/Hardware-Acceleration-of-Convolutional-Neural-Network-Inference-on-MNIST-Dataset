@@ -65,7 +65,7 @@ int main()
 
   static const vga_ball_color_t black_color = { 0x00, 0x00, 0x00 };
 
-  set_background_color(&black_color);
+  //set_background_color(&black_color);
 
   vga_position p;
   p.x = 100;
@@ -74,11 +74,12 @@ int main()
   set_position(&p);
 
   vga_position velocity;
-  velocity.x = 5;
-  velocity.y = 5;
+  velocity.x = 3;
+  velocity.y = 3;
 
   while (1) {
 	p.x += velocity.x;
+
 	p.y += velocity.y;
 
 	if (p.x <= 30 || p.x >= 610)
@@ -87,6 +88,7 @@ int main()
 		velocity.y *= -1;
 
 	set_position(&p);
+
 	usleep(40000);
   }
 

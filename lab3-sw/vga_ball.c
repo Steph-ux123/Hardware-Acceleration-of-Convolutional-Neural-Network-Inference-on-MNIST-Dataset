@@ -42,6 +42,7 @@
 #define BALL_X(x) ((x) + 0)
 #define BALL_Y(x) ((x) + 4)
 
+
 /*
  * Information about our device
  */
@@ -59,9 +60,9 @@ struct vga_ball_dev {
  */
 static void write_background(vga_ball_color_t *background)
 {
-	iowrite8(background->red, BG_RED(dev.virtbase) );
-	iowrite8(background->green, BG_GREEN(dev.virtbase) );
-	iowrite8(background->blue, BG_BLUE(dev.virtbase) );
+	iowrite16(background->red, BG_RED(dev.virtbase) );
+	iowrite16(background->green, BG_GREEN(dev.virtbase) );
+	iowrite16(background->blue, BG_BLUE(dev.virtbase) );
 	dev.background = *background;
 }
 
@@ -129,7 +130,7 @@ static struct miscdevice vga_ball_misc_device = {
  */
 static int __init vga_ball_probe(struct platform_device *pdev)
 {
-        vga_ball_color_t beige = { 0xf9, 0xe4, 0xb7 };
+        //vga_ball_color_t beige = { 0xf9, 0xe4, 0xb7 };
 	int ret;
 
 	/* Register ourselves as a misc device: creates /dev/vga_ball */

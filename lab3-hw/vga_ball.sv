@@ -6,10 +6,9 @@
  *
  * Register map:
  *
- * Byte Offset  7 ... 0   Meaning
- *        0    |  Red  |  Red component of background color (0-255)
- *        1    | Green |  Green component
- *        2    | Blue  |  Blue component
+ * Byte Offset  16 ... 0   Meaning
+ *        0    |  x  |  x component of position
+ *        1    | y   |  y component of position
  */
 
 module vga_ball(input logic        clk,
@@ -26,7 +25,7 @@ module vga_ball(input logic        clk,
 
    logic [10:0]	   hcount;
    logic [9:0]     vcount;
-   logic [9:0]     ball_x, ball_y;
+   logic [15:0]     ball_x, ball_y;
    logic [10:0] dx;
    logic [10:0] dy;
    logic [21:0] dist_squared;
@@ -43,27 +42,23 @@ module vga_ball(input logic        clk,
   ball_y <= 10'd100;
      end else if (chipselect && write)
        case (address)
-	 3'h0 : background_r <= writedata[7:0];
-	 3'h1 : background_g <= writedata[7:0];
-	 3'h2 : background_b <= writedata[7:0];
-   3'h3: ball_x <= writedata[9:0];  // Only take lower 10 bits
-   3'h4: ball_y <= writedata[9:0];  // Only take lower 10 bits
+   3'h0: ball_x <= writedata;  // Only take lower 10 bits
+   3'h2: ball_y <= writedata;  // Only take lower 10 bits
        endcase
 
    always_comb begin
       {VGA_R, VGA_G, VGA_B} = {8'h0, 8'h0, 8'h0};
-	  dx = 11'd0;
-	  dy = 11'd0;
+    dx = (hcount[10:1] > ball_x) ? hcount[10:1] - ball_x : ball_x-hcount[10:1];
+		dy = (vcount > ball_y) ? vcount - ball_y : ball_y - vcount;
+    dist_squared = dx * dx + dy * dy;
       if (VGA_BLANK_n ) begin
-		dx = (hcount > ball_x) ? hcount - {1'd0,ball_x} - 11'd5 : {1'd0,ball_x}-hcount -11'd5;
-		dy = (vcount > ball_y) ? vcount - {1'd0,ball_y} - 11'd5 : {1'd0,ball_y} - vcount -11'd5;
-      end
-      dist_squared = dx * dx + dy * dy;
+
       if (dist_squared < 900) begin
 	      {VGA_R, VGA_G, VGA_B} = {8'hff, 8'h0, 8'h0};
       end else begin
 	      {VGA_R, VGA_G, VGA_B} = {background_r, background_g, background_b};
         end
+      end
    end
 
 endmodule
