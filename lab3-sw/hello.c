@@ -80,14 +80,14 @@ int main()
   while (1) {
 	p.x += velocity.x;
 
-	if (p.x <= 0 || p.x >= 610)
+	if (p.x <= 30 || p.x >= 610)
 		velocity.x *= -1;
-	if (p.y <= 0 || p.y >= 450)
+	if (p.y <= 30 || p.y >= 450)
 		velocity.y *= -1;
 
 	set_position(&p);
 
-	usleep(40000);
+	usleep(20000);
   }
 
   printf("VGA BALL Userspace program terminating\n");
