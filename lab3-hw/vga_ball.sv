@@ -55,11 +55,11 @@ module vga_ball(input logic        clk,
 	  dx = 11'd0;
 	  dy = 11'd0;
       if (VGA_BLANK_n ) begin
-		dx = hcount - {1'd0,ball_x} - 11'd5;
-		dy = vcount - {1'd0,ball_y} - 11'd5;
+		dx = (hcount > ball_x) ? hcount - {1'd0,ball_x} - 11'd5 : {1'd0,ball_x}-hcount -11'd5;
+		dy = (vcount > ball_y) ? vcount - {1'd0,ball_y} - 11'd5 : {1'd0,ball_y} - vcount -11'd5;
       end
       dist_squared = dx * dx + dy * dy;
-      if (dist_squared < 25) begin
+      if (dist_squared < 900) begin
 	      {VGA_R, VGA_G, VGA_B} = {8'hff, 8'h0, 8'h0};
       end else begin
 	      {VGA_R, VGA_G, VGA_B} = {background_r, background_g, background_b};
