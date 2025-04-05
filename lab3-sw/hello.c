@@ -80,6 +80,8 @@ int main()
   while (1) {
 	p.x += velocity.x;
 
+	p.y += velocity.y;
+
 	if (p.x <= 30 || p.x >= 610)
 		velocity.x *= -1;
 	if (p.y <= 30 || p.y >= 450)
