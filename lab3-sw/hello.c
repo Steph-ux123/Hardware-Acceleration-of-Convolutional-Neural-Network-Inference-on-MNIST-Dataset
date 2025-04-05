@@ -48,12 +48,6 @@ void set_position(const vga_position *p)
 		perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
       return;
 	}
-
-	// Dummy read to flush the write so that the peripheral sees distinct transactions.
-    if (ioctl(vga_ball_fd, VGA_BALL_READ_BACKGROUND, &vla)) {
-        perror("ioctl(VGA_BALL_READ_BACKGROUND) failed");
-        return;
-    }
 }
 
 int main()
