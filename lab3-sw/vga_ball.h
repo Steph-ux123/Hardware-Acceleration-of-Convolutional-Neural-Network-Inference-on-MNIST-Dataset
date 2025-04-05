@@ -4,12 +4,12 @@
 #include <linux/ioctl.h>
 
 typedef struct {
-  unsigned char red, green, blue;
+  unsigned short red, green, blue;
 } vga_ball_color_t;
 
 typedef struct {
-	short x;
-	short y;
+	unsigned short x;
+	unsigned short y;
 } vga_position;
 
 typedef struct {
