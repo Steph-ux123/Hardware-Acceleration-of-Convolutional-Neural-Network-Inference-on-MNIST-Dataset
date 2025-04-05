@@ -69,7 +69,7 @@ int main()
 
   vga_position p;
   p.x = 100;
-  p.y = 100;
+  p.y = 300;
 
   set_position(&p);
 
@@ -87,7 +87,7 @@ int main()
 
 	set_position(&p);
 
-	usleep(20000);
+	usleep(40000);
   }
 
   printf("VGA BALL Userspace program terminating\n");

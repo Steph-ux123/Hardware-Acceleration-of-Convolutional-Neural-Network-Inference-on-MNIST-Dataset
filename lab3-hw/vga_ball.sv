@@ -6,10 +6,9 @@
  *
  * Register map:
  *
- * Byte Offset  7 ... 0   Meaning
- *        0    |  Red  |  Red component of background color (0-255)
- *        1    | Green |  Green component
- *        2    | Blue  |  Blue component
+ * Byte Offset  16 ... 0   Meaning
+ *        0    |  x  |  x component of position
+ *        1    | y   |  y component of position
  */
 
 module vga_ball(input logic        clk,
@@ -53,7 +52,7 @@ module vga_ball(input logic        clk,
 		dy = (vcount > ball_y) ? vcount - ball_y : ball_y - vcount;
     dist_squared = dx * dx + dy * dy;
       if (VGA_BLANK_n ) begin
-      
+
       if (dist_squared < 900) begin
 	      {VGA_R, VGA_G, VGA_B} = {8'hff, 8'h0, 8'h0};
       end else begin
