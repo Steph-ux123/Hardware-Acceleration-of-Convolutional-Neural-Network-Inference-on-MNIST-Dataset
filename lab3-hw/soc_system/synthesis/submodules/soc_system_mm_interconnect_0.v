@@ -52,147 +52,158 @@ module soc_system_mm_interconnect_0 (
 		output wire        vga_ball_0_avalon_slave_0_chipselect                                 //                                                              .chipselect
 	);
 
-	wire          rsp_mux_src_valid;                                             // rsp_mux:src_valid -> hps_0_h2f_lw_axi_master_agent:write_rp_valid
-	wire  [111:0] rsp_mux_src_data;                                              // rsp_mux:src_data -> hps_0_h2f_lw_axi_master_agent:write_rp_data
-	wire          rsp_mux_src_ready;                                             // hps_0_h2f_lw_axi_master_agent:write_rp_ready -> rsp_mux:src_ready
-	wire    [1:0] rsp_mux_src_channel;                                           // rsp_mux:src_channel -> hps_0_h2f_lw_axi_master_agent:write_rp_channel
-	wire          rsp_mux_src_startofpacket;                                     // rsp_mux:src_startofpacket -> hps_0_h2f_lw_axi_master_agent:write_rp_startofpacket
-	wire          rsp_mux_src_endofpacket;                                       // rsp_mux:src_endofpacket -> hps_0_h2f_lw_axi_master_agent:write_rp_endofpacket
-	wire          rsp_mux_001_src_valid;                                         // rsp_mux_001:src_valid -> hps_0_h2f_lw_axi_master_agent:read_rp_valid
-	wire  [111:0] rsp_mux_001_src_data;                                          // rsp_mux_001:src_data -> hps_0_h2f_lw_axi_master_agent:read_rp_data
-	wire          rsp_mux_001_src_ready;                                         // hps_0_h2f_lw_axi_master_agent:read_rp_ready -> rsp_mux_001:src_ready
-	wire    [1:0] rsp_mux_001_src_channel;                                       // rsp_mux_001:src_channel -> hps_0_h2f_lw_axi_master_agent:read_rp_channel
-	wire          rsp_mux_001_src_startofpacket;                                 // rsp_mux_001:src_startofpacket -> hps_0_h2f_lw_axi_master_agent:read_rp_startofpacket
-	wire          rsp_mux_001_src_endofpacket;                                   // rsp_mux_001:src_endofpacket -> hps_0_h2f_lw_axi_master_agent:read_rp_endofpacket
-	wire   [15:0] vga_ball_0_avalon_slave_0_agent_m0_readdata;                   // vga_ball_0_avalon_slave_0_translator:uav_readdata -> vga_ball_0_avalon_slave_0_agent:m0_readdata
-	wire          vga_ball_0_avalon_slave_0_agent_m0_waitrequest;                // vga_ball_0_avalon_slave_0_translator:uav_waitrequest -> vga_ball_0_avalon_slave_0_agent:m0_waitrequest
-	wire          vga_ball_0_avalon_slave_0_agent_m0_debugaccess;                // vga_ball_0_avalon_slave_0_agent:m0_debugaccess -> vga_ball_0_avalon_slave_0_translator:uav_debugaccess
-	wire   [20:0] vga_ball_0_avalon_slave_0_agent_m0_address;                    // vga_ball_0_avalon_slave_0_agent:m0_address -> vga_ball_0_avalon_slave_0_translator:uav_address
-	wire    [1:0] vga_ball_0_avalon_slave_0_agent_m0_byteenable;                 // vga_ball_0_avalon_slave_0_agent:m0_byteenable -> vga_ball_0_avalon_slave_0_translator:uav_byteenable
-	wire          vga_ball_0_avalon_slave_0_agent_m0_read;                       // vga_ball_0_avalon_slave_0_agent:m0_read -> vga_ball_0_avalon_slave_0_translator:uav_read
-	wire          vga_ball_0_avalon_slave_0_agent_m0_readdatavalid;              // vga_ball_0_avalon_slave_0_translator:uav_readdatavalid -> vga_ball_0_avalon_slave_0_agent:m0_readdatavalid
-	wire          vga_ball_0_avalon_slave_0_agent_m0_lock;                       // vga_ball_0_avalon_slave_0_agent:m0_lock -> vga_ball_0_avalon_slave_0_translator:uav_lock
-	wire   [15:0] vga_ball_0_avalon_slave_0_agent_m0_writedata;                  // vga_ball_0_avalon_slave_0_agent:m0_writedata -> vga_ball_0_avalon_slave_0_translator:uav_writedata
-	wire          vga_ball_0_avalon_slave_0_agent_m0_write;                      // vga_ball_0_avalon_slave_0_agent:m0_write -> vga_ball_0_avalon_slave_0_translator:uav_write
-	wire    [1:0] vga_ball_0_avalon_slave_0_agent_m0_burstcount;                 // vga_ball_0_avalon_slave_0_agent:m0_burstcount -> vga_ball_0_avalon_slave_0_translator:uav_burstcount
-	wire          vga_ball_0_avalon_slave_0_agent_rf_source_valid;               // vga_ball_0_avalon_slave_0_agent:rf_source_valid -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_valid
-	wire   [94:0] vga_ball_0_avalon_slave_0_agent_rf_source_data;                // vga_ball_0_avalon_slave_0_agent:rf_source_data -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_data
-	wire          vga_ball_0_avalon_slave_0_agent_rf_source_ready;               // vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_ready -> vga_ball_0_avalon_slave_0_agent:rf_source_ready
-	wire          vga_ball_0_avalon_slave_0_agent_rf_source_startofpacket;       // vga_ball_0_avalon_slave_0_agent:rf_source_startofpacket -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_startofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rf_source_endofpacket;         // vga_ball_0_avalon_slave_0_agent:rf_source_endofpacket -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_endofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_valid;            // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_valid -> vga_ball_0_avalon_slave_0_agent:rf_sink_valid
-	wire   [94:0] vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_data;             // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_data -> vga_ball_0_avalon_slave_0_agent:rf_sink_data
-	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_ready;            // vga_ball_0_avalon_slave_0_agent:rf_sink_ready -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_ready
-	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_startofpacket;    // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_startofpacket -> vga_ball_0_avalon_slave_0_agent:rf_sink_startofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_endofpacket;      // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_endofpacket -> vga_ball_0_avalon_slave_0_agent:rf_sink_endofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_src_valid;          // vga_ball_0_avalon_slave_0_agent:rdata_fifo_src_valid -> vga_ball_0_avalon_slave_0_agent_rdata_fifo:in_valid
-	wire   [17:0] vga_ball_0_avalon_slave_0_agent_rdata_fifo_src_data;           // vga_ball_0_avalon_slave_0_agent:rdata_fifo_src_data -> vga_ball_0_avalon_slave_0_agent_rdata_fifo:in_data
-	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_src_ready;          // vga_ball_0_avalon_slave_0_agent_rdata_fifo:in_ready -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_src_ready
-	wire          hps_0_h2f_lw_axi_master_agent_write_cp_valid;                  // hps_0_h2f_lw_axi_master_agent:write_cp_valid -> router:sink_valid
-	wire  [111:0] hps_0_h2f_lw_axi_master_agent_write_cp_data;                   // hps_0_h2f_lw_axi_master_agent:write_cp_data -> router:sink_data
-	wire          hps_0_h2f_lw_axi_master_agent_write_cp_ready;                  // router:sink_ready -> hps_0_h2f_lw_axi_master_agent:write_cp_ready
-	wire          hps_0_h2f_lw_axi_master_agent_write_cp_startofpacket;          // hps_0_h2f_lw_axi_master_agent:write_cp_startofpacket -> router:sink_startofpacket
-	wire          hps_0_h2f_lw_axi_master_agent_write_cp_endofpacket;            // hps_0_h2f_lw_axi_master_agent:write_cp_endofpacket -> router:sink_endofpacket
-	wire          router_src_valid;                                              // router:src_valid -> cmd_demux:sink_valid
-	wire  [111:0] router_src_data;                                               // router:src_data -> cmd_demux:sink_data
-	wire          router_src_ready;                                              // cmd_demux:sink_ready -> router:src_ready
-	wire    [1:0] router_src_channel;                                            // router:src_channel -> cmd_demux:sink_channel
-	wire          router_src_startofpacket;                                      // router:src_startofpacket -> cmd_demux:sink_startofpacket
-	wire          router_src_endofpacket;                                        // router:src_endofpacket -> cmd_demux:sink_endofpacket
-	wire          hps_0_h2f_lw_axi_master_agent_read_cp_valid;                   // hps_0_h2f_lw_axi_master_agent:read_cp_valid -> router_001:sink_valid
-	wire  [111:0] hps_0_h2f_lw_axi_master_agent_read_cp_data;                    // hps_0_h2f_lw_axi_master_agent:read_cp_data -> router_001:sink_data
-	wire          hps_0_h2f_lw_axi_master_agent_read_cp_ready;                   // router_001:sink_ready -> hps_0_h2f_lw_axi_master_agent:read_cp_ready
-	wire          hps_0_h2f_lw_axi_master_agent_read_cp_startofpacket;           // hps_0_h2f_lw_axi_master_agent:read_cp_startofpacket -> router_001:sink_startofpacket
-	wire          hps_0_h2f_lw_axi_master_agent_read_cp_endofpacket;             // hps_0_h2f_lw_axi_master_agent:read_cp_endofpacket -> router_001:sink_endofpacket
-	wire          router_001_src_valid;                                          // router_001:src_valid -> cmd_demux_001:sink_valid
-	wire  [111:0] router_001_src_data;                                           // router_001:src_data -> cmd_demux_001:sink_data
-	wire          router_001_src_ready;                                          // cmd_demux_001:sink_ready -> router_001:src_ready
-	wire    [1:0] router_001_src_channel;                                        // router_001:src_channel -> cmd_demux_001:sink_channel
-	wire          router_001_src_startofpacket;                                  // router_001:src_startofpacket -> cmd_demux_001:sink_startofpacket
-	wire          router_001_src_endofpacket;                                    // router_001:src_endofpacket -> cmd_demux_001:sink_endofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rp_valid;                      // vga_ball_0_avalon_slave_0_agent:rp_valid -> router_002:sink_valid
-	wire   [93:0] vga_ball_0_avalon_slave_0_agent_rp_data;                       // vga_ball_0_avalon_slave_0_agent:rp_data -> router_002:sink_data
-	wire          vga_ball_0_avalon_slave_0_agent_rp_ready;                      // router_002:sink_ready -> vga_ball_0_avalon_slave_0_agent:rp_ready
-	wire          vga_ball_0_avalon_slave_0_agent_rp_startofpacket;              // vga_ball_0_avalon_slave_0_agent:rp_startofpacket -> router_002:sink_startofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rp_endofpacket;                // vga_ball_0_avalon_slave_0_agent:rp_endofpacket -> router_002:sink_endofpacket
-	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_valid;         // vga_ball_0_avalon_slave_0_burst_adapter:source0_valid -> vga_ball_0_avalon_slave_0_agent:cp_valid
-	wire   [93:0] vga_ball_0_avalon_slave_0_burst_adapter_source0_data;          // vga_ball_0_avalon_slave_0_burst_adapter:source0_data -> vga_ball_0_avalon_slave_0_agent:cp_data
-	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_ready;         // vga_ball_0_avalon_slave_0_agent:cp_ready -> vga_ball_0_avalon_slave_0_burst_adapter:source0_ready
-	wire    [1:0] vga_ball_0_avalon_slave_0_burst_adapter_source0_channel;       // vga_ball_0_avalon_slave_0_burst_adapter:source0_channel -> vga_ball_0_avalon_slave_0_agent:cp_channel
-	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_startofpacket; // vga_ball_0_avalon_slave_0_burst_adapter:source0_startofpacket -> vga_ball_0_avalon_slave_0_agent:cp_startofpacket
-	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_endofpacket;   // vga_ball_0_avalon_slave_0_burst_adapter:source0_endofpacket -> vga_ball_0_avalon_slave_0_agent:cp_endofpacket
-	wire          cmd_demux_src0_valid;                                          // cmd_demux:src0_valid -> cmd_mux:sink0_valid
-	wire  [111:0] cmd_demux_src0_data;                                           // cmd_demux:src0_data -> cmd_mux:sink0_data
-	wire          cmd_demux_src0_ready;                                          // cmd_mux:sink0_ready -> cmd_demux:src0_ready
-	wire    [1:0] cmd_demux_src0_channel;                                        // cmd_demux:src0_channel -> cmd_mux:sink0_channel
-	wire          cmd_demux_src0_startofpacket;                                  // cmd_demux:src0_startofpacket -> cmd_mux:sink0_startofpacket
-	wire          cmd_demux_src0_endofpacket;                                    // cmd_demux:src0_endofpacket -> cmd_mux:sink0_endofpacket
-	wire          cmd_demux_001_src0_valid;                                      // cmd_demux_001:src0_valid -> cmd_mux:sink1_valid
-	wire  [111:0] cmd_demux_001_src0_data;                                       // cmd_demux_001:src0_data -> cmd_mux:sink1_data
-	wire          cmd_demux_001_src0_ready;                                      // cmd_mux:sink1_ready -> cmd_demux_001:src0_ready
-	wire    [1:0] cmd_demux_001_src0_channel;                                    // cmd_demux_001:src0_channel -> cmd_mux:sink1_channel
-	wire          cmd_demux_001_src0_startofpacket;                              // cmd_demux_001:src0_startofpacket -> cmd_mux:sink1_startofpacket
-	wire          cmd_demux_001_src0_endofpacket;                                // cmd_demux_001:src0_endofpacket -> cmd_mux:sink1_endofpacket
-	wire          rsp_demux_src0_valid;                                          // rsp_demux:src0_valid -> rsp_mux:sink0_valid
-	wire  [111:0] rsp_demux_src0_data;                                           // rsp_demux:src0_data -> rsp_mux:sink0_data
-	wire          rsp_demux_src0_ready;                                          // rsp_mux:sink0_ready -> rsp_demux:src0_ready
-	wire    [1:0] rsp_demux_src0_channel;                                        // rsp_demux:src0_channel -> rsp_mux:sink0_channel
-	wire          rsp_demux_src0_startofpacket;                                  // rsp_demux:src0_startofpacket -> rsp_mux:sink0_startofpacket
-	wire          rsp_demux_src0_endofpacket;                                    // rsp_demux:src0_endofpacket -> rsp_mux:sink0_endofpacket
-	wire          rsp_demux_src1_valid;                                          // rsp_demux:src1_valid -> rsp_mux_001:sink0_valid
-	wire  [111:0] rsp_demux_src1_data;                                           // rsp_demux:src1_data -> rsp_mux_001:sink0_data
-	wire          rsp_demux_src1_ready;                                          // rsp_mux_001:sink0_ready -> rsp_demux:src1_ready
-	wire    [1:0] rsp_demux_src1_channel;                                        // rsp_demux:src1_channel -> rsp_mux_001:sink0_channel
-	wire          rsp_demux_src1_startofpacket;                                  // rsp_demux:src1_startofpacket -> rsp_mux_001:sink0_startofpacket
-	wire          rsp_demux_src1_endofpacket;                                    // rsp_demux:src1_endofpacket -> rsp_mux_001:sink0_endofpacket
-	wire          router_002_src_valid;                                          // router_002:src_valid -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_valid
-	wire   [93:0] router_002_src_data;                                           // router_002:src_data -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_data
-	wire          router_002_src_ready;                                          // vga_ball_0_avalon_slave_0_rsp_width_adapter:in_ready -> router_002:src_ready
-	wire    [1:0] router_002_src_channel;                                        // router_002:src_channel -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_channel
-	wire          router_002_src_startofpacket;                                  // router_002:src_startofpacket -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_startofpacket
-	wire          router_002_src_endofpacket;                                    // router_002:src_endofpacket -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_endofpacket
-	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_valid;         // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_valid -> rsp_demux:sink_valid
-	wire  [111:0] vga_ball_0_avalon_slave_0_rsp_width_adapter_src_data;          // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_data -> rsp_demux:sink_data
-	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_ready;         // rsp_demux:sink_ready -> vga_ball_0_avalon_slave_0_rsp_width_adapter:out_ready
-	wire    [1:0] vga_ball_0_avalon_slave_0_rsp_width_adapter_src_channel;       // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_channel -> rsp_demux:sink_channel
-	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_startofpacket; // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_startofpacket -> rsp_demux:sink_startofpacket
-	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_endofpacket;   // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_endofpacket -> rsp_demux:sink_endofpacket
-	wire          cmd_mux_src_valid;                                             // cmd_mux:src_valid -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_valid
-	wire  [111:0] cmd_mux_src_data;                                              // cmd_mux:src_data -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_data
-	wire          cmd_mux_src_ready;                                             // vga_ball_0_avalon_slave_0_cmd_width_adapter:in_ready -> cmd_mux:src_ready
-	wire    [1:0] cmd_mux_src_channel;                                           // cmd_mux:src_channel -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_channel
-	wire          cmd_mux_src_startofpacket;                                     // cmd_mux:src_startofpacket -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_startofpacket
-	wire          cmd_mux_src_endofpacket;                                       // cmd_mux:src_endofpacket -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_endofpacket
-	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_valid;         // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_valid -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_valid
-	wire   [93:0] vga_ball_0_avalon_slave_0_cmd_width_adapter_src_data;          // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_data -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_data
-	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_ready;         // vga_ball_0_avalon_slave_0_burst_adapter:sink0_ready -> vga_ball_0_avalon_slave_0_cmd_width_adapter:out_ready
-	wire    [1:0] vga_ball_0_avalon_slave_0_cmd_width_adapter_src_channel;       // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_channel -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_channel
-	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_startofpacket; // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_startofpacket -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_startofpacket
-	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_endofpacket;   // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_endofpacket -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_endofpacket
-	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_out_valid;          // vga_ball_0_avalon_slave_0_agent_rdata_fifo:out_valid -> avalon_st_adapter:in_0_valid
-	wire   [17:0] vga_ball_0_avalon_slave_0_agent_rdata_fifo_out_data;           // vga_ball_0_avalon_slave_0_agent_rdata_fifo:out_data -> avalon_st_adapter:in_0_data
-	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_out_ready;          // avalon_st_adapter:in_0_ready -> vga_ball_0_avalon_slave_0_agent_rdata_fifo:out_ready
-	wire          avalon_st_adapter_out_0_valid;                                 // avalon_st_adapter:out_0_valid -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_valid
-	wire   [17:0] avalon_st_adapter_out_0_data;                                  // avalon_st_adapter:out_0_data -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_data
-	wire          avalon_st_adapter_out_0_ready;                                 // vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_ready -> avalon_st_adapter:out_0_ready
-	wire    [0:0] avalon_st_adapter_out_0_error;                                 // avalon_st_adapter:out_0_error -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_error
+	wire          rsp_mux_src_valid;                                                                             // rsp_mux:src_valid -> hps_0_h2f_lw_axi_master_agent:write_rp_valid
+	wire  [111:0] rsp_mux_src_data;                                                                              // rsp_mux:src_data -> hps_0_h2f_lw_axi_master_agent:write_rp_data
+	wire          rsp_mux_src_ready;                                                                             // hps_0_h2f_lw_axi_master_agent:write_rp_ready -> rsp_mux:src_ready
+	wire    [1:0] rsp_mux_src_channel;                                                                           // rsp_mux:src_channel -> hps_0_h2f_lw_axi_master_agent:write_rp_channel
+	wire          rsp_mux_src_startofpacket;                                                                     // rsp_mux:src_startofpacket -> hps_0_h2f_lw_axi_master_agent:write_rp_startofpacket
+	wire          rsp_mux_src_endofpacket;                                                                       // rsp_mux:src_endofpacket -> hps_0_h2f_lw_axi_master_agent:write_rp_endofpacket
+	wire          rsp_mux_001_src_valid;                                                                         // rsp_mux_001:src_valid -> hps_0_h2f_lw_axi_master_agent:read_rp_valid
+	wire  [111:0] rsp_mux_001_src_data;                                                                          // rsp_mux_001:src_data -> hps_0_h2f_lw_axi_master_agent:read_rp_data
+	wire          rsp_mux_001_src_ready;                                                                         // hps_0_h2f_lw_axi_master_agent:read_rp_ready -> rsp_mux_001:src_ready
+	wire    [1:0] rsp_mux_001_src_channel;                                                                       // rsp_mux_001:src_channel -> hps_0_h2f_lw_axi_master_agent:read_rp_channel
+	wire          rsp_mux_001_src_startofpacket;                                                                 // rsp_mux_001:src_startofpacket -> hps_0_h2f_lw_axi_master_agent:read_rp_startofpacket
+	wire          rsp_mux_001_src_endofpacket;                                                                   // rsp_mux_001:src_endofpacket -> hps_0_h2f_lw_axi_master_agent:read_rp_endofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rf_source_valid;                                               // vga_ball_0_avalon_slave_0_agent:rf_source_valid -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_valid
+	wire   [94:0] vga_ball_0_avalon_slave_0_agent_rf_source_data;                                                // vga_ball_0_avalon_slave_0_agent:rf_source_data -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_data
+	wire          vga_ball_0_avalon_slave_0_agent_rf_source_ready;                                               // vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_ready -> vga_ball_0_avalon_slave_0_agent:rf_source_ready
+	wire          vga_ball_0_avalon_slave_0_agent_rf_source_startofpacket;                                       // vga_ball_0_avalon_slave_0_agent:rf_source_startofpacket -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_startofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rf_source_endofpacket;                                         // vga_ball_0_avalon_slave_0_agent:rf_source_endofpacket -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:in_endofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_valid;                                            // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_valid -> vga_ball_0_avalon_slave_0_agent:rf_sink_valid
+	wire   [94:0] vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_data;                                             // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_data -> vga_ball_0_avalon_slave_0_agent:rf_sink_data
+	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_ready;                                            // vga_ball_0_avalon_slave_0_agent:rf_sink_ready -> vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_ready
+	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_startofpacket;                                    // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_startofpacket -> vga_ball_0_avalon_slave_0_agent:rf_sink_startofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rsp_fifo_out_endofpacket;                                      // vga_ball_0_avalon_slave_0_agent_rsp_fifo:out_endofpacket -> vga_ball_0_avalon_slave_0_agent:rf_sink_endofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_src_valid;                                          // vga_ball_0_avalon_slave_0_agent:rdata_fifo_src_valid -> vga_ball_0_avalon_slave_0_agent_rdata_fifo:in_valid
+	wire   [17:0] vga_ball_0_avalon_slave_0_agent_rdata_fifo_src_data;                                           // vga_ball_0_avalon_slave_0_agent:rdata_fifo_src_data -> vga_ball_0_avalon_slave_0_agent_rdata_fifo:in_data
+	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_src_ready;                                          // vga_ball_0_avalon_slave_0_agent_rdata_fifo:in_ready -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_src_ready
+	wire          hps_0_h2f_lw_axi_master_agent_write_cp_valid;                                                  // hps_0_h2f_lw_axi_master_agent:write_cp_valid -> router:sink_valid
+	wire  [111:0] hps_0_h2f_lw_axi_master_agent_write_cp_data;                                                   // hps_0_h2f_lw_axi_master_agent:write_cp_data -> router:sink_data
+	wire          hps_0_h2f_lw_axi_master_agent_write_cp_ready;                                                  // router:sink_ready -> hps_0_h2f_lw_axi_master_agent:write_cp_ready
+	wire          hps_0_h2f_lw_axi_master_agent_write_cp_startofpacket;                                          // hps_0_h2f_lw_axi_master_agent:write_cp_startofpacket -> router:sink_startofpacket
+	wire          hps_0_h2f_lw_axi_master_agent_write_cp_endofpacket;                                            // hps_0_h2f_lw_axi_master_agent:write_cp_endofpacket -> router:sink_endofpacket
+	wire          router_src_valid;                                                                              // router:src_valid -> cmd_demux:sink_valid
+	wire  [111:0] router_src_data;                                                                               // router:src_data -> cmd_demux:sink_data
+	wire          router_src_ready;                                                                              // cmd_demux:sink_ready -> router:src_ready
+	wire    [1:0] router_src_channel;                                                                            // router:src_channel -> cmd_demux:sink_channel
+	wire          router_src_startofpacket;                                                                      // router:src_startofpacket -> cmd_demux:sink_startofpacket
+	wire          router_src_endofpacket;                                                                        // router:src_endofpacket -> cmd_demux:sink_endofpacket
+	wire          hps_0_h2f_lw_axi_master_agent_read_cp_valid;                                                   // hps_0_h2f_lw_axi_master_agent:read_cp_valid -> router_001:sink_valid
+	wire  [111:0] hps_0_h2f_lw_axi_master_agent_read_cp_data;                                                    // hps_0_h2f_lw_axi_master_agent:read_cp_data -> router_001:sink_data
+	wire          hps_0_h2f_lw_axi_master_agent_read_cp_ready;                                                   // router_001:sink_ready -> hps_0_h2f_lw_axi_master_agent:read_cp_ready
+	wire          hps_0_h2f_lw_axi_master_agent_read_cp_startofpacket;                                           // hps_0_h2f_lw_axi_master_agent:read_cp_startofpacket -> router_001:sink_startofpacket
+	wire          hps_0_h2f_lw_axi_master_agent_read_cp_endofpacket;                                             // hps_0_h2f_lw_axi_master_agent:read_cp_endofpacket -> router_001:sink_endofpacket
+	wire          router_001_src_valid;                                                                          // router_001:src_valid -> cmd_demux_001:sink_valid
+	wire  [111:0] router_001_src_data;                                                                           // router_001:src_data -> cmd_demux_001:sink_data
+	wire          router_001_src_ready;                                                                          // cmd_demux_001:sink_ready -> router_001:src_ready
+	wire    [1:0] router_001_src_channel;                                                                        // router_001:src_channel -> cmd_demux_001:sink_channel
+	wire          router_001_src_startofpacket;                                                                  // router_001:src_startofpacket -> cmd_demux_001:sink_startofpacket
+	wire          router_001_src_endofpacket;                                                                    // router_001:src_endofpacket -> cmd_demux_001:sink_endofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rp_valid;                                                      // vga_ball_0_avalon_slave_0_agent:rp_valid -> router_002:sink_valid
+	wire   [93:0] vga_ball_0_avalon_slave_0_agent_rp_data;                                                       // vga_ball_0_avalon_slave_0_agent:rp_data -> router_002:sink_data
+	wire          vga_ball_0_avalon_slave_0_agent_rp_ready;                                                      // router_002:sink_ready -> vga_ball_0_avalon_slave_0_agent:rp_ready
+	wire          vga_ball_0_avalon_slave_0_agent_rp_startofpacket;                                              // vga_ball_0_avalon_slave_0_agent:rp_startofpacket -> router_002:sink_startofpacket
+	wire          vga_ball_0_avalon_slave_0_agent_rp_endofpacket;                                                // vga_ball_0_avalon_slave_0_agent:rp_endofpacket -> router_002:sink_endofpacket
+	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_valid;                                         // vga_ball_0_avalon_slave_0_burst_adapter:source0_valid -> vga_ball_0_avalon_slave_0_agent:cp_valid
+	wire   [93:0] vga_ball_0_avalon_slave_0_burst_adapter_source0_data;                                          // vga_ball_0_avalon_slave_0_burst_adapter:source0_data -> vga_ball_0_avalon_slave_0_agent:cp_data
+	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_ready;                                         // vga_ball_0_avalon_slave_0_agent:cp_ready -> vga_ball_0_avalon_slave_0_burst_adapter:source0_ready
+	wire    [1:0] vga_ball_0_avalon_slave_0_burst_adapter_source0_channel;                                       // vga_ball_0_avalon_slave_0_burst_adapter:source0_channel -> vga_ball_0_avalon_slave_0_agent:cp_channel
+	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_startofpacket;                                 // vga_ball_0_avalon_slave_0_burst_adapter:source0_startofpacket -> vga_ball_0_avalon_slave_0_agent:cp_startofpacket
+	wire          vga_ball_0_avalon_slave_0_burst_adapter_source0_endofpacket;                                   // vga_ball_0_avalon_slave_0_burst_adapter:source0_endofpacket -> vga_ball_0_avalon_slave_0_agent:cp_endofpacket
+	wire          cmd_demux_src0_valid;                                                                          // cmd_demux:src0_valid -> cmd_mux:sink0_valid
+	wire  [111:0] cmd_demux_src0_data;                                                                           // cmd_demux:src0_data -> cmd_mux:sink0_data
+	wire          cmd_demux_src0_ready;                                                                          // cmd_mux:sink0_ready -> cmd_demux:src0_ready
+	wire    [1:0] cmd_demux_src0_channel;                                                                        // cmd_demux:src0_channel -> cmd_mux:sink0_channel
+	wire          cmd_demux_src0_startofpacket;                                                                  // cmd_demux:src0_startofpacket -> cmd_mux:sink0_startofpacket
+	wire          cmd_demux_src0_endofpacket;                                                                    // cmd_demux:src0_endofpacket -> cmd_mux:sink0_endofpacket
+	wire          cmd_demux_001_src0_valid;                                                                      // cmd_demux_001:src0_valid -> cmd_mux:sink1_valid
+	wire  [111:0] cmd_demux_001_src0_data;                                                                       // cmd_demux_001:src0_data -> cmd_mux:sink1_data
+	wire          cmd_demux_001_src0_ready;                                                                      // cmd_mux:sink1_ready -> cmd_demux_001:src0_ready
+	wire    [1:0] cmd_demux_001_src0_channel;                                                                    // cmd_demux_001:src0_channel -> cmd_mux:sink1_channel
+	wire          cmd_demux_001_src0_startofpacket;                                                              // cmd_demux_001:src0_startofpacket -> cmd_mux:sink1_startofpacket
+	wire          cmd_demux_001_src0_endofpacket;                                                                // cmd_demux_001:src0_endofpacket -> cmd_mux:sink1_endofpacket
+	wire          rsp_demux_src0_valid;                                                                          // rsp_demux:src0_valid -> rsp_mux:sink0_valid
+	wire  [111:0] rsp_demux_src0_data;                                                                           // rsp_demux:src0_data -> rsp_mux:sink0_data
+	wire          rsp_demux_src0_ready;                                                                          // rsp_mux:sink0_ready -> rsp_demux:src0_ready
+	wire    [1:0] rsp_demux_src0_channel;                                                                        // rsp_demux:src0_channel -> rsp_mux:sink0_channel
+	wire          rsp_demux_src0_startofpacket;                                                                  // rsp_demux:src0_startofpacket -> rsp_mux:sink0_startofpacket
+	wire          rsp_demux_src0_endofpacket;                                                                    // rsp_demux:src0_endofpacket -> rsp_mux:sink0_endofpacket
+	wire          rsp_demux_src1_valid;                                                                          // rsp_demux:src1_valid -> rsp_mux_001:sink0_valid
+	wire  [111:0] rsp_demux_src1_data;                                                                           // rsp_demux:src1_data -> rsp_mux_001:sink0_data
+	wire          rsp_demux_src1_ready;                                                                          // rsp_mux_001:sink0_ready -> rsp_demux:src1_ready
+	wire    [1:0] rsp_demux_src1_channel;                                                                        // rsp_demux:src1_channel -> rsp_mux_001:sink0_channel
+	wire          rsp_demux_src1_startofpacket;                                                                  // rsp_demux:src1_startofpacket -> rsp_mux_001:sink0_startofpacket
+	wire          rsp_demux_src1_endofpacket;                                                                    // rsp_demux:src1_endofpacket -> rsp_mux_001:sink0_endofpacket
+	wire          router_002_src_valid;                                                                          // router_002:src_valid -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_valid
+	wire   [93:0] router_002_src_data;                                                                           // router_002:src_data -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_data
+	wire          router_002_src_ready;                                                                          // vga_ball_0_avalon_slave_0_rsp_width_adapter:in_ready -> router_002:src_ready
+	wire    [1:0] router_002_src_channel;                                                                        // router_002:src_channel -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_channel
+	wire          router_002_src_startofpacket;                                                                  // router_002:src_startofpacket -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_startofpacket
+	wire          router_002_src_endofpacket;                                                                    // router_002:src_endofpacket -> vga_ball_0_avalon_slave_0_rsp_width_adapter:in_endofpacket
+	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_valid;                                         // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_valid -> rsp_demux:sink_valid
+	wire  [111:0] vga_ball_0_avalon_slave_0_rsp_width_adapter_src_data;                                          // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_data -> rsp_demux:sink_data
+	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_ready;                                         // rsp_demux:sink_ready -> vga_ball_0_avalon_slave_0_rsp_width_adapter:out_ready
+	wire    [1:0] vga_ball_0_avalon_slave_0_rsp_width_adapter_src_channel;                                       // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_channel -> rsp_demux:sink_channel
+	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_startofpacket;                                 // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_startofpacket -> rsp_demux:sink_startofpacket
+	wire          vga_ball_0_avalon_slave_0_rsp_width_adapter_src_endofpacket;                                   // vga_ball_0_avalon_slave_0_rsp_width_adapter:out_endofpacket -> rsp_demux:sink_endofpacket
+	wire          cmd_mux_src_valid;                                                                             // cmd_mux:src_valid -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_valid
+	wire  [111:0] cmd_mux_src_data;                                                                              // cmd_mux:src_data -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_data
+	wire          cmd_mux_src_ready;                                                                             // vga_ball_0_avalon_slave_0_cmd_width_adapter:in_ready -> cmd_mux:src_ready
+	wire    [1:0] cmd_mux_src_channel;                                                                           // cmd_mux:src_channel -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_channel
+	wire          cmd_mux_src_startofpacket;                                                                     // cmd_mux:src_startofpacket -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_startofpacket
+	wire          cmd_mux_src_endofpacket;                                                                       // cmd_mux:src_endofpacket -> vga_ball_0_avalon_slave_0_cmd_width_adapter:in_endofpacket
+	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_valid;                                         // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_valid -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_valid
+	wire   [93:0] vga_ball_0_avalon_slave_0_cmd_width_adapter_src_data;                                          // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_data -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_data
+	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_ready;                                         // vga_ball_0_avalon_slave_0_burst_adapter:sink0_ready -> vga_ball_0_avalon_slave_0_cmd_width_adapter:out_ready
+	wire    [1:0] vga_ball_0_avalon_slave_0_cmd_width_adapter_src_channel;                                       // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_channel -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_channel
+	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_startofpacket;                                 // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_startofpacket -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_startofpacket
+	wire          vga_ball_0_avalon_slave_0_cmd_width_adapter_src_endofpacket;                                   // vga_ball_0_avalon_slave_0_cmd_width_adapter:out_endofpacket -> vga_ball_0_avalon_slave_0_burst_adapter:sink0_endofpacket
+	wire   [15:0] vga_ball_0_avalon_slave_0_agent_m0_readdata;                                                   // mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_readdata -> vga_ball_0_avalon_slave_0_agent:m0_readdata
+	wire          vga_ball_0_avalon_slave_0_agent_m0_waitrequest;                                                // mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_waitrequest -> vga_ball_0_avalon_slave_0_agent:m0_waitrequest
+	wire          vga_ball_0_avalon_slave_0_agent_m0_debugaccess;                                                // vga_ball_0_avalon_slave_0_agent:m0_debugaccess -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_debugaccess
+	wire   [20:0] vga_ball_0_avalon_slave_0_agent_m0_address;                                                    // vga_ball_0_avalon_slave_0_agent:m0_address -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_address
+	wire    [1:0] vga_ball_0_avalon_slave_0_agent_m0_byteenable;                                                 // vga_ball_0_avalon_slave_0_agent:m0_byteenable -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_byteenable
+	wire          vga_ball_0_avalon_slave_0_agent_m0_read;                                                       // vga_ball_0_avalon_slave_0_agent:m0_read -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_read
+	wire          vga_ball_0_avalon_slave_0_agent_m0_readdatavalid;                                              // mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_readdatavalid -> vga_ball_0_avalon_slave_0_agent:m0_readdatavalid
+	wire          vga_ball_0_avalon_slave_0_agent_m0_lock;                                                       // vga_ball_0_avalon_slave_0_agent:m0_lock -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_lock
+	wire   [15:0] vga_ball_0_avalon_slave_0_agent_m0_writedata;                                                  // vga_ball_0_avalon_slave_0_agent:m0_writedata -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_writedata
+	wire          vga_ball_0_avalon_slave_0_agent_m0_write;                                                      // vga_ball_0_avalon_slave_0_agent:m0_write -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_write
+	wire    [0:0] vga_ball_0_avalon_slave_0_agent_m0_burstcount;                                                 // vga_ball_0_avalon_slave_0_agent:m0_burstcount -> mm_interconnect_0:vga_ball_0_avalon_slave_0_agent_m0_burstcount
+	wire   [15:0] mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdata;      // vga_ball_0_avalon_slave_0_translator:uav_readdata -> mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdata
+	wire          mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_waitrequest;   // vga_ball_0_avalon_slave_0_translator:uav_waitrequest -> mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_waitrequest
+	wire          mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_debugaccess;   // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_debugaccess -> vga_ball_0_avalon_slave_0_translator:uav_debugaccess
+	wire   [20:0] mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_address;       // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_address -> vga_ball_0_avalon_slave_0_translator:uav_address
+	wire    [1:0] mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_byteenable;    // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_byteenable -> vga_ball_0_avalon_slave_0_translator:uav_byteenable
+	wire          mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_read;          // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_read -> vga_ball_0_avalon_slave_0_translator:uav_read
+	wire          mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdatavalid; // vga_ball_0_avalon_slave_0_translator:uav_readdatavalid -> mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdatavalid
+	wire          mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_lock;          // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_lock -> vga_ball_0_avalon_slave_0_translator:uav_lock
+	wire   [15:0] mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_writedata;     // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_writedata -> vga_ball_0_avalon_slave_0_translator:uav_writedata
+	wire          mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_write;         // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_write -> vga_ball_0_avalon_slave_0_translator:uav_write
+	wire    [0:0] mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_burstcount;    // mm_interconnect_0:vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_burstcount -> vga_ball_0_avalon_slave_0_translator:uav_burstcount
+	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_out_valid;                                          // vga_ball_0_avalon_slave_0_agent_rdata_fifo:out_valid -> avalon_st_adapter:in_0_valid
+	wire   [17:0] vga_ball_0_avalon_slave_0_agent_rdata_fifo_out_data;                                           // vga_ball_0_avalon_slave_0_agent_rdata_fifo:out_data -> avalon_st_adapter:in_0_data
+	wire          vga_ball_0_avalon_slave_0_agent_rdata_fifo_out_ready;                                          // avalon_st_adapter:in_0_ready -> vga_ball_0_avalon_slave_0_agent_rdata_fifo:out_ready
+	wire          avalon_st_adapter_out_0_valid;                                                                 // avalon_st_adapter:out_0_valid -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_valid
+	wire   [17:0] avalon_st_adapter_out_0_data;                                                                  // avalon_st_adapter:out_0_data -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_data
+	wire          avalon_st_adapter_out_0_ready;                                                                 // vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_ready -> avalon_st_adapter:out_0_ready
+	wire    [0:0] avalon_st_adapter_out_0_error;                                                                 // avalon_st_adapter:out_0_error -> vga_ball_0_avalon_slave_0_agent:rdata_fifo_sink_error
 
 	altera_merlin_slave_translator #(
 		.AV_ADDRESS_W                   (3),
 		.AV_DATA_W                      (16),
 		.UAV_DATA_W                     (16),
 		.AV_BURSTCOUNT_W                (1),
-		.AV_BYTEENABLE_W                (2),
-		.UAV_BYTEENABLE_W               (2),
+		.AV_BYTEENABLE_W                (1),
+		.UAV_BYTEENABLE_W               (1),
 		.UAV_ADDRESS_W                  (21),
-		.UAV_BURSTCOUNT_W               (2),
+		.UAV_BURSTCOUNT_W               (1),
 		.AV_READLATENCY                 (0),
 		.USE_READDATAVALID              (0),
 		.USE_WAITREQUEST                (0),
 		.USE_UAV_CLKEN                  (0),
 		.USE_READRESPONSE               (0),
 		.USE_WRITERESPONSE              (0),
-		.AV_SYMBOLS_PER_WORD            (2),
+		.AV_SYMBOLS_PER_WORD            (1),
 		.AV_ADDRESS_SYMBOLS             (0),
 		.AV_BURSTCOUNT_SYMBOLS          (0),
 		.AV_CONSTANT_BURST_BEHAVIOR     (0),
@@ -204,41 +215,41 @@ module soc_system_mm_interconnect_0 (
 		.AV_SETUP_WAIT_CYCLES           (0),
 		.AV_DATA_HOLD_CYCLES            (0)
 	) vga_ball_0_avalon_slave_0_translator (
-		.clk                    (clk_0_clk_clk),                                    //                      clk.clk
-		.reset                  (vga_ball_0_reset_reset_bridge_in_reset_reset),     //                    reset.reset
-		.uav_address            (vga_ball_0_avalon_slave_0_agent_m0_address),       // avalon_universal_slave_0.address
-		.uav_burstcount         (vga_ball_0_avalon_slave_0_agent_m0_burstcount),    //                         .burstcount
-		.uav_read               (vga_ball_0_avalon_slave_0_agent_m0_read),          //                         .read
-		.uav_write              (vga_ball_0_avalon_slave_0_agent_m0_write),         //                         .write
-		.uav_waitrequest        (vga_ball_0_avalon_slave_0_agent_m0_waitrequest),   //                         .waitrequest
-		.uav_readdatavalid      (vga_ball_0_avalon_slave_0_agent_m0_readdatavalid), //                         .readdatavalid
-		.uav_byteenable         (vga_ball_0_avalon_slave_0_agent_m0_byteenable),    //                         .byteenable
-		.uav_readdata           (vga_ball_0_avalon_slave_0_agent_m0_readdata),      //                         .readdata
-		.uav_writedata          (vga_ball_0_avalon_slave_0_agent_m0_writedata),     //                         .writedata
-		.uav_lock               (vga_ball_0_avalon_slave_0_agent_m0_lock),          //                         .lock
-		.uav_debugaccess        (vga_ball_0_avalon_slave_0_agent_m0_debugaccess),   //                         .debugaccess
-		.av_address             (vga_ball_0_avalon_slave_0_address),                //      avalon_anti_slave_0.address
-		.av_write               (vga_ball_0_avalon_slave_0_write),                  //                         .write
-		.av_writedata           (vga_ball_0_avalon_slave_0_writedata),              //                         .writedata
-		.av_chipselect          (vga_ball_0_avalon_slave_0_chipselect),             //                         .chipselect
-		.av_read                (),                                                 //              (terminated)
-		.av_readdata            (16'b1101111010101101),                             //              (terminated)
-		.av_begintransfer       (),                                                 //              (terminated)
-		.av_beginbursttransfer  (),                                                 //              (terminated)
-		.av_burstcount          (),                                                 //              (terminated)
-		.av_byteenable          (),                                                 //              (terminated)
-		.av_readdatavalid       (1'b0),                                             //              (terminated)
-		.av_waitrequest         (1'b0),                                             //              (terminated)
-		.av_writebyteenable     (),                                                 //              (terminated)
-		.av_lock                (),                                                 //              (terminated)
-		.av_clken               (),                                                 //              (terminated)
-		.uav_clken              (1'b0),                                             //              (terminated)
-		.av_debugaccess         (),                                                 //              (terminated)
-		.av_outputenable        (),                                                 //              (terminated)
-		.uav_response           (),                                                 //              (terminated)
-		.av_response            (2'b00),                                            //              (terminated)
-		.uav_writeresponsevalid (),                                                 //              (terminated)
-		.av_writeresponsevalid  (1'b0)                                              //              (terminated)
+		.clk                    (clk_0_clk_clk),                                                                                 //                      clk.clk
+		.reset                  (vga_ball_0_reset_reset_bridge_in_reset_reset),                                                  //                    reset.reset
+		.uav_address            (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_address),       // avalon_universal_slave_0.address
+		.uav_burstcount         (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_burstcount),    //                         .burstcount
+		.uav_read               (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_read),          //                         .read
+		.uav_write              (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_write),         //                         .write
+		.uav_waitrequest        (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_waitrequest),   //                         .waitrequest
+		.uav_readdatavalid      (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdatavalid), //                         .readdatavalid
+		.uav_byteenable         (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_byteenable),    //                         .byteenable
+		.uav_readdata           (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdata),      //                         .readdata
+		.uav_writedata          (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_writedata),     //                         .writedata
+		.uav_lock               (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_lock),          //                         .lock
+		.uav_debugaccess        (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_debugaccess),   //                         .debugaccess
+		.av_address             (vga_ball_0_avalon_slave_0_address),                                                             //      avalon_anti_slave_0.address
+		.av_write               (vga_ball_0_avalon_slave_0_write),                                                               //                         .write
+		.av_writedata           (vga_ball_0_avalon_slave_0_writedata),                                                           //                         .writedata
+		.av_chipselect          (vga_ball_0_avalon_slave_0_chipselect),                                                          //                         .chipselect
+		.av_read                (),                                                                                              //              (terminated)
+		.av_readdata            (16'b1101111010101101),                                                                          //              (terminated)
+		.av_begintransfer       (),                                                                                              //              (terminated)
+		.av_beginbursttransfer  (),                                                                                              //              (terminated)
+		.av_burstcount          (),                                                                                              //              (terminated)
+		.av_byteenable          (),                                                                                              //              (terminated)
+		.av_readdatavalid       (1'b0),                                                                                          //              (terminated)
+		.av_waitrequest         (1'b0),                                                                                          //              (terminated)
+		.av_writebyteenable     (),                                                                                              //              (terminated)
+		.av_lock                (),                                                                                              //              (terminated)
+		.av_clken               (),                                                                                              //              (terminated)
+		.uav_clken              (1'b0),                                                                                          //              (terminated)
+		.av_debugaccess         (),                                                                                              //              (terminated)
+		.av_outputenable        (),                                                                                              //              (terminated)
+		.uav_response           (),                                                                                              //              (terminated)
+		.av_response            (2'b00),                                                                                         //              (terminated)
+		.uav_writeresponsevalid (),                                                                                              //              (terminated)
+		.av_writeresponsevalid  (1'b0)                                                                                           //              (terminated)
 	);
 
 	altera_merlin_axi_master_ni #(
@@ -401,7 +412,7 @@ module soc_system_mm_interconnect_0 (
 		.PKT_SYMBOL_W              (8),
 		.ST_CHANNEL_W              (2),
 		.ST_DATA_W                 (94),
-		.AVS_BURSTCOUNT_W          (2),
+		.AVS_BURSTCOUNT_W          (1),
 		.SUPPRESS_0_BYTEEN_CMD     (1),
 		.PREVENT_FIFO_OVERFLOW     (1),
 		.USE_READRESPONSE          (0),
@@ -497,7 +508,7 @@ module soc_system_mm_interconnect_0 (
 	altera_avalon_sc_fifo #(
 		.SYMBOLS_PER_BEAT    (1),
 		.BITS_PER_SYMBOL     (18),
-		.FIFO_DEPTH          (2),
+		.FIFO_DEPTH          (0),
 		.CHANNEL_WIDTH       (0),
 		.ERROR_WIDTH         (0),
 		.USE_PACKETS         (0),
@@ -606,7 +617,7 @@ module soc_system_mm_interconnect_0 (
 		.OUT_COMPLETE_WRAP         (0),
 		.ST_DATA_W                 (94),
 		.ST_CHANNEL_W              (2),
-		.OUT_BYTE_CNT_H            (46),
+		.OUT_BYTE_CNT_H            (45),
 		.OUT_BURSTWRAP_H           (58),
 		.COMPRESSED_READ_SUPPORT   (1),
 		.BYTEENABLE_SYNTHESIS      (1),
@@ -877,6 +888,33 @@ module soc_system_mm_interconnect_0 (
 		.out_ready            (vga_ball_0_avalon_slave_0_cmd_width_adapter_src_ready),         //          .ready
 		.out_startofpacket    (vga_ball_0_avalon_slave_0_cmd_width_adapter_src_startofpacket), //          .startofpacket
 		.in_command_size_data (3'b000)                                                         // (terminated)
+	);
+
+	soc_system_mm_interconnect_0_mm_interconnect_0 mm_interconnect_0 (
+		.clk_0_clk_clock_bridge_out_clk_clk                                          (clk_0_clk_clk),                                                                                 //                                  clk_0_clk_clock_bridge_out_clk.clk
+		.vga_ball_0_avalon_slave_0_agent_clk_reset_reset_bridge_in_reset_reset       (vga_ball_0_reset_reset_bridge_in_reset_reset),                                                  // vga_ball_0_avalon_slave_0_agent_clk_reset_reset_bridge_in_reset.reset
+		.vga_ball_0_avalon_slave_0_agent_m0_address                                  (vga_ball_0_avalon_slave_0_agent_m0_address),                                                    //                              vga_ball_0_avalon_slave_0_agent_m0.address
+		.vga_ball_0_avalon_slave_0_agent_m0_waitrequest                              (vga_ball_0_avalon_slave_0_agent_m0_waitrequest),                                                //                                                                .waitrequest
+		.vga_ball_0_avalon_slave_0_agent_m0_burstcount                               (vga_ball_0_avalon_slave_0_agent_m0_burstcount),                                                 //                                                                .burstcount
+		.vga_ball_0_avalon_slave_0_agent_m0_byteenable                               (vga_ball_0_avalon_slave_0_agent_m0_byteenable),                                                 //                                                                .byteenable
+		.vga_ball_0_avalon_slave_0_agent_m0_read                                     (vga_ball_0_avalon_slave_0_agent_m0_read),                                                       //                                                                .read
+		.vga_ball_0_avalon_slave_0_agent_m0_readdata                                 (vga_ball_0_avalon_slave_0_agent_m0_readdata),                                                   //                                                                .readdata
+		.vga_ball_0_avalon_slave_0_agent_m0_readdatavalid                            (vga_ball_0_avalon_slave_0_agent_m0_readdatavalid),                                              //                                                                .readdatavalid
+		.vga_ball_0_avalon_slave_0_agent_m0_write                                    (vga_ball_0_avalon_slave_0_agent_m0_write),                                                      //                                                                .write
+		.vga_ball_0_avalon_slave_0_agent_m0_writedata                                (vga_ball_0_avalon_slave_0_agent_m0_writedata),                                                  //                                                                .writedata
+		.vga_ball_0_avalon_slave_0_agent_m0_lock                                     (vga_ball_0_avalon_slave_0_agent_m0_lock),                                                       //                                                                .lock
+		.vga_ball_0_avalon_slave_0_agent_m0_debugaccess                              (vga_ball_0_avalon_slave_0_agent_m0_debugaccess),                                                //                                                                .debugaccess
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_address       (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_address),       //   vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0.address
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_burstcount    (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_burstcount),    //                                                                .burstcount
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_byteenable    (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_byteenable),    //                                                                .byteenable
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_debugaccess   (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_debugaccess),   //                                                                .debugaccess
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_lock          (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_lock),          //                                                                .lock
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdata      (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdata),      //                                                                .readdata
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdatavalid (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_readdatavalid), //                                                                .readdatavalid
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_read          (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_read),          //                                                                .read
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_waitrequest   (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_waitrequest),   //                                                                .waitrequest
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_writedata     (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_writedata),     //                                                                .writedata
+		.vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_write         (mm_interconnect_0_vga_ball_0_avalon_slave_0_translator_avalon_universal_slave_0_write)          //                                                                .write
 	);
 
 	soc_system_mm_interconnect_0_avalon_st_adapter #(
