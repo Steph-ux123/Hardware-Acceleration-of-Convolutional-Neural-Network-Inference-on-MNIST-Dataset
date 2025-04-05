@@ -79,13 +79,14 @@ int main()
 
   while (1) {
 	p.x += velocity.x;
-	p.y += velocity.y;
+
 	if (p.x <= 15 || p.x >= 625)
 		velocity.x *= -1;
 	if (p.y <= 15 || p.y >= 465)
 		velocity.y *= -1;
 
 	set_position(&p);
+
 	usleep(40000);
   }
 
