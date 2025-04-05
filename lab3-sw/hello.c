@@ -63,9 +63,13 @@ int main()
     return -1;
   }
 
+  static const vga_ball_color_t black_color = { 0x00, 0x00, 0x00 };
+
+  set_background_color(&black_color);
+
   vga_position p;
-  p.x = 400;
-  p.y = 105;
+  p.x = 100;
+  p.y = 100;
 
   set_position(&p);
 
@@ -76,6 +80,7 @@ int main()
   while (1) {
 	p.x += velocity.x;
 	p.y += velocity.y;
+	set_position(&p);
 	usleep(40000);
   }
 

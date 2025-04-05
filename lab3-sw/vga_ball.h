@@ -8,8 +8,8 @@ typedef struct {
 } vga_ball_color_t;
 
 typedef struct {
-	int x;
-	int y;
+	short x;
+	short y;
 } vga_position;
 
 typedef struct {
