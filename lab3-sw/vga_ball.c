@@ -39,8 +39,8 @@
 #define BG_RED(x) (x)
 #define BG_GREEN(x) ((x)+2)
 #define BG_BLUE(x) ((x)+4)
-#define BALL_X(x) ((x) + 6)
-#define BALL_Y(x) ((x) + 8)
+#define BALL_X(x) ((x) + 0)
+#define BALL_Y(x) ((x) + 4)
 
 /*
  * Information about our device
@@ -157,7 +157,7 @@ static int __init vga_ball_probe(struct platform_device *pdev)
 	}
 
 	/* Set an initial color */
-        write_background(&beige);
+        //write_background(&beige);
 
 	return 0;
 
