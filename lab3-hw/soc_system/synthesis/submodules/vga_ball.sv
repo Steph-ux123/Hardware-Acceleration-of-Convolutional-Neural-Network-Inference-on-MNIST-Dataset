@@ -5,7 +5,7 @@
  * Columbia University
  *
  * Register map:
- * 
+ *
  * Byte Offset  7 ... 0   Meaning
  *        0    |  Red  |  Red component of background color (0-255)
  *        1    | Green |  Green component
@@ -31,7 +31,7 @@ module vga_ball(input logic        clk,
    logic [10:0] dy;
    logic [21:0] dist_squared;
    logic [7:0] 	   background_r, background_g, background_b;
-	
+
    vga_counters counters(.clk50(clk), .*);
 
    always_ff @(posedge clk)
@@ -43,25 +43,29 @@ module vga_ball(input logic        clk,
   ball_y <= 10'd100;
      end else if (chipselect && write)
        case (address)
-	 3'h0 : background_r <= writedata;
-	 3'h1 : background_g <= writedata;
-	 3'h2 : background_b <= writedata;
+	 3'h0 : background_r <= writedata[7:0];
+	 3'h1 : background_g <= writedata[7:0];
+	 3'h2 : background_b <= writedata[7:0];
    3'h3: ball_x <= writedata[9:0];  // Only take lower 10 bits
    3'h4: ball_y <= writedata[9:0];  // Only take lower 10 bits
        endcase
 
    always_comb begin
       {VGA_R, VGA_G, VGA_B} = {8'h0, 8'h0, 8'h0};
-      if (VGA_BLANK_n )
-	      dx = hcount - ball_x -5;
-        dy = vcount - ball_y -5;
-        dist_squared = dx * dx + dy * dy;
-        if (dist_squared < 25) 
-	        {VGA_R, VGA_G, VGA_B} = {8'hff, 8'h0, 8'h0};
-	      else
-	        {VGA_R, VGA_G, VGA_B} = {background_r, background_g, background_b};
+	  dx = 11'd0;
+	  dy = 11'd0;
+      if (VGA_BLANK_n ) begin
+		dx = hcount - {1'd0,ball_x} - 11'd5;
+		dy = vcount - {1'd0,ball_y} - 11'd5;
+      end
+      dist_squared = dx * dx + dy * dy;
+      if (dist_squared < 25) begin
+	      {VGA_R, VGA_G, VGA_B} = {8'hff, 8'h0, 8'h0};
+      end else begin
+	      {VGA_R, VGA_G, VGA_B} = {background_r, background_g, background_b};
+        end
    end
-	       
+
 endmodule
 
 module vga_counters(
@@ -72,12 +76,12 @@ module vga_counters(
 
 /*
  * 640 X 480 VGA timing for a 50 MHz clock: one pixel every other cycle
- * 
+ *
  * HCOUNT 1599 0             1279       1599 0
  *             _______________              ________
  * ___________|    Video      |____________|  Video
- * 
- * 
+ *
+ *
  * |SYNC| BP |<-- HACTIVE -->|FP|SYNC| BP |<-- HACTIVE
  *       _______________________      _____________
  * |____|       VGA_HS          |____|
@@ -86,10 +90,10 @@ module vga_counters(
    parameter HACTIVE      = 11'd 1280,
              HFRONT_PORCH = 11'd 32,
              HSYNC        = 11'd 192,
-             HBACK_PORCH  = 11'd 96,   
+             HBACK_PORCH  = 11'd 96,
              HTOTAL       = HACTIVE + HFRONT_PORCH + HSYNC +
                             HBACK_PORCH; // 1600
-   
+
    // Parameters for vcount
    parameter VACTIVE      = 10'd 480,
              VFRONT_PORCH = 10'd 10,
@@ -99,16 +103,16 @@ module vga_counters(
                             VBACK_PORCH; // 525
 
    logic endOfLine;
-   
+
    always_ff @(posedge clk50 or posedge reset)
      if (reset)          hcount <= 0;
      else if (endOfLine) hcount <= 0;
      else  	         hcount <= hcount + 11'd 1;
 
    assign endOfLine = hcount == HTOTAL - 1;
-       
+
    logic endOfField;
-   
+
    always_ff @(posedge clk50 or posedge reset)
      if (reset)          vcount <= 0;
      else if (endOfLine)
@@ -124,7 +128,7 @@ module vga_counters(
    assign VGA_VS = !( vcount[9:1] == (VACTIVE + VFRONT_PORCH) / 2);
 
    assign VGA_SYNC_n = 1'b0; // For putting sync on the green signal; unused
-   
+
    // Horizontal active: 0 to 1279     Vertical active: 0 to 479
    // 101 0000 0000  1280	       01 1110 0000  480
    // 110 0011 1111  1599	       10 0000 1100  524
@@ -134,10 +138,10 @@ module vga_counters(
    /* VGA_CLK is 25 MHz
     *             __    __    __
     * clk50    __|  |__|  |__|
-    *        
+    *
     *             _____       __
     * hcount[0]__|     |_____|
     */
    assign VGA_CLK = hcount[0]; // 25 MHz clock: rising edge sensitive
-   
+
 endmodule
