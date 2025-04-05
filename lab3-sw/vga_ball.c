@@ -37,10 +37,10 @@
 
 /* Device registers */
 #define BG_RED(x) (x)
-#define BG_GREEN(x) ((x)+1)
-#define BG_BLUE(x) ((x)+2)
-#define BALL_X(x) ((x) + 3)
-#define BALL_Y(x) ((x) + 4)
+#define BG_GREEN(x) ((x)+2)
+#define BG_BLUE(x) ((x)+4)
+#define BALL_X(x) ((x) + 6)
+#define BALL_Y(x) ((x) + 8)
 
 /*
  * Information about our device
@@ -49,6 +49,7 @@ struct vga_ball_dev {
 	struct resource res; /* Resource: our registers */
 	void __iomem *virtbase; /* Where registers can be accessed in memory */
         vga_ball_color_t background;
+		vga_position position;
 } dev;
 
 
@@ -68,6 +69,7 @@ static void write_position(vga_position *pos)
 {
 	iowrite16(pos->x, BALL_X(dev.virtbase));
 	iowrite16(pos->y, BALL_Y(dev.virtbase));
+	dev.position = *pos;
 }
 
 /*
