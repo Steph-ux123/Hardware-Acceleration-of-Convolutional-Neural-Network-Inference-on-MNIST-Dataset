@@ -26,7 +26,7 @@ module vga_ball(input logic        clk,
 
    logic [10:0]	   hcount;
    logic [9:0]     vcount;
-   logic [9:0]     ball_x, ball_y;
+   logic [15:0]     ball_x, ball_y;
    logic [10:0] dx;
    logic [10:0] dy;
    logic [21:0] dist_squared;
@@ -43,11 +43,8 @@ module vga_ball(input logic        clk,
   ball_y <= 10'd100;
      end else if (chipselect && write)
        case (address)
-	 3'h0 : background_r <= writedata[7:0];
-	 3'h1 : background_g <= writedata[7:0];
-	 3'h2 : background_b <= writedata[7:0];
-   3'h3: ball_x <= writedata[9:0];  // Only take lower 10 bits
-   3'h4: ball_y <= writedata[9:0];  // Only take lower 10 bits
+   3'h0: ball_x <= writedata[9:0];  // Only take lower 10 bits
+   3'h1: ball_y <= writedata[9:0];  // Only take lower 10 bits
        endcase
 
    always_comb begin
@@ -55,8 +52,8 @@ module vga_ball(input logic        clk,
 	  dx = 11'd0;
 	  dy = 11'd0;
       if (VGA_BLANK_n ) begin
-		dx = (hcount >= ball_x) ? hcount[10:1] - ball_x - 11'd5 : ball_x-hcount[10:1] -11'd5;
-		dy = (vcount >= ball_y) ? vcount - {1'd0,ball_y} - 11'd5 : {1'd0,ball_y} - vcount -11'd5;
+		dx = (hcount[10:1] > ball_x) ? hcount[10:1] - ball_x - 11'd5 : ball_x-hcount[10:1] -11'd5;
+		dy = (vcount > ball_y) ? vcount - {1'd0,ball_y} - 11'd5 : {1'd0,ball_y} - vcount -11'd5;
       end
       dist_squared = dx * dx + dy * dy;
       if (dist_squared < 900) begin
