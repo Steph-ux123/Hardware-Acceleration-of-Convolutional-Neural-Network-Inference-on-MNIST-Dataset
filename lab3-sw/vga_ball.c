@@ -68,6 +68,7 @@ static void write_background(vga_ball_color_t *background)
 static void write_position(vga_position *pos)
 {
 	iowrite16(pos->x, BALL_X(dev.virtbase));
+	usleep(10000);
 	iowrite16(pos->y, BALL_Y(dev.virtbase));
 	dev.position = *pos;
 }
