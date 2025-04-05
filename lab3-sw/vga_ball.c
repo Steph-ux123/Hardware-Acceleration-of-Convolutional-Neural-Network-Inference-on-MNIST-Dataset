@@ -38,8 +38,8 @@
 /* Device registers */
 #define BG_RED(x) (x)
 #define BG_GREEN(x) ((x)+1)
-#define BG_BLUE(x) ((x)+2)
-#define BALL_X(x) ((x) + 3)
+#define BG_BLUE(x) ((x)+3)
+#define BALL_X(x) ((x) + 2)
 #define BALL_Y(x) ((x) + 4)
 
 /*
