@@ -40,7 +40,7 @@
 #define BG_GREEN(x) ((x)+1)
 #define BG_BLUE(x) ((x)+2)
 #define BALL_X(x) ((x))
-#define BALL_Y(x) ((x)+1)
+#define BALL_Y(x) ((x)+2)
 
 /*
  * Information about our device
