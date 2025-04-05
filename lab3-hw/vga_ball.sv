@@ -52,8 +52,8 @@ module vga_ball(input logic        clk,
 	  dx = 11'd0;
 	  dy = 11'd0;
       if (VGA_BLANK_n ) begin
-		dx = (hcount[10:1] > ball_x) ? hcount[10:1] - ball_x - 11'd5 : ball_x-hcount[10:1] -11'd5;
-		dy = (vcount > ball_y) ? vcount - {1'd0,ball_y} - 11'd5 : {1'd0,ball_y} - vcount -11'd5;
+		dx = (hcount[10:1] > ball_x) ? hcount[10:1] - ball_x : ball_x-hcount[10:1];
+		dy = (vcount > ball_y) ? vcount - {1'd0,ball_y} : {1'd0,ball_y} - vcount;
       end
       dist_squared = dx * dx + dy * dy;
       if (dist_squared < 900) begin
