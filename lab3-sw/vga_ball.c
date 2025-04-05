@@ -37,10 +37,10 @@
 
 /* Device registers */
 #define BG_RED(x) (x)
-#define BG_GREEN(x) ((x)+2)
-#define BG_BLUE(x) ((x)+4)
-#define BALL_X(x) ((x) + 6)
-#define BALL_Y(x) ((x) + 8)
+#define BG_GREEN(x) ((x)+1)
+#define BG_BLUE(x) ((x)+2)
+#define BALL_X(x) ((x) + 3)
+#define BALL_Y(x) ((x) + 4)
 
 /*
  * Information about our device
@@ -59,9 +59,9 @@ struct vga_ball_dev {
  */
 static void write_background(vga_ball_color_t *background)
 {
-	iowrite8(background->red, BG_RED(dev.virtbase) );
-	iowrite8(background->green, BG_GREEN(dev.virtbase) );
-	iowrite8(background->blue, BG_BLUE(dev.virtbase) );
+	iowrite16(background->red, BG_RED(dev.virtbase) );
+	iowrite16(background->green, BG_GREEN(dev.virtbase) );
+	iowrite16(background->blue, BG_BLUE(dev.virtbase) );
 	dev.background = *background;
 }
 

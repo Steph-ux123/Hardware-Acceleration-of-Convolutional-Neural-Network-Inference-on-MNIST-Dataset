@@ -74,12 +74,17 @@ int main()
   set_position(&p);
 
   vga_position velocity;
-  velocity.x = 5;
-  velocity.y = 5;
+  velocity.x = 3;
+  velocity.y = 3;
 
   while (1) {
 	p.x += velocity.x;
 	p.y += velocity.y;
+	if (p.x <= 15 || p.x >= 625)
+		velocity.x *= -1;
+	if (p.y <= 15 || p.y >= 465)
+		velocity.y *= -1;
+
 	set_position(&p);
 	usleep(40000);
   }
