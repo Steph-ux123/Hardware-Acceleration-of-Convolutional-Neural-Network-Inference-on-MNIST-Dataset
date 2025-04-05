@@ -80,9 +80,9 @@ int main()
   while (1) {
 	p.x += velocity.x;
 
-	if (p.x <= 15 || p.x >= 625)
+	if (p.x <= 0 || p.x >= 610)
 		velocity.x *= -1;
-	if (p.y <= 15 || p.y >= 465)
+	if (p.y <= 0 || p.y >= 450)
 		velocity.y *= -1;
 
 	set_position(&p);
