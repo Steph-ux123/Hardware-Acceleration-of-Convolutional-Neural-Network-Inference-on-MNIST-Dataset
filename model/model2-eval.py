@@ -1,0 +1,140 @@
+'''
+Utility script to:
+1. Train a simple MNIST CNN
+2. Preview trained model weights in human-readable form
+3. Quantize to 8-bit INT8 TFLite and save
+4. Evaluate quantized model accuracy using proper int8 quantization parameters
+5. Export quantized weights to Quartus-compatible .mif files for FPGA initialization
+'''
+
+import numpy as np
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import pathlib
+
+# --- 1) Data loading & preprocessing ---
+num_classes = 10
+input_shape = (28, 28, 1)
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+# binarize to 0/1 and cast to float32
+x_train = np.where(x_train > 127, 1, 0).astype(np.float32)
+x_test  = np.where(x_test  > 127, 1, 0).astype(np.float32)
+# add channel dim
+x_train = np.expand_dims(x_train, -1)
+x_test  = np.expand_dims(x_test, -1)
+# one-hot labels
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test  = keras.utils.to_categorical(y_test, num_classes)
+print(f"x_train: {x_train.shape}, x_test: {x_test.shape}\n")
+
+# --- 2) Model definition & training ---
+model = keras.Sequential([
+    keras.Input(shape=input_shape),
+    layers.Conv2D(12, (3,3), activation="relu"),
+    layers.MaxPooling2D((2,2)),
+    layers.Conv2D(12, (3,3), activation="relu"),
+    layers.MaxPooling2D((2,2)),
+    layers.Flatten(),
+    layers.Dense(num_classes, activation="softmax"),
+])
+model.compile(
+    loss="categorical_crossentropy",
+    optimizer="adam",
+    metrics=["accuracy"]
+)
+model.summary()
+model.fit(x_train, y_train, epochs=15, batch_size=128, validation_split=0.1)
+# float model accuracy
+_, float_acc = model.evaluate(x_test, y_test, verbose=0)
+print(f"Float32 model test accuracy: {float_acc:.4%}\n")
+
+# --- 3) Preview weights ---
+def preview_weights(model, num_elements=10):
+    """
+    Print each weight tensor shape and first few elements
+    """
+    for idx, arr in enumerate(model.get_weights()):
+        flat = arr.flatten()
+        print(f"Tensor {idx}: shape={arr.shape}, first {num_elements} = {flat[:num_elements]}")
+
+print("Previewing first 5 elements of each weight tensor:")
+preview_weights(model, num_elements=5)
+
+# --- 4) TFLite INT8 quantization & save ---
+def representative_data_gen():
+    for val in tf.data.Dataset.from_tensor_slices(x_train[:100]).batch(1):
+        yield [tf.cast(val, tf.float32)]
+
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_data_gen
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+converter.inference_input_type = tf.int8
+converter.inference_output_type = tf.int8
+# perform conversion
+tflite_model = converter.convert()
+with open("mnist_int8.tflite", "wb") as f:
+    f.write(tflite_model)
+print("Saved INT8 TFLite model to mnist_int8.tflite\n")
+
+# --- 5) Evaluate quantized TFLite model correctly ---
+def evaluate_tflite_int8(model_path, x, y):
+    interpreter = tf.lite.Interpreter(model_path=model_path)
+    interpreter.allocate_tensors()
+    inp = interpreter.get_input_details()[0]
+    out = interpreter.get_output_details()[0]
+    inp_scale, inp_zero = inp['quantization']
+    out_scale, out_zero = out['quantization']
+    print(f"Input quantization: scale={inp_scale}, zero_point={inp_zero}")
+    print(f"Output quantization: scale={out_scale}, zero_point={out_zero}\n")
+
+    correct = 0
+    total = x.shape[0]
+    for i in range(total):
+        x_float = x[i:i+1]
+        x_q = np.clip(
+            np.round(x_float / inp_scale + inp_zero),
+            -128, 127
+        ).astype(np.int8)
+        interpreter.set_tensor(inp['index'], x_q)
+        interpreter.invoke()
+        out_q = interpreter.get_tensor(out['index'])
+        out_f = (out_q.astype(np.float32) - out_zero) * out_scale
+        if np.argmax(out_f) == np.argmax(y[i]):
+            correct += 1
+    acc = correct / total
+    print(f"Quantized int8 model accuracy: {acc:.4%} ({correct}/{total})\n")
+
+evaluate_tflite_int8("mnist_int8.tflite", x_test, y_test)
+
+# --- 6) Export quantized weights to Quartus .mif files ---
+out_dir = pathlib.Path("quartus_weights_mif")
+out_dir.mkdir(exist_ok=True)
+print("Exporting weights to Quartus .mif files in", out_dir)
+
+tensors = model.get_weights()
+# After TFLite conversion, use float tensors and quantization parameters to match INT8 layout
+for idx, arr in enumerate(tensors):
+    # reshape conv kernels (kh,kw,in_ch,out_ch)->(out_ch,in_ch,kh,kw)
+    if arr.ndim == 4:
+        arr = np.transpose(arr, (3,2,0,1))
+    # compute scale same as converter
+    mx = np.max(np.abs(arr))
+    scale = mx / 127.0 if mx != 0 else 1.0
+    # quantize
+    q = np.round(arr / scale).astype(np.int8).flatten()
+    depth = q.size
+    width = 8
+
+    mif = out_dir / f"tensor{idx}.mif"
+    with open(mif, "w") as f:
+        f.write(f"DEPTH = {depth};\n")
+        f.write(f"WIDTH = {width};\n")
+        f.write("ADDRESS_RADIX = HEX;\n")
+        f.write("DATA_RADIX = HEX;\n")
+        f.write("CONTENT BEGIN\n")
+        for addr, val in enumerate(q):
+            f.write(f"    {addr:04X} : {(val & 0xFF):02X};\n")
+        f.write("END;\n")
+    print(f"Written {mif} (scale={scale:.6f})")

@@ -1,6 +1,7 @@
 import numpy as np
-import keras
-from keras import layers
+from tensorflow import keras
+from tensorflow.keras import layers
+import tensorflow as tf
 
 # Model / data parameters
 num_classes = 10
@@ -29,9 +30,9 @@ y_test = keras.utils.to_categorical(y_test, num_classes)
 model = keras.Sequential(
     [
         keras.Input(shape=input_shape),
-        layers.Conv2D(32, kernel_size=(3, 3), activation="relu"),
+        layers.Conv2D(12, kernel_size=(3, 3), activation="relu"),
         layers.MaxPooling2D(pool_size=(2, 2)),
-        layers.Conv2D(64, kernel_size=(3, 3), activation="relu"),
+        layers.Conv2D(12, kernel_size=(3, 3), activation="relu"),
         layers.MaxPooling2D(pool_size=(2, 2)),
         layers.Flatten(),
         layers.Dense(num_classes, activation="softmax"),
@@ -53,3 +54,30 @@ print("Test accuracy:", score[1])
 
 for layer in model.layers:
 	print(layer.get_config(), layer.get_weights())
+
+# Check output tensors layer by layer to verify hardware outputs on each layer
+# 1) Prepare a representative dataset generator
+def representative_data_gen():
+    for input_value in tf.data.Dataset.from_tensor_slices(x_train.astype(np.float32)[:100]) \
+                                        .batch(1):
+        # Note: cast to float32 if your model input is float32
+        yield [input_value]
+
+# 2) Set up the converter
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+
+# Provide the representative dataset
+converter.representative_dataset = representative_data_gen
+
+# Ensure that only INT8 ops are used in the graph
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+
+# Set the input and output tensors to int8
+converter.inference_input_type = tf.int8
+converter.inference_output_type = tf.int8
+
+# 3) Convert and save
+tflite_int8_model = converter.convert()
+with open("mnist_full_integer_int8.tflite", "wb") as f:
+    f.write(tflite_int8_model)

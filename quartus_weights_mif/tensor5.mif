@@ -1,0 +1,16 @@
+DEPTH = 10;
+WIDTH = 8;
+ADDRESS_RADIX = HEX;
+DATA_RADIX = HEX;
+CONTENT BEGIN
+    0000 : 44;
+    0001 : 78;
+    0002 : EC;
+    0003 : 81;
+    0004 : D5;
+    0005 : 3D;
+    0006 : 18;
+    0007 : EE;
+    0008 : FE;
+    0009 : FA;
+END;
