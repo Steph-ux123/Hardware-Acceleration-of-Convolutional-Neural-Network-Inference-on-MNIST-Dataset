@@ -11,9 +11,11 @@ module control
     input logic start,
 //--------- image memory interface (read-only) -----
     output logic [9:0] rd_img_addr,
+    output logic img_en_dbg,
     input logic rd_img_data,
 //--------- weight memory interface (read only) C1 -----
     output logic [6:0] rd_wgt_addr,
+    output logic wgt_en_dbg,
     input logic signed [7:0] rd_wgt_data,
 // ------------ conv ->  Pool handshake
     output logic conv_valid, // valid signal to pool layer
@@ -40,6 +42,9 @@ logic rd_wgt_en; // enable signal to convolution module
 logic [4:0] hcount_in;
 logic [16:0] counter;
 logic count_trig;
+
+assign img_en_dbg = rd_img_en;
+assign wgt_en_dbg = rd_wgt_en;
 
 assign counter_dbg =counter;
 assign hcount_in_dbg = hcount_in;

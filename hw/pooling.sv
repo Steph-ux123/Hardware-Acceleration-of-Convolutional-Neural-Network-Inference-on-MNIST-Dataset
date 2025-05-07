@@ -10,7 +10,7 @@
 //////////////////////
 //     row 3        //  write line
 //////////////////////
-module Line_Buff#(
+module Line_Buff1#(
     parameter WORD = 12,
     parameter HOR = 26,
 
@@ -151,7 +151,7 @@ logic [WORD-1:0] line_buff_out [0:2];
 
 /////////////////////////////////
 
-Line_Buff lb(
+Line_Buff1 lb(
     .clock(clock),
     .reset(reset),
     .data_valid_in(data_valid_in),

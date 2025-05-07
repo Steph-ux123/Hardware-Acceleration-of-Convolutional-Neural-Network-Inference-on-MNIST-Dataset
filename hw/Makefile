@@ -74,7 +74,8 @@ TESTBENCH   = control_tb.sv
 SOURCES     = control.sv\
 			  convolver.sv\
 			  WMem.sv\
-			  IMem.sv
+			  IMem.sv\
+			  pooling.sv
 SYNTH_FILES = and4.vg # P1 NOTE: synthesis is not tested in project 1
 MODULE_TOP  = control
 

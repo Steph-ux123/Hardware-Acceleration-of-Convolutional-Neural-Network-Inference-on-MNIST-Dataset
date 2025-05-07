@@ -38,6 +38,8 @@ logic [16:0] counter_dbg;
 logic [4:0] hcount_in_dbg;
 logic [4:0] hcount;
 integer logfile;
+logic img_en_dbg;
+logic wgt_en_dbg;
 
 control dut(
     .clock(clock),
@@ -60,7 +62,9 @@ control dut(
     .bot_line_out(bot_line_out),
     .counter_dbg(counter_dbg),
     .hcount_in_dbg(hcount_in_dbg),
-    .hcount(hcount)
+    .hcount(hcount),
+    .img_en_dbg(img_en_dbg),
+    .wgt_en_dbg(wgt_en_dbg)
 );
 
 weight_mem weights(
@@ -156,6 +160,8 @@ initial begin
       if(conv_valid) begin
         $fdisplay(logfile,"This is cycle %0d since start", counter_dbg);
         $fdisplay(logfile,"Data from Image memory to convolution module: %0d", rd_img_data);
+        $fdisplay(logfile, "Image enable load signal to convolution module: %0d", img_en_dbg);
+        $fdisplay(logfile, "Weight enable load signal to convolution module: %0d", wgt_en_dbg);
         $fdisplay(logfile,"Data from Weight memory to convolution module: %0d", rd_wgt_data);
         $fdisplay(logfile,"This is hcount_in: %0d", hcount_in_dbg);
         $fdisplay(logfile,"TOP_LINE: %0d, %0d, %0d",top_line_out[0],top_line_out[1], top_line_out[2]);
@@ -165,9 +171,22 @@ initial begin
         $fdisplay(logfile,"Convolver validity output: %0d", conv_valid);
         $fdisplay(logfile, "------------------------------------------------------------------------");
       end
+      $display(,"This is cycle %0d since start", counter_dbg);
+        $display(,"Data from Image memory to convolution module: %0d", rd_img_data);
+        $display(, "Image enable load signal to convolution module: %0d", img_en_dbg);
+        $display(, "Weight enable load signal to convolution module: %0d", wgt_en_dbg);
+        $display(,"Data from Weight memory to convolution module: %0d", rd_wgt_data);
+        $display(,"This is hcount_in: %0d", hcount_in_dbg);
+        $display(,"TOP_LINE: %0d, %0d, %0d",top_line_out[0],top_line_out[1], top_line_out[2]);
+        $display(,"MID_LINE: %0d, %0d, %0d",mid_line_out[0],mid_line_out[1], mid_line_out[2]);
+        $display(,"BOT_LINE: %0d, %0d, %0d",bot_line_out[0],bot_line_out[1], bot_line_out[2]);
+        $display(,"This is the convolver output: %0d", mac_out);
+        $display(,"Convolver validity output: %0d", conv_valid);
+        $display(, "------------------------------------------------------------------------");
         counter = counter+1;
         @(negedge clock);
     end
+      
     /*$display("rd_img_addr: %0d", rd_img_addr);
     $display("rd_wgt_Addr: %0d", rd_wgt_addr);
     @(negedge clock);
