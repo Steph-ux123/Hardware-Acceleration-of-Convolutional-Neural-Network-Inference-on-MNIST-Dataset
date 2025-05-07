@@ -11,7 +11,7 @@
 //     row 3        //  write line
 //////////////////////
 module Line_Buff#(
-    parameter WORD = 8,
+    parameter WORD = 1,
     parameter HOR = 28,
 
     parameter ADDR_W = $clog2(HOR) 
@@ -21,7 +21,6 @@ module Line_Buff#(
     input logic data_valid_in,
     input logic [WORD-1:0] pixel_data_in,
     input logic [ADDR_W-1:0] hcount_in,
-    input logic [$clog2(HOR)-1:0] vcount_in,
 
     output logic [WORD-1:0] line_buff_out [0:2],
     output logic [ADDR_W-1:0] hcount_out,
@@ -54,6 +53,7 @@ always_ff @(posedge clock) begin
         out2 <= 0;
         valid <= 0;
         hcount_out <= 0;
+        current_write <= 0;
         for (integer i = 0; i < HOR; i++) begin
             mem0[i] <= 0;
             mem1[i] <= 0;
@@ -73,7 +73,7 @@ always_ff @(posedge clock) begin
                 2'd3 : mem3[hcount_in] <= pixel_data_in;
                 default: mem0[hcount_in] <= 0;
             endcase
-
+        end
             ///// reading values from the array
             unique case (current_write +2'd3)
                 2'd0 : out0 <= mem0[hcount_in];
@@ -98,19 +98,23 @@ always_ff @(posedge clock) begin
                 2'd3 : out2 <= mem3[hcount_in];
                 default: out2 <= 0;
             endcase
+
+            if ((hcount_in == 27)) begin
+            current_write <= current_write + 1'd1;
+        end
         end
         
     end
-end
 
-always_ff @(posedge clock) begin
+
+/*always_ff @(posedge clock) begin
     if (reset) begin
-        current_write =0;
+        current_write <=0;
     end
-    if (data_valid_in && (hcount_in == HOR-1)) begin
+    if ((hcount_in == 27)) begin
             current_write <= current_write + 1'd1;
         end
-end
+end*/
 
   /// outputs
     assign line_buff_out[0] = out0;  // pixel @(h, v-3)
@@ -128,7 +132,7 @@ endmodule
 /////////////////////////////////////////////////////////////////
 
 module convolver#(
-    parameter WORD = 8,
+    parameter WORD = 1,
     parameter HOR = 28,
 
     parameter ADDR_W = $clog2(HOR),
@@ -139,10 +143,12 @@ module convolver#(
     input logic data_valid_in,
     input logic [WORD-1:0] pixel_data_in,
     input logic [ADDR_W-1:0] hcount_in,
-    input logic [$clog2(HOR)-1:0] vcount_in,
-    input logic signed [WORD-1:0] weight  [0:8],
+    input logic signed [7:0] weight_in,
+    input logic weight_en,
+    //input logic [3:0] weight_add,
 
-    output logic signed [WORD:0] mac_out,
+    output logic signed [11:0] mac_out,
+    output logic [ADDR_W-1:0] hcount,
     output logic [WORD-1:0] mem0_out [0:HOR-1],
     output logic [WORD-1:0] mem1_out [0:HOR-1],
     output logic [WORD-1:0] mem2_out [0:HOR-1],
@@ -154,7 +160,7 @@ module convolver#(
 ///////internal signals///////
 
 logic [WORD-1:0] line_buff_out [0:2];
-logic signed [2*WORD-1:0] acc;
+logic [ADDR_W-1:0] hcount_out;
 
 /////////////////////////////////
 
@@ -164,10 +170,9 @@ Line_Buff lb(
     .data_valid_in(data_valid_in),
     .pixel_data_in(pixel_data_in),
     .hcount_in(hcount_in),
-    .vcount_in(vcount_in),
 
     .line_buff_out(line_buff_out),
-    .hcount_out(),
+    .hcount_out(hcount_out),
     .mem0_out(mem0_out),
     .mem1_out(mem1_out),
     .mem2_out(mem2_out),
@@ -177,6 +182,43 @@ Line_Buff lb(
 logic [WORD-1:0] top_line [0:2];
 logic [WORD-1:0] mid_line [0:2];
 logic [WORD-1:0] bot_line [0:2];
+
+logic signed [7:0] part_mult0;
+logic signed [7:0] part_mult1;
+logic signed [7:0] part_mult2;
+logic signed [7:0] part_mult3;
+logic signed [7:0] part_mult4;
+logic signed [7:0] part_mult5;
+logic signed [7:0] part_mult6;
+logic signed [7:0] part_mult7;
+logic signed [7:0] part_mult8;
+
+logic signed [8:0] partial1_add1;
+logic signed [8:0] partial1_add2;
+logic signed [8:0] partial1_add3;
+logic signed [8:0] partial1_add4;
+
+logic signed [9:0] partial2_add1;
+logic signed [9:0] partial2_add2;
+
+logic signed [10:0] partial3_add1;
+
+logic signed [11:0] acc;
+logic signed [7:0] weight [0:8];
+logic [3:0] weight_add;
+
+always_ff @(posedge clock) begin
+    if(reset) begin
+        for(integer i =0; i<9; i++) begin
+            weight[i] <=0;
+        end
+        weight_add <= 0;
+    end
+    else if (weight_en) begin
+        weight[weight_add] <= weight_in;
+        weight_add <= (weight_add +1) % 9;
+    end
+end
 
 assign top_line_out =top_line;
 assign mid_line_out = mid_line;
@@ -205,20 +247,61 @@ always_ff @(posedge clock) begin
         bot_line[2] <= bot_line[1];
         bot_line[1] <= bot_line[0];
         bot_line[0] <= line_buff_out[0];
+
+        hcount <= hcount_out;
     end
 end
 
-always_comb begin
-    acc = ($signed({1'b0, top_line[2]}) * weight[8])
-          +($signed({1'b0, top_line[1]}) * weight[7])
-          +($signed({1'b0, top_line[0]}) * weight[6])
-          +($signed({1'b0, mid_line[2]}) * weight[5])
-          +($signed({1'b0, mid_line[1]}) * weight[4])
-          +($signed({1'b0, mid_line[0]}) * weight[3])
-          +($signed({1'b0, bot_line[2]}) * weight[2])
-          +($signed({1'b0, bot_line[1]}) * weight[1])
-          +($signed({1'b0, bot_line[0]}) * weight[0]);
-mac_out = acc;
+always_ff @(posedge clock) begin
+    if(reset) begin
+        part_mult0 <= 0;
+        part_mult1 <= 0;
+        part_mult2 <= 0;
+        part_mult3 <= 0;
+        part_mult4 <= 0;
+        part_mult5 <= 0;
+        part_mult6 <= 0;
+        part_mult7 <= 0;
+        part_mult8 <= 0;
+
+        partial1_add1 <= 0;
+        partial1_add2 <= 0;
+        partial1_add3 <= 0;
+        partial1_add4 <= 0;
+
+        partial2_add1 <= 0;
+        partial2_add2 <= 0;
+
+        partial3_add1 <= 0;
+
+        acc <= 0;
+    end
+    else begin
+        part_mult0 <= $signed({1'b0, bot_line[0]}) * weight[0];
+        part_mult1 <= $signed({1'b0, bot_line[1]}) * weight[1];
+        part_mult2 <= $signed({1'b0, bot_line[2]}) * weight[2];
+        part_mult3 <= $signed({1'b0, mid_line[0]}) * weight[3];
+        part_mult4 <= $signed({1'b0, mid_line[1]}) * weight[4];
+        part_mult5 <= $signed({1'b0, mid_line[2]}) * weight[5];
+        part_mult6 <= $signed({1'b0, top_line[0]}) * weight[6];
+        part_mult7 <= $signed({1'b0, top_line[1]}) * weight[7];
+        part_mult8 <= $signed({1'b0, top_line[2]}) * weight[8];
+
+        partial1_add1 <= part_mult0 + part_mult1;
+        partial1_add2 <= part_mult2 + part_mult3;
+        partial1_add3 <= part_mult4 + part_mult5;
+        partial1_add4 <= part_mult6 + part_mult7;
+
+        partial2_add1 <= partial1_add1 + partial1_add2;
+        partial2_add2 <= partial1_add3 + partial1_add4;
+
+        partial3_add1 <= partial2_add1 + partial2_add2;
+
+        acc <= partial3_add1 +part_mult8;
+        
+    end
 end
+
+assign mac_out = (acc > 0) ? acc : 0; /// ReLu activation function
 
 endmodule
