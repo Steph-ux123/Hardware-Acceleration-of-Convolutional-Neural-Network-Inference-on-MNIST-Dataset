@@ -1,6 +1,6 @@
 // INITIAL STATE//
 //////////////////////
-//     image        // 
+//     image        //
 //////////////////////
 //     row 0        //  out2
 //////////////////////
@@ -14,7 +14,7 @@ module Line_Buff#(
     parameter WORD = 1,
     parameter HOR = 28,
 
-    parameter ADDR_W = $clog2(HOR) 
+    parameter ADDR_W = $clog2(HOR)
 )(
     input logic clock,
     input logic reset,
@@ -67,7 +67,7 @@ always_ff @(posedge clock) begin
         if (data_valid_in) begin
             /// write incoming pixel into current memory
             case (current_write)
-                2'd0 : mem0[hcount_in] <= pixel_data_in; 
+                2'd0 : mem0[hcount_in] <= pixel_data_in;
                 2'd1 : mem1[hcount_in] <= pixel_data_in;
                 2'd2 : mem2[hcount_in] <= pixel_data_in;
                 2'd3 : mem3[hcount_in] <= pixel_data_in;
@@ -103,7 +103,7 @@ always_ff @(posedge clock) begin
             current_write <= current_write + 1'd1;
         end
         end
-        
+
     end
 
 
@@ -277,15 +277,15 @@ always_ff @(posedge clock) begin
         acc <= 0;
     end
     else begin
-        part_mult0 <= $signed({1'b0, bot_line[0]}) * weight[0];
-        part_mult1 <= $signed({1'b0, bot_line[1]}) * weight[1];
-        part_mult2 <= $signed({1'b0, bot_line[2]}) * weight[2];
-        part_mult3 <= $signed({1'b0, mid_line[0]}) * weight[3];
-        part_mult4 <= $signed({1'b0, mid_line[1]}) * weight[4];
-        part_mult5 <= $signed({1'b0, mid_line[2]}) * weight[5];
-        part_mult6 <= $signed({1'b0, top_line[0]}) * weight[6];
-        part_mult7 <= $signed({1'b0, top_line[1]}) * weight[7];
-        part_mult8 <= $signed({1'b0, top_line[2]}) * weight[8];
+        part_mult0 <= (bot_line[0]) ? weight[0] : 0;
+        part_mult1 <= (bot_line[1]) ? weight[1] : 0;
+        part_mult2 <= (bot_line[2]) ? weight[2] : 0;
+        part_mult3 <= (mid_line[0]) ? weight[3] : 0;
+        part_mult4 <= (mid_line[1]) ? weight[4] : 0;
+        part_mult5 <= (mid_line[2]) ? weight[5] : 0;
+        part_mult6 <= (top_line[0]) ? weight[6] : 0;
+        part_mult7 <= (top_line[1]) ? weight[7] : 0;
+        part_mult8 <= (top_line[2]) ? weight[8] : 0;
 
         partial1_add1 <= part_mult0 + part_mult1;
         partial1_add2 <= part_mult2 + part_mult3;
@@ -298,7 +298,7 @@ always_ff @(posedge clock) begin
         partial3_add1 <= partial2_add1 + partial2_add2;
 
         mac_out <= partial3_add1 +part_mult8;
-        
+
     end
 end
 
