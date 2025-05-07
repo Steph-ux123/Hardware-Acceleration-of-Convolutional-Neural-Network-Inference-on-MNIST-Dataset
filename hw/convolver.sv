@@ -297,11 +297,11 @@ always_ff @(posedge clock) begin
 
         partial3_add1 <= partial2_add1 + partial2_add2;
 
-        acc <= partial3_add1 +part_mult8;
+        mac_out <= partial3_add1 +part_mult8;
         
     end
 end
 
-assign mac_out = (acc > 0) ? acc : 0; /// ReLu activation function
+//assign mac_out = (acc > 0) ? acc : 0; /// ReLu activation function
 
 endmodule
