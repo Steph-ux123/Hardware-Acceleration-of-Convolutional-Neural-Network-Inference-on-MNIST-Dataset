@@ -19,6 +19,8 @@ module control
     output logic conv_valid, // valid signal to pool layer
     output logic signed [11:0] mac_out, // convolution outputs
 
+    output logic signed [11:0] pooled_out,
+
     output logic [WORD-1:0] mem0_out [0:HOR-1],
     output logic [WORD-1:0] mem1_out [0:HOR-1],
     output logic [WORD-1:0] mem2_out [0:HOR-1],
@@ -129,6 +131,17 @@ convolver conv(
     .mid_line_out(mid_line_out),
     .bot_line_out(bot_line_out),
     .hcount(hcount)
+);
+
+pooling pool(
+    .clock(clock),
+    .reset(reset),
+    .data_valid_in(conv_valid),
+    .data_in(mac_out),
+    .hcount_in(),
+
+    .pooled_out(pooled_out)
+    
 );
 
 

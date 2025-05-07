@@ -37,6 +37,7 @@ logic [WORD-1:0] bot_line_out [0:2];
 logic [16:0] counter_dbg;
 logic [4:0] hcount_in_dbg;
 logic [4:0] hcount;
+integer logfile;
 
 control dut(
     .clock(clock),
@@ -97,6 +98,12 @@ initial begin
     reset = 0;
     start = 0;
 
+    logfile = $fopen("conv_output.txt", "w");
+    if (logfile == 0) begin
+      $error("ERROR: could not open conv_output.txt");
+      $finish;
+    end
+
     fd = $fopen("weights.mem", "r");
     if (fd == 0) begin
       $error("ERROR: could not open weights.mem - simulation will stop");
@@ -145,16 +152,19 @@ initial begin
     start = 1;
     counter = 0;
     @(negedge clock);
-    for (int i = 0; i < 150; i++) begin
-        $display("This is cycle %0d since start", counter_dbg);
-        $display("Data from Image memory to convolution module: %0d", rd_img_data);
-        $display("Data from Weight memory to convolution module: %0d", rd_wgt_data);
-        $display("This is hcount_in: %0d", hcount);
-        $display("TOP_LINE: %0d, %0d, %0d",top_line_out[0],top_line_out[1], top_line_out[2]);
-        $display("MID_LINE: %0d, %0d, %0d",mid_line_out[0],mid_line_out[1], mid_line_out[2]);
-        $display("BOT_LINE: %0d, %0d, %0d",bot_line_out[0],bot_line_out[1], bot_line_out[2]);
-        $display(" This is the convolver output: %0d", mac_out);
-        $display(" Convolver validity output: %0d", conv_valid);
+    for (int i = 0; i < 1000; i++) begin
+      if(conv_valid) begin
+        $fdisplay(logfile,"This is cycle %0d since start", counter_dbg);
+        $fdisplay(logfile,"Data from Image memory to convolution module: %0d", rd_img_data);
+        $fdisplay(logfile,"Data from Weight memory to convolution module: %0d", rd_wgt_data);
+        $fdisplay(logfile,"This is hcount_in: %0d", hcount_in_dbg);
+        $fdisplay(logfile,"TOP_LINE: %0d, %0d, %0d",top_line_out[0],top_line_out[1], top_line_out[2]);
+        $fdisplay(logfile,"MID_LINE: %0d, %0d, %0d",mid_line_out[0],mid_line_out[1], mid_line_out[2]);
+        $fdisplay(logfile,"BOT_LINE: %0d, %0d, %0d",bot_line_out[0],bot_line_out[1], bot_line_out[2]);
+        $fdisplay(logfile,"This is the convolver output: %0d", mac_out);
+        $fdisplay(logfile,"Convolver validity output: %0d", conv_valid);
+        $fdisplay(logfile, "------------------------------------------------------------------------");
+      end
         counter = counter+1;
         @(negedge clock);
     end
