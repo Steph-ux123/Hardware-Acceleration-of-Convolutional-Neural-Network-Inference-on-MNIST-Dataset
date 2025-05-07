@@ -71,8 +71,8 @@ SHELL := $(SHELL) -o pipefail
 # options for SOURCES:   ps4-assign.sv, ps4-if_else.sv | ps8.sv     | rps4.sv
 # options for TESTBENCH: ps4_test.sv                   | ps8_test.sv| rps4_test.sv
 TESTBENCH   = control_tb.sv
-SOURCES     = Control.sv\
-			  Convolver.sv\
+SOURCES     = control.sv\
+			  convolver.sv\
 			  WMem.sv\
 			  IMem.sv
 SYNTH_FILES = and4.vg # P1 NOTE: synthesis is not tested in project 1

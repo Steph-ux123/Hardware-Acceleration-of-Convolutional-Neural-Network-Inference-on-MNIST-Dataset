@@ -1,0 +1,1362 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03-SP2-1_Full64; Runtime version U-2023.03-SP2-1_Full64;  May  7 02:57 2025
+1
+This is cycle 0 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 1 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 2 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 1
+This is hcount_in: 3
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 3 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 2
+This is hcount_in: 0
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 4 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 3
+This is hcount_in: 1
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 5 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 4
+This is hcount_in: 2
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 6 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 5
+This is hcount_in: 3
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 7 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 6
+This is hcount_in: 4
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 8 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 5
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 9 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 8
+This is hcount_in: 6
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 10 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 7
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 11 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 8
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 12 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 9
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 13 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 10
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 14 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 11
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 15 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 12
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 16 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 13
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 17 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 14
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 18 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 15
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 19 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 16
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 20 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 17
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 21 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 18
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 22 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 19
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 23 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 20
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 24 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 21
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 25 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 22
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 26 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 23
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 27 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 24
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 28 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 25
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 29 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 26
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 30 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 27
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 31 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 0, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 32 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 1
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 0
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 33 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 2
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 34 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 3
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 35 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 4
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 36 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 5
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 0
+ Convolver validity output: 0
+This is cycle 37 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 6
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 1
+ Convolver validity output: 0
+This is cycle 38 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 7
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 39 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 8
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 40 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 9
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 41 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 10
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 42 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 11
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 43 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 12
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 44 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 13
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 45 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 14
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 46 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 15
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 47 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 16
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 48 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 17
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 49 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 18
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 50 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 19
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 51 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 20
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 52 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 21
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 53 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 22
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 54 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 23
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 55 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 24
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 56 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 25
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 57 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 26
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 58 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 27
+TOP_LINE: 0, 0, 0
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 59 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 60 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 1
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 61 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 2
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 62 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 3
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 63 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 4
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 3
+ Convolver validity output: 0
+This is cycle 64 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 5
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 6
+ Convolver validity output: 0
+This is cycle 65 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 6
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 10
+ Convolver validity output: 0
+This is cycle 66 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 7
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 67 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 8
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 68 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 9
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 69 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 10
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 70 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 11
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 71 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 12
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 72 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 13
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 73 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 14
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 74 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 15
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 75 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 16
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 76 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 17
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 77 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 18
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 78 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 19
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 79 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 20
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 80 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 21
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 81 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 22
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 82 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 23
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 83 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 24
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 84 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 25
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 85 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 26
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 86 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 27
+TOP_LINE: 0, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 87 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 1, 0, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 88 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 1
+TOP_LINE: 1, 1, 0
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 89 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 2
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 90 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 3
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 15
+ Convolver validity output: 0
+This is cycle 91 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 4
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 23
+ Convolver validity output: 0
+This is cycle 92 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 5
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 0
+This is cycle 93 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 6
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 0
+This is cycle 94 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 7
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 95 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 8
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 96 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 9
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 97 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 10
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 98 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 11
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 99 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 12
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 100 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 13
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 101 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 14
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 102 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 15
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 103 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 16
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 104 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 17
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 105 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 18
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 106 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 19
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 107 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 20
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 108 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 21
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 109 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 22
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 110 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 23
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 111 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 24
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 112 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 25
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 113 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 26
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 114 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 27
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 115 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 1, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 116 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 1
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 1
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 117 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 2
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 118 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 3
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 119 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 4
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 29
+ Convolver validity output: 1
+This is cycle 120 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 5
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 29
+ Convolver validity output: 0
+This is cycle 121 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 6
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 28
+ Convolver validity output: 0
+This is cycle 122 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 7
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 123 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 8
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 124 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 9
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 125 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 10
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 126 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 11
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 127 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 12
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 128 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 13
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 129 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 14
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 130 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 15
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 131 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 16
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 132 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 17
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 133 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 18
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 134 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 19
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 135 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 20
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 136 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 21
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 137 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 22
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 138 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 23
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 139 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 24
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 140 since start
+Data from Image memory to convolution module: 1
+Data from Weight memory to convolution module: 0
+This is hcount_in: 25
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 141 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 26
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 142 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 27
+TOP_LINE: 1, 1, 1
+MID_LINE: 1, 1, 1
+BOT_LINE: 0, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 143 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 0
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 1, 1
+BOT_LINE: 1, 0, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 144 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 1
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 0, 1
+BOT_LINE: 1, 1, 0
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 145 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 2
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 146 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 3
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 147 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 4
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 26
+ Convolver validity output: 1
+This is cycle 148 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 5
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 23
+ Convolver validity output: 0
+This is cycle 149 since start
+Data from Image memory to convolution module: 0
+Data from Weight memory to convolution module: 0
+This is hcount_in: 6
+TOP_LINE: 1, 1, 1
+MID_LINE: 0, 0, 0
+BOT_LINE: 1, 1, 1
+ This is the convolver output: 20
+ Convolver validity output: 0
+$finish called from file "control_tb.sv", line 179.
+$finish at simulation time          10490000000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 10490000000 ps
+CPU Time:      0.110 seconds;       Data structure size:   0.0Mb
+Wed May  7 02:57:36 2025
