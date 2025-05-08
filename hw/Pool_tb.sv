@@ -111,6 +111,34 @@ initial begin
     for (integer i=0; i<26; i++) begin
         $display("row:%0d =%0d", i, mem3_out[i]);
     end
+    for (integer i=0; i<26; i++) begin
+        $display("CLOCK CYCLE: %0d", counter);
+        $display("TOP_LINE: %0d, %0d",top_line_out[0],top_line_out[1]);
+        $display("MID_LINE: %0d, %0d",mid_line_out[0],mid_line_out[1]);
+        $display("POOLING RESULTS: %0d", pooled_out);
+        hcount_in = i;
+        @(negedge clock);
+    end
+    $display("CLOCK CYCLE: %0d", counter);
+    $display("MEM 0");
+    for (integer i=0; i<26; i++) begin
+        $display("row:%0d =%0d", i, mem0_out[i]);
+    end
+
+    for (integer i=0; i<60; i++) begin
+        $display("CLOCK CYCLE: %0d", counter);
+        $display("TOP_LINE: %0d, %0d",top_line_out[0],top_line_out[1]);
+        $display("MID_LINE: %0d, %0d",mid_line_out[0],mid_line_out[1]);
+        $display("POOLING RESULTS: %0d", pooled_out);
+        hcount_in = i %26;
+        @(negedge clock);
+    end
+    $display("CLOCK CYCLE: %0d", counter);
+    $display("MEM 1");
+    for (integer i=0; i<26; i++) begin
+        $display("row:%0d =%0d", i, mem1_out[i]);
+    end
+    
 
     $finish;
 

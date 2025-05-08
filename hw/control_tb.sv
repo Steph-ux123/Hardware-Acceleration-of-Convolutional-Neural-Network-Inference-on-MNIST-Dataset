@@ -24,7 +24,7 @@ logic rd_img_data;
 logic [6:0] rd_wgt_addr;
 logic signed [7:0] rd_wgt_data;
 // ------------ conv ->  Pool handshake
-logic conv_valid; // valid signal to pool layer
+logic conv_valid_out; // valid signal to pool layer
 logic signed [11:0] mac_out; // convolution output
 logic [WORD-1:0] mem0_out [0:HOR-1];
 logic [WORD-1:0] mem1_out [0:HOR-1];
@@ -41,6 +41,12 @@ integer logfile;
 logic img_en_dbg;
 logic wgt_en_dbg;
 
+logic signed [11:0] pooled_out;
+logic pool_valid;
+logic signed [11:0] top_line_pool [0:1];
+logic signed [11:0] mid_line_pool [0:1];
+logic [4:0] pool_h_count_out;
+
 control dut(
     .clock(clock),
     .reset(reset),
@@ -50,7 +56,7 @@ control dut(
     .rd_img_data(rd_img_data),
     .rd_wgt_addr(rd_wgt_addr),
     .rd_wgt_data(rd_wgt_data),
-    .conv_valid(conv_valid),
+    .conv_valid_out(conv_valid_out),
     .mac_out(mac_out),
 
     .mem0_out(mem0_out),
@@ -64,7 +70,12 @@ control dut(
     .hcount_in_dbg(hcount_in_dbg),
     .hcount(hcount),
     .img_en_dbg(img_en_dbg),
-    .wgt_en_dbg(wgt_en_dbg)
+    .wgt_en_dbg(wgt_en_dbg),
+    .pooled_out(pooled_out),
+    .pool_valid(pool_valid),
+    .top_line_pool(top_line_pool),
+    .mid_line_pool(mid_line_pool),
+    .pool_h_count_out(pool_h_count_out)
 );
 
 weight_mem weights(
@@ -96,6 +107,7 @@ logic [7:0] tb_weights [0:107];
 logic tb_image [0:783];
 logic [16:0] counter;
 integer fd;
+integer pool;
 
 initial begin
     clock = 0;
@@ -104,6 +116,12 @@ initial begin
 
     logfile = $fopen("conv_output.txt", "w");
     if (logfile == 0) begin
+      $error("ERROR: could not open conv_output.txt");
+      $finish;
+    end
+
+    pool = $fopen("pool_output.txt", "w");
+    if (pool == 0) begin
       $error("ERROR: could not open conv_output.txt");
       $finish;
     end
@@ -157,7 +175,7 @@ initial begin
     counter = 0;
     @(negedge clock);
     for (int i = 0; i < 1000; i++) begin
-      if(conv_valid) begin
+      //if(conv_valid_out) begin
         $fdisplay(logfile,"This is cycle %0d since start", counter_dbg);
         $fdisplay(logfile,"Data from Image memory to convolution module: %0d", rd_img_data);
         $fdisplay(logfile, "Image enable load signal to convolution module: %0d", img_en_dbg);
@@ -168,21 +186,34 @@ initial begin
         $fdisplay(logfile,"MID_LINE: %0d, %0d, %0d",mid_line_out[0],mid_line_out[1], mid_line_out[2]);
         $fdisplay(logfile,"BOT_LINE: %0d, %0d, %0d",bot_line_out[0],bot_line_out[1], bot_line_out[2]);
         $fdisplay(logfile,"This is the convolver output: %0d", mac_out);
-        $fdisplay(logfile,"Convolver validity output: %0d", conv_valid);
+        $fdisplay(logfile,"Convolver validity output: %0d", conv_valid_out);
         $fdisplay(logfile, "------------------------------------------------------------------------");
+        $fdisplay(logfile, "Pool_h_count: %0d", pool_h_count_out);
+        $fdisplay(logfile,"TOP_LINE: %0d, %0d",top_line_pool[0],top_line_pool[1]);
+        $fdisplay(logfile,"MID_LINE: %0d, %0d",mid_line_pool[0],mid_line_pool[1]);
+        $fdisplay(logfile, "MAX POOL OUTPUT: %0d, MAX POOL VALID: %0d", pooled_out, pool_valid);
+        $fdisplay(logfile, "");
+
+      //end
+
+      if (pool_valid) begin
+        $fdisplay(pool, " %0d", pooled_out);
+
       end
-      $display(,"This is cycle %0d since start", counter_dbg);
-        $display(,"Data from Image memory to convolution module: %0d", rd_img_data);
-        $display(, "Image enable load signal to convolution module: %0d", img_en_dbg);
-        $display(, "Weight enable load signal to convolution module: %0d", wgt_en_dbg);
-        $display(,"Data from Weight memory to convolution module: %0d", rd_wgt_data);
-        $display(,"This is hcount_in: %0d", hcount_in_dbg);
-        $display(,"TOP_LINE: %0d, %0d, %0d",top_line_out[0],top_line_out[1], top_line_out[2]);
-        $display(,"MID_LINE: %0d, %0d, %0d",mid_line_out[0],mid_line_out[1], mid_line_out[2]);
-        $display(,"BOT_LINE: %0d, %0d, %0d",bot_line_out[0],bot_line_out[1], bot_line_out[2]);
-        $display(,"This is the convolver output: %0d", mac_out);
-        $display(,"Convolver validity output: %0d", conv_valid);
-        $display(, "------------------------------------------------------------------------");
+
+      $display("This is cycle %0d since start", counter_dbg);
+        $display("Data from Image memory to convolution module: %0d", rd_img_data);
+        $display( "Image enable load signal to convolution module: %0d", img_en_dbg);
+        $display( "Weight enable load signal to convolution module: %0d", wgt_en_dbg);
+        $display("Data from Weight memory to convolution module: %0d", rd_wgt_data);
+        $display("This is hcount_in: %0d", hcount_in_dbg);
+        $display("TOP_LINE: %0d, %0d, %0d",top_line_out[0],top_line_out[1], top_line_out[2]);
+        $display("MID_LINE: %0d, %0d, %0d",mid_line_out[0],mid_line_out[1], mid_line_out[2]);
+        $display("BOT_LINE: %0d, %0d, %0d",bot_line_out[0],bot_line_out[1], bot_line_out[2]);
+        $display("This is the convolver output: %0d", mac_out);
+        $display("Convolver validity output: %0d", conv_valid_out);
+        $display( "------------------------------------------------------------------------");
+        $display ("MAX POOL OUTPUT: %0d, MAX POOL VALID: %0d", pooled_out, pool_valid);
         counter = counter+1;
         @(negedge clock);
     end

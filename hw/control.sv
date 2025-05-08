@@ -18,7 +18,7 @@ module control
     output logic wgt_en_dbg,
     input logic signed [7:0] rd_wgt_data,
 // ------------ conv ->  Pool handshake
-    output logic conv_valid, // valid signal to pool layer
+    output logic conv_valid_out, // valid signal to pool layer
     output logic signed [11:0] mac_out, // convolution outputs
 
     output logic signed [11:0] pooled_out,
@@ -31,9 +31,15 @@ module control
     output logic [WORD-1:0] mid_line_out [0:2],
     output logic [WORD-1:0] bot_line_out [0:2],
 
+    output logic signed [11:0] top_line_pool [0:1],
+    output logic signed [11:0] mid_line_pool [0:1],
+
     output logic [16:0] counter_dbg,
     output logic [4:0] hcount_in_dbg,
-    output logic [4:0] hcount
+    output logic [4:0] hcount,
+    output logic [4:0] pool_h_count_out,
+
+    output logic pool_valid
 );
 
 logic [4:0] wgt_offset;
@@ -45,22 +51,36 @@ logic count_trig;
 
 assign img_en_dbg = rd_img_en;
 assign wgt_en_dbg = rd_wgt_en;
-
 assign counter_dbg =counter;
 assign hcount_in_dbg = hcount_in;
+
+
 typedef enum logic [1:0] { S_IDLE, S_COMPUTE, S_READ_CONV, S_POOL} state_t;
 state_t current_state, next_state;
+logic conv_valid;
+assign conv_valid_out = conv_valid;
+//--------------------------------------------------------------------------------
+logic [4:0] pool_h_count;
+always_ff @(posedge clock) begin
+    if (reset) begin
+        pool_h_count <= 0;
+    end
+    else if (conv_valid) begin
+        pool_h_count <= (pool_h_count + 1)%26;
+    end
+end
+assign pool_h_count_out = pool_h_count;
 
-// Code to decide valid convolutions/////////////////////////////////////
-int START = 92; // first valid cycl
-int STRIDE = 28; // 
-int WIDTH = 26;
-int ROWS = 26;
+
 
 logic signed [15:0] delta;
 logic in_all ;
-
 logic [4:0] phase; 
+
+logic [5:0] row_offset;
+logic [3:0] row_index;
+
+
 ///////////////////////////////////////////////////////////
 
 always_comb begin
@@ -77,10 +97,15 @@ always_comb begin
             rd_wgt_en = ((0 < counter) && (counter < 10)) ? 1 : 0;
             rd_wgt_addr = (counter < 9) ? counter + wgt_offset : 0; 
             hcount_in = (counter-1) % 28;
+            // logic for convolution valid information
                 delta = counter - 94;
                 in_all = (counter >= 94) && (counter < 822);
                 phase = delta % 28;
             conv_valid = in_all && (phase < 26);
+                row_offset = (counter >= 183) ? ((counter - 183) % 56): '0;
+                row_index  = (counter >= 183) ? ((counter - 183) / 56): '0;
+                pool_valid = (counter >= 183) ? ( (row_index < 13)&& (row_offset < 26)&& ((row_offset % 2) == 0)): 1'b0;
+                
         end
         default: begin next_state= S_IDLE;
         rd_img_en = 0;
@@ -143,9 +168,11 @@ pooling pool(
     .reset(reset),
     .data_valid_in(conv_valid),
     .data_in(mac_out),
-    .hcount_in(),
+    .hcount_in(pool_h_count),
 
-    .pooled_out(pooled_out)
+    .pooled_out(pooled_out),
+    .top_line_out(top_line_pool),
+    .mid_line_out(mid_line_pool)
     
 );
 

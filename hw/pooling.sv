@@ -19,23 +19,23 @@ module Line_Buff1#(
     input logic clock,
     input logic reset,
     input logic data_valid_in,
-    input logic [WORD-1:0] pixel_data_in,
+    input logic signed [WORD-1:0] pixel_data_in,
     input logic [ADDR_W-1:0] hcount_in,
 
-    output logic [WORD-1:0] line_buff_out [0:2],
+    output logic signed [WORD-1:0] line_buff_out [0:2],
     output logic [ADDR_W-1:0] hcount_out,
-    output logic [WORD-1:0] mem0_out [0:HOR-1],
-    output logic [WORD-1:0] mem1_out [0:HOR-1],
-    output logic [WORD-1:0] mem2_out [0:HOR-1],
-    output logic [WORD-1:0] mem3_out [0:HOR-1]
+    output logic signed [WORD-1:0] mem0_out [0:HOR-1],
+    output logic signed [WORD-1:0] mem1_out [0:HOR-1],
+    output logic signed [WORD-1:0] mem2_out [0:HOR-1],
+    output logic signed [WORD-1:0] mem3_out [0:HOR-1]
 
 
 );
 
-logic [WORD-1:0] mem0 [0:HOR-1];
-logic [WORD-1:0] mem1 [0:HOR-1];
-logic [WORD-1:0] mem2 [0:HOR-1];
-logic [WORD-1:0] mem3 [0:HOR-1];
+logic signed [WORD-1:0] mem0 [0:HOR-1];
+logic signed [WORD-1:0] mem1 [0:HOR-1];
+logic signed [WORD-1:0] mem2 [0:HOR-1];
+logic signed [WORD-1:0] mem3 [0:HOR-1];
 
 assign mem0_out = mem0;
 assign mem1_out = mem1;
@@ -43,7 +43,7 @@ assign mem2_out = mem2;
 assign mem3_out = mem3;
 
 logic[1:0] current_write;
-logic [WORD-1:0] out0,out1,out2;
+logic signed [WORD-1:0] out0,out1,out2;
 logic valid;
 
 always_ff @(posedge clock) begin
@@ -106,9 +106,13 @@ always_ff @(posedge clock) begin
     if (reset) begin
         current_write =0;
     end
-    if (data_valid_in && (hcount_in == 25)) begin
+    if ((hcount_in == 25)) begin
             current_write <= current_write + 1'd1;
         end
+end
+
+always_ff @(posedge clock) begin
+    $display(current_write);
 end
 
   /// outputs
@@ -134,20 +138,20 @@ module pooling#(
     input logic clock,
     input logic reset,
     input logic data_valid_in,
-    input logic [WORD-1:0] data_in,
+    input logic signed [WORD-1:0] data_in,
     input logic [ADDR_W-1:0] hcount_in,
 
     output logic signed [11:0] pooled_out,
-    output logic [WORD-1:0] mem0_out [0:HOR-1],
-    output logic [WORD-1:0] mem1_out [0:HOR-1],
-    output logic [WORD-1:0] mem2_out [0:HOR-1],
-    output logic [WORD-1:0] mem3_out [0:HOR-1],
-    output logic [WORD-1:0] top_line_out [0:1],
-    output logic [WORD-1:0] mid_line_out [0:1]
+    output logic signed [WORD-1:0] mem0_out [0:HOR-1],
+    output logic signed [WORD-1:0] mem1_out [0:HOR-1],
+    output logic signed [WORD-1:0] mem2_out [0:HOR-1],
+    output logic signed [WORD-1:0] mem3_out [0:HOR-1],
+    output logic signed [WORD-1:0] top_line_out [0:1],
+    output logic signed [WORD-1:0] mid_line_out [0:1]
 );
 ///////internal signals///////
 
-logic [WORD-1:0] line_buff_out [0:2];
+logic signed [WORD-1:0] line_buff_out [0:2];
 
 /////////////////////////////////
 
@@ -166,12 +170,12 @@ Line_Buff1 lb(
     .mem3_out(mem3_out)
 );
 
-logic [WORD-1:0] top_line [0:1];
-logic [WORD-1:0] mid_line [0:1];
+logic signed [WORD-1:0] top_line [0:1];
+logic signed [WORD-1:0] mid_line [0:1];
 
-logic [WORD-1:0] comparison1;
-logic [WORD-1:0] comparison2;
-logic [WORD-1:0] comparison3;
+logic signed [WORD-1:0] comparison1;
+logic signed [WORD-1:0] comparison2;
+logic signed [WORD-1:0] comparison3;
 
 assign top_line_out = top_line;
 assign mid_line_out = mid_line;
