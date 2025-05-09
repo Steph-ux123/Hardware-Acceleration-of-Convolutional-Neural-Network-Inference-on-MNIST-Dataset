@@ -147,7 +147,7 @@ module convolver#(
     input logic weight_en,
     //input logic [3:0] weight_add,
 
-    output logic signed [11:0] mac_out,
+    output logic signed [7:0] mac_out,
     output logic [ADDR_W-1:0] hcount,
     output logic [WORD-1:0] mem0_out [0:HOR-1],
     output logic [WORD-1:0] mem1_out [0:HOR-1],
@@ -297,11 +297,11 @@ always_ff @(posedge clock) begin
 
         partial3_add1 <= partial2_add1 + partial2_add2;
 
-        mac_out <= partial3_add1 +part_mult8;
+        acc <= partial3_add1 +part_mult8;
 
     end
 end
 
-//assign mac_out = (acc > 0) ? acc : 0; /// ReLu activation function
+assign mac_out =  (acc > 127) ? 127 : (acc < -128) ? -128 : acc; /// ReLu activation function
 
 endmodule

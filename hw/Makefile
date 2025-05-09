@@ -70,7 +70,7 @@ SHELL := $(SHELL) -o pipefail
 # P1 TODO: change TESTBENCH and SOURCES to match your current modules
 # options for SOURCES:   ps4-assign.sv, ps4-if_else.sv | ps8.sv     | rps4.sv
 # options for TESTBENCH: ps4_test.sv                   | ps8_test.sv| rps4_test.sv
-TESTBENCH   = control_tb.sv
+TESTBENCH   = image_test.sv
 SOURCES     = control.sv\
 			  convolver.sv\
 			  WMem.sv\

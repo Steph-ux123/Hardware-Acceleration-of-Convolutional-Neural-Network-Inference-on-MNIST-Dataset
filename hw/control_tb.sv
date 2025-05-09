@@ -25,7 +25,7 @@ logic [6:0] rd_wgt_addr;
 logic signed [7:0] rd_wgt_data;
 // ------------ conv ->  Pool handshake
 logic conv_valid_out; // valid signal to pool layer
-logic signed [11:0] mac_out; // convolution output
+logic signed [7:0] mac_out; // convolution output
 logic [WORD-1:0] mem0_out [0:HOR-1];
 logic [WORD-1:0] mem1_out [0:HOR-1];
 logic [WORD-1:0] mem2_out [0:HOR-1];
@@ -41,10 +41,10 @@ integer logfile;
 logic img_en_dbg;
 logic wgt_en_dbg;
 
-logic signed [11:0] pooled_out;
+logic signed [7:0] pooled_out;
 logic pool_valid;
-logic signed [11:0] top_line_pool [0:1];
-logic signed [11:0] mid_line_pool [0:1];
+logic signed [7:0] top_line_pool [0:1];
+logic signed [7:0] mid_line_pool [0:1];
 logic [4:0] pool_h_count_out;
 
 control dut(
@@ -108,20 +108,27 @@ logic tb_image [0:783];
 logic [16:0] counter;
 integer fd;
 integer pool;
+integer conv;
 
 initial begin
     clock = 0;
     reset = 0;
     start = 0;
 
-    logfile = $fopen("conv_output.txt", "w");
+    logfile = $fopen("debug.txt", "w");
     if (logfile == 0) begin
-      $error("ERROR: could not open conv_output.txt");
+      $error("ERROR: could not open debug.txt");
       $finish;
     end
 
     pool = $fopen("pool_output.txt", "w");
     if (pool == 0) begin
+      $error("ERROR: could not open pool_output.txt");
+      $finish;
+    end
+
+    conv = $fopen("conv_output.txt", "w");
+    if (conv == 0) begin
       $error("ERROR: could not open conv_output.txt");
       $finish;
     end
@@ -196,9 +203,14 @@ initial begin
 
       //end
 
-      if (pool_valid) begin
-        $fdisplay(pool, " %0d", pooled_out);
+      if (conv_valid_out) begin
+        $fdisplay(conv,"Cycle: %0d", counter_dbg);
+        $fdisplay(conv, "-------------------- %0d", mac_out);
+      end
 
+      if (pool_valid) begin
+        $fdisplay(pool,"Cycle: %0d", counter_dbg);
+        $fdisplay(pool, "-------------------- %0d", pooled_out);
       end
 
       $display("This is cycle %0d since start", counter_dbg);
