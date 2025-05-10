@@ -51,9 +51,10 @@
 /*
  * Information about our device
  */
+/*
 struct accelerator_dev {
-	struct resource res; /* Resource: our registers */
-	void __iomem *virtbase; /* Where registers can be accessed in memory */
+	struct resource res; // Resource: our registers
+	void __iomem *virtbase; // Where registers can be accessed in memory
 		//u8 layer1OutputBuf[LAYER1_OUTPUT_SIZE];
 		//uint8_t layer1Idx;
 		short layer1OutputComplete;
@@ -71,6 +72,23 @@ struct accelerator_dev {
 		int running;
 		int writeInputData;
 } dev;
+*/
+
+struct accelerator_dev {
+	struct miscdevice misc_dev; /* miscdevice for this instance*/
+	struct resource res; /* Resource: our registers */
+	void __iomem *virtbase; /* Where registers can be accessed in memory */
+	char *name; /* Identifier for different accelerator files */
+
+	short outputComplete;
+	short validFlag;
+	short startFlag;
+	short loadDoneFlag;
+	u8 readData;
+
+	int running;
+	int writeInputData;
+}
 
 static void write_input_layer(int data, int layer)
 {
@@ -210,11 +228,13 @@ static const struct file_operations accelerator_fops = {
 };
 
 /* Information about our device for the "misc" framework -- like a char dev */
+/*
 static struct miscdevice accelerator_misc_device = {
 	.minor		= MISC_DYNAMIC_MINOR,
 	.name		= DRIVER_NAME,
 	.fops		= &accelerator_fops,
 };
+*/
 
 /*
  * Initialization code: get resources (registers) and display
@@ -222,58 +242,112 @@ static struct miscdevice accelerator_misc_device = {
  */
 static int __init accelerator_probe(struct platform_device *pdev)
 {
-        //vga_ball_color_t beige = { 0xf9, 0xe4, 0xb7 };
+	const struct of_device_id *match;
+	const char *device_name_from_dt;
+	enum accel_hw_type hw_type; /* hw type identifier */
+        struct accelerator_dev *idev; /* pointer to the instance-specific data*/
 	int ret;
 
-	/* Register ourselves as a misc device: creates /dev/vga_ball */
-	ret = misc_register(&accelerator_misc_device);
+	match = of_match_device(accelerator_of_match, &pdev->dev);
+	hw_type = (enum accel_hw_type)match->data; /* get the type */
+
+	/* Allocate memory for device instance */
+	idev = devm_kzalloc(&pdev->dev, sizeof(*idev), GFP_KERNEL);
+	if (!idev) {
+        	dev_err(&pdev->dev, "Failed to allocate memory for instance\n");
+        	return -ENOMEM;
+	}
+	idev->pdev = pdev; // Store platform_device
 
 	/* Get the address of our registers from the device tree */
-	ret = of_address_to_resource(pdev->dev.of_node, 0, &dev.res);
+	ret = of_address_to_resource(pdev->dev.of_node, 0, &idev->res);
 	if (ret) {
-		ret = -ENOENT;
-		goto out_deregister;
+		return -ENOENT;
 	}
 
 	/* Make sure we can use these registers */
-	if (request_mem_region(dev.res.start, resource_size(&dev.res),
-			       DRIVER_NAME) == NULL) {
-		ret = -EBUSY;
-		goto out_deregister;
+	if (devm_request_mem_region(&pdev->dev, idev->res.start, resource_size(&idev->res),
+			       dev_name(&pdev->dev)) == NULL) {
+		return -EBUSY;
 	}
 
 	/* Arrange access to our registers */
-	dev.virtbase = of_iomap(pdev->dev.of_node, 0);
-	if (dev.virtbase == NULL) {
-		ret = -ENOMEM;
-		goto out_release_mem_region;
+	idev->virtbase = devm_ioremap_nocache(&pdev->dev, idev->res.start, resource_size(&idev->res));
+	if (idev->virtbase == NULL) {
+		return -ENOMEM;
 	}
 
-	return 0;
+	/* Identify and probe corresponding hw type
+	switch (hw_type) {
+		case CONVOLVER:
+		dev_info(&pdev->dev, "Probing a Convolver accelerator\n");
+		// Specific setup for convolver, e.g., different register offsets
+		// iowrite32(INIT_VAL_CONV, idev->virtbase + CONV_SPECIFIC_REG);
+		break;
+	case POOLING_UNIT:
+		dev_info(&pdev->dev, "Probing a Pooling accelerator\n");
+		// Specific setup for pooling unit
+		// iowrite32(INIT_VAL_POOL, idev->virtbase + POOL_SPECIFIC_REG);
+		break;
+	default:
+		dev_warn(&pdev->dev, "Probing an unknown accelerator type\n");
+		// Generic setup or error
+		break;
+	} */
 
+
+	/* Configure the miscdevice structure for current instance (as opposed to globally) */
+	idev->misc_dev.minor = MISC_DYNAMIC_MINOR;
+	idev->misc_dev.fops = &accelerator_fops;
+
+	if (of_property_read_string(pdev->dev.of_node, "label", &device_name_from_dt) == 0) {
+		idev->misc_dev.name = devm_kasprintf(&pdev->dev, GFP_KERNEL, "%s", device_name_from_dt);
+	} else {
+		// Fallback: use platform device name, ensure it's unique enough or add an id
+		idev->misc_dev.name = devm_kasprintf(&pdev->dev, GFP_KERNEL, "%s_%d", pdev->name, pdev->id);
+	}
+
+	/* Register current instance */
+	ret = misc_register(&idev->misc_dev);
+	if (ret) {
+		return ret;
+	}
+
+	/* Store instance-specific data with platform-device */
+	platform_set_drvdata(pdev, idev);
+
+	return 0;
+/*
 out_release_mem_region:
 	release_mem_region(dev.res.start, resource_size(&dev.res));
 out_deregister:
 	misc_deregister(&accelerator_misc_device);
 	return ret;
+*/
 }
 
 /* Clean-up code: release resources */
 static int accelerator_remove(struct platform_device *pdev)
 {
-	iounmap(dev.virtbase);
-	release_mem_region(dev.res.start, resource_size(&dev.res));
-	misc_deregister(&accelerator_misc_device);
+	struct accelerator_dev *idev = platform_get_drvdata(pdev);
+	if (idev) misc_deregister(&idev->misc_dev);
 	return 0;
 }
 
+/* Type handling for device tree and probing */
+enum accel_hw_type {
+    CONVOLVER,
+    POOLING,
+};
+
 /* Which "compatible" string(s) to search for in the Device Tree */
 #ifdef CONFIG_OF
-static const struct of_device_id vga_ball_of_match[] = {
-	{ .compatible = "csee4840,vga_ball-1.0" },
+static const struct of_device_id accelerator_of_match[] = {
+	{ .compatible = "csee4840,convolver-1.0", .data = (void *)CONVOLVER },
+	{ .compatible = "csee4840,pooling-1.0", .data = (void *)POOLING},
 	{},
 };
-MODULE_DEVICE_TABLE(of, vga_ball_of_match);
+MODULE_DEVICE_TABLE(of, accelerator_of_match);
 #endif
 
 /* Information for registering ourselves as a "platform" driver */
@@ -281,16 +355,17 @@ static struct platform_driver accelerator_driver = {
 	.driver	= {
 		.name	= DRIVER_NAME,
 		.owner	= THIS_MODULE,
-		.of_match_table = of_match_ptr(vga_ball_of_match),
+		.of_match_table = of_match_ptr(accelerator_of_match),
 	},
-	.remove	= __exit_p(accelerator_remove),
+	.probe = accelerator_probe,
+	.remove	= accelerator_remove,
 };
 
 /* Called when the module is loaded: set things up */
 static int __init accelerator_init(void)
 {
 	pr_info(DRIVER_NAME ": init\n");
-	return platform_driver_probe(&accelerator_driver, accelerator_probe);
+	return platform_driver_register(&accelerator_driver);
 }
 
 /* Calball when the module is unloaded: release resources */
