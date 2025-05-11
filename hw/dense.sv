@@ -19,33 +19,36 @@ assign count_dbg = count;
 
 always_ff @(posedge clock) begin
     if (reset) begin
-        mult <= '0;
-        sum <= '0;
+        mult <= 0;
+        sum <= 0;
 
     end
-    else if (count == 2030) begin
-        sum <= 0;
+    else if (count == 2029) begin
+        sum <= mult;
     end
     else if (enable) begin
         mult <= data_in * weight;
         sum <=  sum + mult;
     end 
+    else begin
+        mult <= 0;
+    end
 end
 
 always_ff @(posedge clock) begin
     if (reset) begin
         count <= 0;
     end
-    else if (count == 2030) begin
-        count <= 0 ;
+    else if (count == 2029) begin
+        count <= 2 ;
     end
     else if (enable) begin
         count <= count +1;
     end
 end
 
-assign output_data = (count == 2030) ? sum : 0;
-assign dense_valid = (count == 2030) ? 1 : 0;
+assign output_data =  sum;
+assign dense_valid = (count == 2029) ? 1 : 0;
 
 
 

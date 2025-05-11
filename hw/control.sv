@@ -21,19 +21,25 @@ module control
     input logic signed [7:0] dense_in,
     input logic dense_start,
 
-//--------- image memory interface (read-only) -----
-    output logic image_write_en_out,
-    output logic [11:0] img_wr_addr_out,
-    output logic img_data_out,
+    output logic signed [2045:0] dense_data,
+    output logic dense_valid,
 
-    output logic [9:0] rd_img_addr,
+//--------- image memory interface (read-only) -----
+    //output logic image_write_en_out,
+    //output logic [11:0] img_wr_addr_out,
+    //output logic img_data_out,
+
+    //output logic [9:0] rd_img_addr,
     output logic img_en_dbg,
-    input logic rd_img_data,
+    //input logic rd_img_data,
 //--------- weight memory interface (read only)  -----
     output logic [6:0] rd_wgt_addr,
     output logic wgt_en_dbg,
     input logic signed [7:0] rd_wgt_data,
-
+//------------ dense weights memory interface (read only) ---
+    input logic signed [7:0] dense_weight,
+    output logic [14:0] dense_wgt_addr,
+    output logic dense_wgt_en,
 
     // ------------ conv ->  Pool handshake debug
     output logic conv_valid_out, // valid signal to pool layer
@@ -63,6 +69,8 @@ logic [4:0] hcount_in;
 logic [16:0] counter;
 logic count_trig;
 logic conv_valid;
+logic dense_en;
+
 
 typedef enum logic [2:0] { S_IDLE, S_LOAD, S_COMPUTE, S_OFFSET, S_PAUSE, S_DENSE} state_t;
 state_t current_state, next_state;
@@ -72,10 +80,17 @@ assign img_en_dbg = rd_img_en;
 assign wgt_en_dbg = rd_wgt_en;
 assign counter_dbg =counter;
 assign hcount_in_dbg = hcount_in;
+assign dense_wgt_en = dense_en;
 
 // ----------------- Write logic for image data from software into hardware --------
 logic image_write_en;
-logic [11:0] im_wr_addr;
+logic [9:0] im_wr_addr;
+logic image_write_en_out;
+logic [9:0] img_wr_addr_out;
+logic img_data_out;
+
+logic [9:0] rd_img_addr;
+logic rd_img_data;
 
 assign image_write_en_out = image_write_en;
 assign img_wr_addr_out = im_wr_addr;
@@ -144,6 +159,16 @@ always_ff @(posedge clock) begin
     end
 end
 
+///--------------- Dense Weight logic ---------------------------------------
+always_ff @(posedge clock) begin
+    if(reset) begin
+        dense_wgt_addr <= '0;
+    end
+    else if (next_state == S_DENSE || current_state == S_DENSE) begin
+        dense_wgt_addr <= dense_wgt_addr + 1;
+    end
+end
+
 /// ---------------------------- Control FSM -------------------------------------
 
 always_comb begin
@@ -194,9 +219,11 @@ always_comb begin
         end
 
         S_DENSE : begin
+            dense_en = 1;
         end
 
         default: begin next_state= S_IDLE;
+        dense_en = 0;
         image_write_en = 0;
         rd_img_en = 0;
         rd_img_addr = 0;
@@ -241,17 +268,44 @@ convolver conv(
 
 // ------------------------- Pooling Layer  instation logic ----------------------------------
 pooling pool(
-    // ----------- INPUTS -------------------
+    // ----------- INPUTS --------------------------------------------------------------------
     .clock(clock),
     .reset(reset),
     .data_valid_in(conv_valid),
     .data_in(mac_out),
     .hcount_in(pool_h_count),
 
-    // ----------  OUTPUTS -----------------
+    // ----------  OUTPUTS --------------------------------------------------------------------
     .pooled_out(pooled_out),
     .top_line_out(top_line_pool),
     .mid_line_out(mid_line_pool)  
+);
+
+// ------------------------ Dense Layer instantiation logic ----------------------
+
+dense dense1(
+    // ------------ INPUTS -------------------------------------------------------
+    .clock(clock),
+    .reset(reset),
+    .data_in(dense_in),
+    .weight(dense_weight),
+    .enable(dense_en),
+
+    // -------------- OUTPUTS -----------------------------------------------------
+    .output_data(dense_data),
+    .dense_valid(dense_valid),
+    .count_dbg()
+);
+
+// ----------------------- Image Mem instantiation logic ----------------------------
+image_mem image(
+    .clk(clock),
+    .we_b(image_write_en_out),
+    .data_in_b(img_data_out),
+    .addr_b(img_wr_addr_out),
+
+    .addr_a(rd_img_addr),
+    .data_out_a(rd_img_data)
 );
 
 
