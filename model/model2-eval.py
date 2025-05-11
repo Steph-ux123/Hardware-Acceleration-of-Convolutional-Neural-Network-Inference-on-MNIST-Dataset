@@ -33,8 +33,8 @@ model = keras.Sequential([
     keras.Input(shape=input_shape),
     layers.Conv2D(12, (3,3), activation="relu"),
     layers.MaxPooling2D((2,2)),
-    layers.Conv2D(12, (3,3), activation="relu"),
-    layers.MaxPooling2D((2,2)),
+    #layers.Conv2D(12, (3,3), activation="relu"),
+    #layers.MaxPooling2D((2,2)),
     layers.Flatten(),
     layers.Dense(num_classes, activation="softmax"),
 ])
@@ -113,21 +113,71 @@ out_dir = pathlib.Path("quartus_weights_mif")
 out_dir.mkdir(exist_ok=True)
 print("Exporting weights to Quartus .mif files in", out_dir)
 
-tensors = model.get_weights()
-# After TFLite conversion, use float tensors and quantization parameters to match INT8 layout
-for idx, arr in enumerate(tensors):
-    # reshape conv kernels (kh,kw,in_ch,out_ch)->(out_ch,in_ch,kh,kw)
-    if arr.ndim == 4:
-        arr = np.transpose(arr, (3,2,0,1))
-    # compute scale same as converter
-    mx = np.max(np.abs(arr))
-    scale = mx / 127.0 if mx != 0 else 1.0
-    # quantize
-    q = np.round(arr / scale).astype(np.int8).flatten()
+interpreter = tf.lite.Interpreter(model_path="mnist_int8.tflite")
+
+#print(interpreter._get_ops_details())
+#
+## Get number of subgraphs
+#num_subgraphs = interpreter._get_ops_details()
+#
+## Allocate tensors for each subgraph
+#for i in range(len(num_subgraphs)):
+#    interpreter._interpreter.SetSubgraph(i)
+interpreter.allocate_tensors()
+
+# Get all tensor details
+tensor_details = interpreter.get_tensor_details()
+
+ # Filter for *constant* weight tensors only — ignore activation/output tensors.
+ # Converter‑generated constant weights typically carry the prefix "tfl.pseudo_qconst".
+weight_tensors = [
+	t for t in tensor_details
+	if t['quantization_parameters']['scales'].size > 0
+	and t['name'].startswith("tfl.pseudo_qconst")
+]
+
+# ---- Order weight tensors by layer execution sequence --------------
+# tf.lite.Interpreter._get_ops_details() yields the ops in the exact
+# order the runtime will execute them.  Each op lists its input‑tensor
+# indices.  Walk through that list and note the first time each
+# weight‑tensor index appears; sort weights by that rank.
+ops_details = interpreter._get_ops_details()  # private but fine for tooling
+exec_order = {}
+for rank, op in enumerate(ops_details):
+    for t_idx in op["inputs"]:
+        if t_idx not in exec_order:
+            exec_order[t_idx] = rank  # first touch = execution order
+
+# Give any tensors that never appear in an op input a large rank
+# so they fall to the end but are still processed.
+weight_tensors = sorted(
+    weight_tensors,
+    key=lambda t: exec_order.get(t["index"], 1_000_000)
+)
+# --------------------------------------------------------------------
+
+txt = out_dir / f"weight_tensors.txt"
+with open(txt, "w") as f:
+    f.write(f"{weight_tensors}\n")
+
+for idx, tensor in enumerate(weight_tensors):
+    # Get the quantized weights
+    weights = interpreter.get_tensor(tensor['index'])
+    scale = tensor['quantization_parameters']['scales'][0]
+    zero_point = tensor['quantization_parameters']['zero_points'][0]
+
+    # Reshape conv kernels if needed (kh,kw,in_ch,out_ch)->(out_ch,in_ch,kh,kw)
+    if len(weights.shape) == 4:
+        weights = np.transpose(weights, (3,2,0,1))
+
+    # Flatten the weights
+    q = weights.flatten()
     depth = q.size
     width = 8
 
-    mif = out_dir / f"tensor{idx}.mif"
+    # Encode the original tensor name in the filename for clarity
+    safe_name = tensor["name"].replace("/", "_").replace(";", "_")
+    mif = out_dir / f"{idx:02d}_{safe_name}.mif"
     with open(mif, "w") as f:
         f.write(f"DEPTH = {depth};\n")
         f.write(f"WIDTH = {width};\n")
@@ -137,4 +187,47 @@ for idx, arr in enumerate(tensors):
         for addr, val in enumerate(q):
             f.write(f"    {addr:04X} : {(val & 0xFF):02X};\n")
         f.write("END;\n")
-    print(f"Written {mif} (scale={scale:.6f})")
+
+    print(f"Written {mif} (scale={scale:.6f}, zero_point={zero_point})")
+
+
+# === EXTRA: Preview first‑convolution feature maps ==========================
+# Grab the first test image, quantize it with the same scale/zero‑point as the
+# model input, run one inference, and then pull out the tensor that contains
+# the output of the *first* convolution (index 8 in this model).
+print("\n--- First‑convolution output (de‑quantized) for test image 0 ---")
+feat_interp = tf.lite.Interpreter(
+    model_path="mnist_int8.tflite",
+    experimental_preserve_all_tensors=True   # <-- key flag
+)
+feat_interp.allocate_tensors()
+
+# 2.  Quantise one test image exactly like the model expects
+in_info          = feat_interp.get_input_details()[0]
+in_scale, in_zp  = in_info["quantization"]
+img0_q = np.clip(
+    np.round(x_test[0:1] / in_scale + in_zp),
+    -128, 127
+).astype(np.int8)
+feat_interp.set_tensor(in_info["index"], img0_q)
+
+# 3.  Run the network once
+feat_interp.invoke()
+
+# 4.  Locate the first‑convolution output tensor
+conv1_details = next(
+    t for t in feat_interp.get_tensor_details()
+    if t["name"].startswith("sequential_1/conv2d_1/Relu")
+)
+conv1_q = feat_interp.get_tensor(conv1_details["index"])
+
+# 5.  De‑quantise to float so it’s human‑readable
+c_scale, c_zp = conv1_details["quantization"]
+conv1_i = conv1_q
+conv1_f = (conv1_q.astype(np.float32) - c_zp) * c_scale
+
+# 6.  Inspect a small patch (top‑left 5×5 of channel 0)
+print("\n--- First‑convolution output (de‑quantised) for test image 0 ---")
+print(conv1_i[0,:,:,0])
+print(conv1_f[0,:,:,0])
+#print(conv1_f[0, :5, :5, 0])
