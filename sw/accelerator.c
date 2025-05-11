@@ -88,7 +88,7 @@ struct accelerator_dev {
 
 	int running;
 	int writeInputData;
-}
+} dev;
 
 static void write_input_layer(int data, int layer)
 {
@@ -146,14 +146,22 @@ static void read_output_layer(int layer)
  */
 static long accelerator_ioctl(struct file *f, unsigned int cmd, unsigned long arg)
 {
+	struct accelerator_dev *idev = f->private_data;	
 	accelerator_arg_t vla;
 
+	if (!idev) {
+		pr_err(DRIVE_NAME ": ioctl called with no instance data\n");
+		return -ENODEV;
+	}
+
 	switch (cmd) {
-	case ACCEL_WRITE_LAYER1_INPUT:
+	case ACCEL_WRITE_INPUT:
 		if (copy_from_user(&vla, (accelerator_arg_t *) arg,
 				   sizeof(accelerator_arg_t)))
 			return -EACCES;
-		write_input_layer(&vla.layer1.input_byte, 1);
+		// write_input_layer(&vla.layer1.input_byte, 1);
+		iowrite8(vla.input_byte, idev->virtbase + ACCEL_REG_INPUT);
+		idev->writeInputData = vla.input_byte;
 		break;
 	case ACCEL_READ_LAYER1_OUTPUT:
 		read_output_layer(1);
@@ -223,7 +231,9 @@ static long accelerator_ioctl(struct file *f, unsigned int cmd, unsigned long ar
 
 /* The operations our device knows how to do */
 static const struct file_operations accelerator_fops = {
-	.owner		= THIS_MODULE,
+	.owner		    = THIS_MODULE,
+	.open           = accelerator_open,
+	.close          = accelerator_close,
 	.unlocked_ioctl = accelerator_ioctl,
 };
 
@@ -326,7 +336,41 @@ out_deregister:
 */
 }
 
-/* Clean-up code: release resources */
+/* Find instance specific driver (depending on layer) */
+static int accelerator_open(struct inode *inode, struct file *file)
+{
+	struct miscdevice *miscdev = file->private_data; // get misc device struct
+	struct accelerator_dev *idev;
+
+	/* Get the pointer to containing struct accelerator_dev */
+	idev = container_of(miscdev, struct accelerator_dev, misc_dev);
+	if (!idev) {
+		pr_err(DRIVE_NAME ": could not retrieve instance data in open\n");
+		return -ENODEV;
+	}
+
+	/* Make file data easy to access in other helper functions */
+	file->private_data = idev;
+
+	/* Access idev->hw_type for type-specific open logic */
+    // dev_info(&idev->pdev->dev, "Device %s opened (type: %d)\n", idev->misc_dev.name, idev->hw_type);
+
+	return 0;
+}
+
+/* Clean-up code: release resources for single open instance of the device file */
+static int accelerator_close(struct inode *inode, struct file *file)
+{
+	struct accelerator_dev *idev = file->private_data;
+	if (!idev) {
+		pr_err(DRIVE_NAME ": could not retrieve instance data in close\n");
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+/* Clean-up code: release resources for overall driver */
 static int accelerator_remove(struct platform_device *pdev)
 {
 	struct accelerator_dev *idev = platform_get_drvdata(pdev);
@@ -337,14 +381,14 @@ static int accelerator_remove(struct platform_device *pdev)
 /* Type handling for device tree and probing */
 enum accel_hw_type {
     CONVOLVER,
-    POOLING,
+    DENSE,
 };
 
 /* Which "compatible" string(s) to search for in the Device Tree */
 #ifdef CONFIG_OF
 static const struct of_device_id accelerator_of_match[] = {
 	{ .compatible = "csee4840,convolver-1.0", .data = (void *)CONVOLVER },
-	{ .compatible = "csee4840,pooling-1.0", .data = (void *)POOLING},
+	{ .compatible = "csee4840,dense-1.0", .data = (void *)DENSE },
 	{},
 };
 MODULE_DEVICE_TABLE(of, accelerator_of_match);
