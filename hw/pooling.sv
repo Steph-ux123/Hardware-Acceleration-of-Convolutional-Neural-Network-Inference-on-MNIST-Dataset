@@ -111,9 +111,6 @@ always_ff @(posedge clock) begin
         end
 end
 
-always_ff @(posedge clock) begin
-    $display(current_write);
-end
 
   /// outputs
     assign line_buff_out[0] = out0;  // pixel @(h, v-3)

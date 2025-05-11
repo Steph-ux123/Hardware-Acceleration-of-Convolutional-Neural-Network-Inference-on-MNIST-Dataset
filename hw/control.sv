@@ -18,6 +18,9 @@ module control
     output logic pool_valid_out,
     output logic signed [7:0] pooled_out,
 
+    input logic signed [7:0] dense_in,
+    input logic dense_start,
+
 //--------- image memory interface (read-only) -----
     output logic image_write_en_out,
     output logic [11:0] img_wr_addr_out,
@@ -53,7 +56,7 @@ module control
 );
 
 // ----------------- Internal signal ---------------------
-logic [4:0] wgt_offset;
+logic [6:0] wgt_offset;
 logic rd_img_en; // enable signal to convolution module
 logic rd_wgt_en; // enable signal to convolution module
 logic [4:0] hcount_in;
@@ -61,6 +64,8 @@ logic [16:0] counter;
 logic count_trig;
 logic conv_valid;
 
+typedef enum logic [2:0] { S_IDLE, S_LOAD, S_COMPUTE, S_OFFSET, S_PAUSE, S_DENSE} state_t;
+state_t current_state, next_state;
 
 assign conv_valid_out = conv_valid;
 assign img_en_dbg = rd_img_en;
@@ -111,16 +116,21 @@ logic [3:0] row_index;
 ///--------------- Start trigger for FSM ot move out of IDLE state -----------------------
 always_ff @(posedge clock) begin
     if (reset) begin
-        counter <= 0;
         count_trig <= 0;
     end
     else begin
-        if (start) begin
+        if (image_load_done) begin
             count_trig <= 1;
         end
-        if(count_trig) begin
+    end
+end
+
+always_ff @( posedge clock ) begin 
+    if (reset || (next_state == S_OFFSET)) begin
+        counter <= 0;
+    end
+    else if (count_trig) begin
         counter <= counter+1;
-        end
     end
 end
 
@@ -129,12 +139,12 @@ always_ff @(posedge clock) begin
     if(reset) begin
         wgt_offset <= 0;
     end
+    else if (current_state == S_OFFSET) begin
+        wgt_offset <= wgt_offset + 9;
+    end
 end
 
 /// ---------------------------- Control FSM -------------------------------------
-
-typedef enum logic [1:0] { S_IDLE, S_LOAD, S_COMPUTE, S_POOL} state_t;
-state_t current_state, next_state;
 
 always_comb begin
     case (current_state)
@@ -167,8 +177,25 @@ always_comb begin
                 row_offset = (counter >= 183) ? ((counter - 183) % 56): '0;
                 row_index  = (counter >= 183) ? ((counter - 183) / 56): '0;
             pool_valid = (counter >= 183) ? ( (row_index < 13)&& (row_offset < 26) && ((row_offset % 2) == 0)): 1'b0;
+
+            next_state = (counter == 879) ? S_OFFSET : S_COMPUTE;
                 
         end
+
+        S_OFFSET : begin
+            pool_valid = 0;
+            next_state = (wgt_offset == 99) ? S_PAUSE : S_COMPUTE;
+        end
+
+        S_PAUSE : begin
+            if(dense_start) begin
+                next_state = S_DENSE;
+            end
+        end
+
+        S_DENSE : begin
+        end
+
         default: begin next_state= S_IDLE;
         image_write_en = 0;
         rd_img_en = 0;
@@ -176,6 +203,7 @@ always_comb begin
         rd_wgt_en = 0;
         rd_wgt_addr = 0;
         hcount_in = 0;
+        pool_valid= 0;
         conv_valid =0;
         end
     endcase
