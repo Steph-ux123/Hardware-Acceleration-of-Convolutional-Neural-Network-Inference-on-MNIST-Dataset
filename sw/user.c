@@ -181,6 +181,9 @@ int main()
 {
   accelerator_arg_t vla;
   int i;
+
+  int conv_fd, dense_fd
+  static const char filename[] = "/dev/convolver";
   static const char filename[] = "/dev/accelerator";
 
   printf("Accelerator Userspace program started\n");
@@ -197,4 +200,13 @@ int main()
 
   printf("Accelerator Userspace program terminating\n");
   return 0;
+
+  // send start_image flag
+
+  // send image (784 bits)
+
+  // send image_done flag
+
+  // read 
+
 }
