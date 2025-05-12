@@ -12,8 +12,10 @@
 
 #include "user.h" //header file
 
-#include <stdint.h> 
-#include <stdlib.h> 
+#include <stdint.h>
+#include <stdlib.h>
+
+#define IMAGE_SIZE 784
 
 int control_fd;
 //static const char *device_node = "/dev/control"; // As per DRIVER_NAME in original control.c 
@@ -67,7 +69,7 @@ int main() {
 
   /* Open image file and create image buffer */
   FILE *im_fp;
-  int image_buffer[784];
+  int image_buffer[IMAGE_SIZE];
   char *image_path = "";
   im_fp = fopen(image_path, "rb");
   if (im_fp == NULL) {
@@ -88,7 +90,7 @@ int main() {
   while (1) {
 	// Error checking for ioctl call
 	if (read_dense_done_sig(&dense_done_status) != 0) {
-		perror("ioctl(ACCEL_DENSE_DONE_SIG) failed");
+		perror("ioctl(CONTROL_READ_DENSE_DONE) failed");
 		return EXIT_FAILURE;
 	}
 
@@ -104,11 +106,11 @@ int main() {
 
   //4. READ OUT DENSE OUTPUTS
   if (read_dense_outputs(&dense_outputs) != 0) {
-	perror("ioctl(ACCEL_READ_DENSE_OUTPUTS) failed");
+	perror("ioctl(CONTROL_READ_DENSE_DATA) failed");
 	return EXIT_FAILURE;
   } else {
 	for (int i = 0; i < 10; i++) {
-		printf("Dense output %d: %u\n", i, dense_outputs.prob_array[i]);
+		printf("Dense output %d: %u\n", i, dense_outputs[i]);
 	}
   }
 
