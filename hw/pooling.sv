@@ -11,7 +11,7 @@
 //     row 3        //  write line
 //////////////////////
 module Line_Buff1#(
-    parameter WORD = 8,
+    parameter WORD = 20,
     parameter HOR = 26,
 
     parameter ADDR_W = $clog2(HOR) 
@@ -126,7 +126,7 @@ endmodule
 
 
 module pooling#(
-    parameter WORD = 8,
+    parameter WORD = 20,
     parameter HOR = 26,
 
     parameter ADDR_W = $clog2(HOR),
@@ -203,12 +203,12 @@ always_ff @(posedge clock) begin
     else begin
         comparison1 <= (mid_line[1] > mid_line[0]) ? mid_line[1] : mid_line[0];
         comparison2 <= (top_line[1] > top_line[0]) ? top_line[1] : top_line[0];
-        comparison3 <= (comparison1 > comparison2) ? comparison1 : comparison2;
+        comparison3 <= (comparison1 > comparison2) ? ((comparison1 >>> 7) -128) : ((comparison2 >>> 7)-128);
         
     end
 end
 
-assign pooled_out = comparison3;
+assign pooled_out = (comparison3 > 127)? 127 : (comparison3 < -128)? -128 : comparison3[7:0];
 
 endmodule
 

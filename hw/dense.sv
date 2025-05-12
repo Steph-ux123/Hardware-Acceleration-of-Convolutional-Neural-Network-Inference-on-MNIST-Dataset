@@ -5,15 +5,17 @@ module dense(
     input logic signed [7:0] weight,
     input logic enable,
 
-    output logic signed [2045:0] output_data,
+    output logic signed [31:0] output_data,
     output logic dense_valid,
-    output logic [10:0] count_dbg
+    output logic [10:0] count_dbg,
+    output logic [3:0] times_out
 );
 
-logic [16:0] mult;
-logic [2045:0] sum;
+logic signed [17:0] mult;
+logic signed [31:0] sum;
 
 logic [10:0] count;
+logic [3:0] times;
 
 assign count_dbg = count;
 
@@ -27,7 +29,7 @@ always_ff @(posedge clock) begin
         sum <= mult;
     end
     else if (enable) begin
-        mult <= data_in * weight;
+        mult <= (data_in +128) * weight;
         sum <=  sum + mult;
     end 
     else begin
@@ -47,8 +49,18 @@ always_ff @(posedge clock) begin
     end
 end
 
-assign output_data =  sum;
-assign dense_valid = (count == 2029) ? 1 : 0;
+always_ff @(posedge clock) begin
+    if (reset) begin
+        times <= 0;
+    end
+    else if (count == 2029) begin
+        times <= times+1;
+    end
+end
+
+assign output_data =  ((count == 2029) && (times < 10)) ? sum >>> 7 : 0;
+assign dense_valid = ((count == 2029) && (times < 10)) ? 1 : 0;
+assign times_out = times;
 
 
 
