@@ -73,10 +73,12 @@ SHELL := $(SHELL) -o pipefail
 TESTBENCH   = image_test.sv
 SOURCES     = control.sv\
 			  convolver.sv\
-			  WMem.sv\
-			  IMem.sv\
-			  pooling.sv
-SYNTH_FILES = and4.vg # P1 NOTE: synthesis is not tested in project 1
+			  weight_mem.sv\
+			  image_mem.sv\
+			  pooling.sv\
+			  dense.sv\
+			  dense_mem.sv
+SYNTH_FILES = control.vg # P1 NOTE: synthesis is not tested in project 1
 MODULE_TOP  = control
 
 # the .vg rule is automatically generated below when the name of the file matches its top level module

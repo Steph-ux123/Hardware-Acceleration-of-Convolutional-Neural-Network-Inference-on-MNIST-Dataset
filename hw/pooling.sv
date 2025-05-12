@@ -104,16 +104,13 @@ end
 
 always_ff @(posedge clock) begin
     if (reset) begin
-        current_write =0;
+        current_write <=0;
     end
     if ((hcount_in == 25)) begin
             current_write <= current_write + 1'd1;
         end
 end
 
-always_ff @(posedge clock) begin
-    $display(current_write);
-end
 
   /// outputs
     assign line_buff_out[0] = out0;  // pixel @(h, v-3)
@@ -141,7 +138,7 @@ module pooling#(
     input logic signed [WORD-1:0] data_in,
     input logic [ADDR_W-1:0] hcount_in,
 
-    output logic signed [11:0] pooled_out,
+    output logic signed [7:0] pooled_out,
     output logic signed [WORD-1:0] mem0_out [0:HOR-1],
     output logic signed [WORD-1:0] mem1_out [0:HOR-1],
     output logic signed [WORD-1:0] mem2_out [0:HOR-1],

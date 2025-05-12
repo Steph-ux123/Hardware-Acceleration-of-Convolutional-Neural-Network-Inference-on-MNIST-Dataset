@@ -1,6 +1,6 @@
-module image_mem #(
-    parameter DATA_WIDTH = 1,
-    parameter MEM_DEPTH  = 2048 ,
+module dense_mem #(
+    parameter DATA_WIDTH = 8,
+    parameter MEM_DEPTH  = 24336 ,
     parameter ADDR_WIDTH = $clog2(MEM_DEPTH)
 )(
     input logic                  clk,
