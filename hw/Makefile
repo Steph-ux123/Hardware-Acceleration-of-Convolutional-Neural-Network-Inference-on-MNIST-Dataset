@@ -70,9 +70,15 @@ SHELL := $(SHELL) -o pipefail
 # P1 TODO: change TESTBENCH and SOURCES to match your current modules
 # options for SOURCES:   ps4-assign.sv, ps4-if_else.sv | ps8.sv     | rps4.sv
 # options for TESTBENCH: ps4_test.sv                   | ps8_test.sv| rps4_test.sv
-TESTBENCH   = dense_tb.sv
-SOURCES     = dense.sv
-SYNTH_FILES = and4.vg # P1 NOTE: synthesis is not tested in project 1
+TESTBENCH   = image_test.sv
+SOURCES     = control.sv\
+			  convolver.sv\
+			  weight_mem.sv\
+			  image_mem.sv\
+			  pooling.sv\
+			  dense.sv\
+			  dense_mem.sv
+SYNTH_FILES = control.vg # P1 NOTE: synthesis is not tested in project 1
 MODULE_TOP  = control
 
 # the .vg rule is automatically generated below when the name of the file matches its top level module

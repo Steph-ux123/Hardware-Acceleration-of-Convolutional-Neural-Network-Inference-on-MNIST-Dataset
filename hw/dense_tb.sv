@@ -41,15 +41,13 @@ initial begin
     @(negedge clock);
     enable = 1;
     @(negedge clock);
-    for (int i = 0; i < 2040; i= i+1) begin
-        if (i < 2028) begin
+    for (int i = 0; i < 4080; i= i+1) begin
+        if (i < 4080) begin
             data_in = 1;
             weight = 1;
         end
-        if (dense_valid) begin
             $display ("Clock cycle: %0d ", count_dbg);
             $display (" Output: %0d", output_data);
-        end
             @(negedge clock);
     end
 

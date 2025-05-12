@@ -14,6 +14,10 @@ logic w_we_b;
 logic [7:0] w_data_in_b;
 logic [7:0] w_addr_b;
 
+logic d_we_b;
+logic [7:0] denseram_data_in;
+logic [14:0] d_addr;
+
 logic image_load_done;
 logic image_data;
 
@@ -50,6 +54,14 @@ logic signed [7:0] top_line_pool [0:1];
 logic signed [7:0] mid_line_pool [0:1];
 logic [4:0] pool_h_count_out;
 
+logic signed [7:0] dense_weight;
+logic [14:0] dense_wgt_addr;
+logic dense_wgt_en;
+logic signed [7:0] dense_in;
+logic dense_start;
+logic signed [2045:0] dense_data;
+logic dense_valid;
+
 control dut(
     .clock(clock),
     .reset(reset),
@@ -57,16 +69,16 @@ control dut(
     .image_data(image_data),
     .image_load_done(image_load_done),
 
-    .rd_img_addr(rd_img_addr),
-    .rd_img_data(rd_img_data),
+  //.rd_img_addr(rd_img_addr),
+  //.rd_img_data(rd_img_data),
     .rd_wgt_addr(rd_wgt_addr),
     .rd_wgt_data(rd_wgt_data),
     .conv_valid_out(conv_valid_out),
     .mac_out(mac_out),
 
-    .image_write_en_out(image_write_en_out),
-    .img_wr_addr_out(img_wr_addr_out),
-    .img_data_out(img_data_out),
+   // .image_write_en_out(image_write_en_out),
+   //.img_wr_addr_out(img_wr_addr_out),
+   //.img_data_out(img_data_out),
 
     .mem0_out(mem0_out),
     .mem1_out(mem1_out),
@@ -84,7 +96,15 @@ control dut(
     .pool_valid_out(pool_valid_out),
     .top_line_pool(top_line_pool),
     .mid_line_pool(mid_line_pool),
-    .pool_h_count_out(pool_h_count_out)
+    .pool_h_count_out(pool_h_count_out),
+    
+    .dense_weight(dense_weight),
+    .dense_wgt_addr(dense_wgt_addr),
+    .dense_wgt_en(dense_wgt_en),
+    .dense_in(dense_in),
+    .dense_start(dense_start),
+    .dense_data(dense_data),
+    .dense_valid(dense_valid)
 );
 
 weight_mem weights(
@@ -97,7 +117,7 @@ weight_mem weights(
     .data_out_a(rd_wgt_data)
 );
 
-image_mem image(
+/*image_mem image(
     .clk(clock),
     .we_b(image_write_en_out),
     .data_in_b(img_data_out),
@@ -105,6 +125,17 @@ image_mem image(
 
     .addr_a(rd_img_addr),
     .data_out_a(rd_img_data)
+);*/
+
+dense_mem dense(
+  .clk(clock),
+  .addr_a(dense_wgt_addr),
+  .data_out_a(dense_weight),
+
+  .we_b(d_we_b),
+  .data_in_b(denseram_data_in),
+  .addr_b(d_addr)
+  
 );
 // ------------------------------ clock ------------------------------
 always begin
@@ -173,6 +204,16 @@ initial begin
     w_we_b =0;
     w_addr_b = 0;
 
+  for (int val = 1; val <= 12; val++) begin
+    for (int i = 0; i < 2028; i++) begin
+      d_we_b            = 1;
+      d_addr            = (val-1)*2028 + i;
+      denseram_data_in  = val;
+      @(negedge clock);
+
+    end
+  end
+  d_we_b = 0;
     
 
     @(negedge clock);
@@ -191,8 +232,8 @@ initial begin
     end
     image_load_done = 1;
     @(negedge clock);
-    for (int i = 0; i < 12000; i++) begin
-        $fdisplay(logfile,"This is cycle %0d since start", counter_dbg);
+    for (int i = 0; i < 10570; i++) begin
+      /*  $fdisplay(logfile,"This is cycle %0d since start", counter_dbg);
         $fdisplay(logfile,"Data from Image memory to convolution module: %0d", rd_img_data);
         $fdisplay(logfile, "Image enable load signal to convolution module: %0d", img_en_dbg);
         $fdisplay(logfile, "Weight enable load signal to convolution module: %0d", wgt_en_dbg);
@@ -208,16 +249,16 @@ initial begin
         $fdisplay(logfile,"TOP_LINE: %0d, %0d",top_line_pool[0],top_line_pool[1]);
         $fdisplay(logfile,"MID_LINE: %0d, %0d",mid_line_pool[0],mid_line_pool[1]);
         $fdisplay(logfile, "MAX POOL OUTPUT: %0d, MAX POOL VALID: %0d", pooled_out, pool_valid_out);
-        $fdisplay(logfile, "");
+        $fdisplay(logfile, "");*/
 
       if (conv_valid_out) begin
-        $fdisplay(conv,"Cycle: %0d", counter_dbg);
-        $fdisplay(conv, "-------------------- %0d", mac_out);
+       //fdisplay(conv,"Cycle: %0d", counter_dbg);
+        $fdisplay(conv, "%0d", mac_out);
       end
 
       if (pool_valid_out) begin
-        $fdisplay(pool,"Cycle: %0d", counter_dbg);
-        $fdisplay(pool, "-------------------- %0d", pooled_out);
+       //fdisplay(pool,"Cycle: %0d", counter_dbg);
+        $fdisplay(pool, "%0d", pooled_out);
 
       end
 
@@ -235,12 +276,36 @@ initial begin
         $display( "------------------------------------------------------------------------");
         $display ("MAX POOL OUTPUT: %0d, MAX POOL VALID: %0d", pooled_out, pool_valid_out);
         counter = counter+1;*/
-        if( wgt_en_dbg) begin
+       /* if( wgt_en_dbg) begin
         $display("This is cycle %0d since start", counter_dbg);
         $display (" Weight address: %0d", rd_wgt_addr);
-        end
+        end*/
         @(negedge clock);
     end
+   // $display("--------------------------------------");
+    //$display("Before dense start signal is triggered");
+    //$display("Dense Weight Address: %0d", dense_wgt_addr);
+   // $display("Dense Weight read: %0d", dense_wgt_en);
+   // $display("Data from dense weight RAM: %0d", dense_weight);
+    //   $display(" Dense valid: %0d", dense_valid);
+   //   $display(" Output of dense layer mult signal: %0d", dense_data);
+    dense_start = 1;
+    @(negedge clock);
+    for(int i = 0; i < 20400; i++) begin
+      dense_in =1;
+     // $display("-------------------------------------");
+     // $display("After dense start is triggered");
+     // $display("Dense pixel: %0d", dense_in);
+     // $display("Dense Weight Address: %0d", dense_wgt_addr);
+     // $display("Dense Weight read: %0d", dense_wgt_en);
+     // $display("Data from dense weight RAM: %0d", dense_weight);
+     // $display("-------------------------------------");
+      $display(" Dense valid: %0d", dense_valid);
+      $display(" Output of dense layer mult signal: %0d", dense_data);
+
+      @(negedge clock);
+    end
+
     $finish;
 
 end
