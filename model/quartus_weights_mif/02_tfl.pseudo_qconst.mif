@@ -1,0 +1,16 @@
+DEPTH = 10;
+WIDTH = 8;
+ADDRESS_RADIX = HEX;
+DATA_RADIX = HEX;
+CONTENT BEGIN
+    0000 : 3D;
+    0001 : 4B;
+    0002 : 8B;
+    0003 : D9;
+    0004 : DD;
+    0005 : 5F;
+    0006 : 82;
+    0007 : C9;
+    0008 : 6C;
+    0009 : 03;
+END;

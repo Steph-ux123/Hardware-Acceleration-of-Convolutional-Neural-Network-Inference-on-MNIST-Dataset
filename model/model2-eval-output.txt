@@ -8,83 +8,70 @@ Model: "sequential"
 ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
 │ max_pooling2d (MaxPooling2D)         │ (None, 13, 13, 12)          │               0 │
 ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
-│ conv2d_1 (Conv2D)                    │ (None, 11, 11, 12)          │           1,308 │
+│ flatten (Flatten)                    │ (None, 2028)                │               0 │
 ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
-│ max_pooling2d_1 (MaxPooling2D)       │ (None, 5, 5, 12)            │               0 │
-├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
-│ flatten (Flatten)                    │ (None, 300)                 │               0 │
-├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
-│ dense (Dense)                        │ (None, 10)                  │           3,010 │
+│ dense (Dense)                        │ (None, 10)                  │          20,290 │
 └──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
- Total params: 4,438 (17.34 KB)
- Trainable params: 4,438 (17.34 KB)
+ Total params: 20,410 (79.73 KB)
+ Trainable params: 20,410 (79.73 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 3s 6ms/step - accuracy: 0.6938 - loss: 1.0443 - val_accuracy: 0.9573 - val_loss: 0.1479
+422/422 ━━━━━━━━━━━━━━━━━━━━ 3s 5ms/step - accuracy: 0.7792 - loss: 0.8664 - val_accuracy: 0.9495 - val_loss: 0.1768
 Epoch 2/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9518 - loss: 0.1577 - val_accuracy: 0.9698 - val_loss: 0.1025
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9450 - loss: 0.1906 - val_accuracy: 0.9692 - val_loss: 0.1162
 Epoch 3/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9663 - loss: 0.1099 - val_accuracy: 0.9742 - val_loss: 0.0871
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9629 - loss: 0.1288 - val_accuracy: 0.9770 - val_loss: 0.0896
 Epoch 4/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9700 - loss: 0.0963 - val_accuracy: 0.9762 - val_loss: 0.0782
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9734 - loss: 0.0960 - val_accuracy: 0.9770 - val_loss: 0.0810
 Epoch 5/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9748 - loss: 0.0832 - val_accuracy: 0.9782 - val_loss: 0.0782
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9767 - loss: 0.0819 - val_accuracy: 0.9788 - val_loss: 0.0725
 Epoch 6/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 3s 6ms/step - accuracy: 0.9757 - loss: 0.0770 - val_accuracy: 0.9778 - val_loss: 0.0765
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9789 - loss: 0.0735 - val_accuracy: 0.9813 - val_loss: 0.0682
 Epoch 7/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 3s 6ms/step - accuracy: 0.9782 - loss: 0.0711 - val_accuracy: 0.9815 - val_loss: 0.0684
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9820 - loss: 0.0646 - val_accuracy: 0.9807 - val_loss: 0.0643
 Epoch 8/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9786 - loss: 0.0679 - val_accuracy: 0.9813 - val_loss: 0.0655
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9827 - loss: 0.0566 - val_accuracy: 0.9792 - val_loss: 0.0694
 Epoch 9/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9806 - loss: 0.0625 - val_accuracy: 0.9803 - val_loss: 0.0679
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9840 - loss: 0.0533 - val_accuracy: 0.9823 - val_loss: 0.0651
 Epoch 10/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9809 - loss: 0.0604 - val_accuracy: 0.9827 - val_loss: 0.0616
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9864 - loss: 0.0475 - val_accuracy: 0.9820 - val_loss: 0.0638
 Epoch 11/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9832 - loss: 0.0555 - val_accuracy: 0.9828 - val_loss: 0.0616
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9870 - loss: 0.0444 - val_accuracy: 0.9827 - val_loss: 0.0623
 Epoch 12/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9838 - loss: 0.0525 - val_accuracy: 0.9835 - val_loss: 0.0618
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9883 - loss: 0.0411 - val_accuracy: 0.9818 - val_loss: 0.0623
 Epoch 13/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9841 - loss: 0.0508 - val_accuracy: 0.9832 - val_loss: 0.0613
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9892 - loss: 0.0383 - val_accuracy: 0.9835 - val_loss: 0.0620
 Epoch 14/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9844 - loss: 0.0491 - val_accuracy: 0.9838 - val_loss: 0.0587
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9900 - loss: 0.0354 - val_accuracy: 0.9827 - val_loss: 0.0603
 Epoch 15/15
-422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 6ms/step - accuracy: 0.9852 - loss: 0.0462 - val_accuracy: 0.9818 - val_loss: 0.0624
-Float32 model test accuracy: 97.9600%
+422/422 ━━━━━━━━━━━━━━━━━━━━ 2s 5ms/step - accuracy: 0.9900 - loss: 0.0337 - val_accuracy: 0.9812 - val_loss: 0.0621
+Float32 model test accuracy: 97.8500%
 
-Previewing first 5 elements of each weight tensor:
-Tensor 0: shape=(3, 3, 1, 12), first 5 = [-0.38962027 -0.24182706 -0.0138988   0.4181622   0.18498562]
-Tensor 1: shape=(12,), first 5 = [ 0.08123183 -0.02092674 -0.01146828  0.00180345  0.00562251]
-Tensor 2: shape=(3, 3, 12, 12), first 5 = [ 0.07747217 -0.11163809  0.04420833 -0.17336279 -0.01390687]
-Tensor 3: shape=(12,), first 5 = [-0.12572041  0.06064627  0.0503652  -0.0664385   0.10644908]
-Tensor 4: shape=(300, 10), first 5 = [ 0.00150476 -0.01072871 -0.0860729   0.05945448 -0.0442239 ]
-Tensor 5: shape=(10,), first 5 = [ 0.06392577  0.11348825 -0.0185118  -0.12006415 -0.04078921]
-Saved artifact at '/var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpiknzqdws'. The following endpoints are available:
+Saved artifact at '/var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpmymk3gio'. The following endpoints are available:
 
 * Endpoint 'serve'
   args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 28, 28, 1), dtype=tf.float32, name='keras_tensor')
 Output Type:
   TensorSpec(shape=(None, 10), dtype=tf.float32, name=None)
 Captures:
-  5363934480: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  5363935056: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  5363933712: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  5363934672: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  5363934288: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  5363935632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  5534884944: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  5534885520: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  5534886864: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  5534885712: TensorSpec(shape=(), dtype=tf.resource, name=None)
 /opt/homebrew/Caskroom/miniforge/base/lib/python3.12/site-packages/tensorflow/lite/python/convert.py:854: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
   warnings.warn(
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-W0000 00:00:1746414741.608752 15901088 tf_tfl_flatbuffer_helpers.cc:365] Ignored output_format.
-W0000 00:00:1746414741.608915 15901088 tf_tfl_flatbuffer_helpers.cc:368] Ignored drop_control_dependency.
-2025-05-04 23:12:21.609231: I tensorflow/cc/saved_model/reader.cc:83] Reading SavedModel from: /var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpiknzqdws
-2025-05-04 23:12:21.609625: I tensorflow/cc/saved_model/reader.cc:52] Reading meta graph with tags { serve }
-2025-05-04 23:12:21.609632: I tensorflow/cc/saved_model/reader.cc:147] Reading SavedModel debug info (if present) from: /var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpiknzqdws
-I0000 00:00:1746414741.612574 15901088 mlir_graph_optimization_pass.cc:425] MLIR V1 optimization pass is not enabled
-2025-05-04 23:12:21.613075: I tensorflow/cc/saved_model/loader.cc:236] Restoring SavedModel bundle.
-2025-05-04 23:12:21.635019: I tensorflow/cc/saved_model/loader.cc:220] Running initialization op on SavedModel bundle at path: /var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpiknzqdws
-2025-05-04 23:12:21.641183: I tensorflow/cc/saved_model/loader.cc:471] SavedModel load for tags { serve }; Status: success: OK. Took 31959 microseconds.
-2025-05-04 23:12:21.665193: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-2025-05-04 23:12:21.774417: I tensorflow/core/framework/local_rendezvous.cc:407] Local rendezvous is aborting with status: OUT_OF_RANGE: End of sequence
+W0000 00:00:1747035061.951281 22517718 tf_tfl_flatbuffer_helpers.cc:365] Ignored output_format.
+W0000 00:00:1747035061.951455 22517718 tf_tfl_flatbuffer_helpers.cc:368] Ignored drop_control_dependency.
+2025-05-12 03:31:01.951764: I tensorflow/cc/saved_model/reader.cc:83] Reading SavedModel from: /var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpmymk3gio
+2025-05-12 03:31:01.952118: I tensorflow/cc/saved_model/reader.cc:52] Reading meta graph with tags { serve }
+2025-05-12 03:31:01.952125: I tensorflow/cc/saved_model/reader.cc:147] Reading SavedModel debug info (if present) from: /var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpmymk3gio
+I0000 00:00:1747035061.954594 22517718 mlir_graph_optimization_pass.cc:425] MLIR V1 optimization pass is not enabled
+2025-05-12 03:31:01.954955: I tensorflow/cc/saved_model/loader.cc:236] Restoring SavedModel bundle.
+2025-05-12 03:31:01.973508: I tensorflow/cc/saved_model/loader.cc:220] Running initialization op on SavedModel bundle at path: /var/folders/16/kq6wrh056g986_zxl7c3ws8m0000gn/T/tmpmymk3gio
+2025-05-12 03:31:01.978117: I tensorflow/cc/saved_model/loader.cc:471] SavedModel load for tags { serve }; Status: success: OK. Took 26356 microseconds.
+2025-05-12 03:31:02.002151: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2025-05-12 03:31:02.132441: I tensorflow/core/framework/local_rendezvous.cc:407] Local rendezvous is aborting with status: OUT_OF_RANGE: End of sequence
 fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
 Saved INT8 TFLite model to mnist_int8.tflite
 
@@ -94,16 +81,27 @@ Saved INT8 TFLite model to mnist_int8.tflite
     for details.
 
   warnings.warn(_INTERPRETER_DELETION_WARNING)
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:465: UserWarning: Warning: Enabling `experimental_preserve_all_tensors` with the BUILTIN or AUTO op resolver is intended for debugging purposes only. Be aware that this can significantly increase memory usage by storing all intermediate tensors. If you encounter memory problems or are not actively debugging, consider disabling this option.
+  warnings.warn(
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+New input stats: (0.003921568859368563, -128)
 Input quantization: scale=0.003921568859368563, zero_point=-128
 Output quantization: scale=0.00390625, zero_point=-128
 
-Quantized int8 model accuracy: 97.9700% (9797/10000)
+Quantized int8 model accuracy: 97.8700% (9787/10000)
+
+
+-- Weight Extraction Print Output --
 
 Exporting weights to Quartus .mif files in quartus_weights_mif
-Written quartus_weights_mif/tensor0.mif (scale=0.006864)
-Written quartus_weights_mif/tensor1.mif (scale=0.000793)
-Written quartus_weights_mif/tensor2.mif (scale=0.008025)
-Written quartus_weights_mif/tensor3.mif (scale=0.001569)
-Written quartus_weights_mif/tensor4.mif (scale=0.005975)
-Written quartus_weights_mif/tensor5.mif (scale=0.000945)
+/opt/homebrew/Caskroom/miniforge/base/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Written quartus_weights_mif/00_tfl.pseudo_qconst2.mif (scale=0.000041, zero_point=0) # CONV, BIAS
+Written quartus_weights_mif/01_tfl.pseudo_qconst3.mif (scale=0.010334, zero_point=0) # CONV, WEIGHT
+Written quartus_weights_mif/02_tfl.pseudo_qconst.mif (scale=0.000068, zero_point=0)  # DENSE, BIAS
+Written quartus_weights_mif/03_tfl.pseudo_qconst1.mif (scale=0.005921, zero_point=0) # DENSE, WEIGHT
