@@ -180,17 +180,32 @@ void set_load_complete_flag(int val, int layer_id)
 int main()
 {
   accelerator_arg_t vla;
-  int control_fd
+  int control_fd;
   static const char filename[] = "/dev/control";
 
   printf("Accelerator Userspace program started\n");
 
-  if ( (control_fd = open(filename, O_RDWR)) == -1) {
+  if ( (control_fd = open(filename, O_RDWR)) == -1 ) {
     fprintf(stderr, "could not open %s\n", filename);
     return -1;
   }
 
+  /* Open image file and create image buffer */
+  FILE *im_fp;
+  int image_buffer[784];
+  char *image_path = "";
+  im_fp = fopen(image_path, "rb");
+  if (im_fp == NULL) {
+    fprintf(stderr, "could not open %s\n", image_path);
+    return -1;
+  }
+  
+  /* Create image word buffer */
+  uint32_t image_word = 0;
+  unint8_t image_byte = 0;
+  int pixel_count = 0;
 
+  while ()
 
   printf("Accelerator Userspace program terminating\n");
   return 0;
