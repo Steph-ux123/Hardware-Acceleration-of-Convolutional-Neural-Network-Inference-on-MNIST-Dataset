@@ -180,33 +180,19 @@ void set_load_complete_flag(int val, int layer_id)
 int main()
 {
   accelerator_arg_t vla;
-  int i;
-
-  int conv_fd, dense_fd
-  static const char filename[] = "/dev/convolver";
-  static const char filename[] = "/dev/accelerator";
+  int control_fd
+  static const char filename[] = "/dev/control";
 
   printf("Accelerator Userspace program started\n");
 
-  if ( (accelerator_fd = open(filename, O_RDWR)) == -1) {
+  if ( (control_fd = open(filename, O_RDWR)) == -1) {
     fprintf(stderr, "could not open %s\n", filename);
     return -1;
   }
 
-  while (1) {
 
-	usleep(40000);
-  }
 
   printf("Accelerator Userspace program terminating\n");
   return 0;
-
-  // send start_image flag
-
-  // send image (784 bits)
-
-  // send image_done flag
-
-  // read 
 
 }
