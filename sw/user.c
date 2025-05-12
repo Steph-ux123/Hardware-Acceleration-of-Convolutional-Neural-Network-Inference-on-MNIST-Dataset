@@ -62,18 +62,25 @@ int main() {
 
   if ( (control_fd = open(filename, O_RDWR)) == -1 ) {
     fprintf(stderr, "could not open %s\n", filename);
-    return EXIT_FAILURE;
+    return -1;
   }
 
-  /*
- 1. GET PIXEL BITS (+2. CONVERSION OF EACH BIT/PIXEL IN IMAGE INTO FULL 32-BIT WORD)
-  while (fread(...) = 1) { --> still reading from image file
-  --> store reads into array
-  --> for each bit in array, convert to 32-bit word with corresponding address ==> pixel_word32
-  --> load_image(pixel_word32)
-  --> when done, assert image_load_done signal to kernel space to send to fpga
+  /* Open image file and create image buffer */
+  FILE *im_fp;
+  int image_buffer[784];
+  char *image_path = "";
+  im_fp = fopen(image_path, "rb");
+  if (im_fp == NULL) {
+    fprintf(stderr, "could not open %s\n", image_path);
+    return -1;
   }
-  */
+  
+  /* Create image word buffer */
+  uint32_t image_word = 0;
+  unint8_t image_byte = 0;
+  int pixel_count = 0;
+
+  /* run fread(), build image_word and send with ioctl */
 
   //3. POLL FOR DENSE DONE SIGNAL
   uint32_t dense_done_status = 0; //at program start, initialize and set low
