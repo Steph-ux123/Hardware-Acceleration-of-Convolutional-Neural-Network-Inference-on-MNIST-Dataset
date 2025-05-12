@@ -55,12 +55,12 @@ int read_dense_outputs(dense_array10_t *dense_outputs) {
 
 int main() {
   accelerator_arg_t vla;
-  int control_fd
+  int control_fd;
   static const char filename[] = "/dev/control";
 
   printf("Accelerator Userspace program started\n");
 
-  if ( (control_fd = open(filename, O_RDWR)) == -1) {
+  if ( (control_fd = open(filename, O_RDWR)) == -1 ) {
     fprintf(stderr, "could not open %s\n", filename);
     return EXIT_FAILURE;
   }
