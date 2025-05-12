@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include "accelerator.h"
-#include "user.h"
 #include <sys/ioctl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -12,173 +10,50 @@
 #include <stdbool.h>
 #include <errno.h>
 
+#include "user.h" //header file
+
+#include <stdint.h> 
+#include <stdlib.h> 
+
 int accelerator_fd;
-int accelerator_running = 0;
-int layerOutputStreamIdx[NUM_LAYERS]; // -1 if
-#define LAYER1_OUTPUT_SIZE 2028
-#define LAYER2_OUTPUT_SIZE 10
-const int LAYER_OUTPUT_SIZES[] = {LAYER1_OUTPUT_SIZE, LAYER2_OUTPUT_SIZE};
+//static const char *device_node = "/dev/control"; // As per DRIVER_NAME in original control.c 
 
-int layer1Outputs[LAYER1_OUTPUT_SIZE];
-int layer2Outputs[LAYER2_OUTPUT_SIZE];
+//^^function for wait_for_image_load ready(keep polling with while loop, return 0 on success)
 
-pthread_mutex_t layer1OutputLock = PTHREAD_MUTEX_INITIALIZER;
-pthread_t read_layer1_t;
-
-//pthread_mutex_t acceleratorStatesLock = PTHREAD_MUTEX_INITIALIZER;
-//accelerator_arg_t accelerator_states;
-
-/* Read and print the background color */
-int read_valid_flag(int layer_id) {
+int load_image_data(uint32_t image_data_word) {
 	accelerator_arg_t vla;
-
-	if (layer_id == 1) {
-		if (ioctl(accelerator_fd, ACCEL_READ_LAYER1_VALID_F, &vla)) {
-			perror("ioctl(ACCEL_READ_LAYER1_VALID_F) failed");
-			return -1;
-		}
-
-		return vla.layer1.valid_flag;
-	} else if (layer_id == 2) {
-		if (ioctl(accelerator_fd, ACCEL_READ_LAYER2_VALID_F, &vla)) {
-			perror("ioctl(ACCEL_READ_LAYER2_VALID_F) failed");
-			return -1;
-		}
-
-		return vla.layer2.valid_flag;
-	} else {
-		printf("Not implemented");
+	vla.data.image_data = image_data_word;
+	if (ioctl(accelerator_fd, ACCEL_LOAD_IMAGE_WORD, &vla)) {
+		perror("ioctl(ACCEL_LOAD_IMAGE_WORD) failed");
 		return -1;
 	}
-
-	//pthread_mutex_lock(&acceleratorStatesLock);
-	//accelerator_states = vla;
-	//pthread_mutex_unlock(&acceleratorStatesLock);
+	return 0;
 }
 
-int read_output_data_byte(int layer_id) {
+int read_dense_done_sig(uint32_t *dense_done_status) {
 	accelerator_arg_t vla;
-
-	if (layer_id == 1) {
-		if (ioctl(accelerator_fd, ACCEL_READ_LAYER1_OUTPUT, &vla)) {
-			perror("ioctl(ACCEL_READ_LAYER1_OUTPUT) failed");
-			return -1;
-		}
-
-		return vla.layer1.output_byte;
-	} else if (layer_id == 2) {
-		if (ioctl(accelerator_fd, ACCEL_READ_LAYER2_OUTPUT, &vla)) {
-			perror("ioctl(ACCEL_READ_LAYER2_OUTPUT) failed");
-			return -1;
-		}
-
-		return vla.layer2.output_byte;
-	} else {
-		printf("Not implemented");
+	if (ioctl(accelerator_fd, CTRL_READ_DENSE_DONE, &vla)) {
+		perror("ioctl(ACCEL_DENSE_DONE_SIG) failed");
 		return -1;
 	}
+	//SEND DATA TO USERSPACE MEMORY FOR IT TO POLL AND CHECK VALUE, backwards
+	*dense_done_status = vla.data.system_status_val;
+	return 0;
 }
 
-static void run_accelerator()
-{
-	int layerNum = 1;
-	pthread_create(&read_layer1_t, NULL, &read_output_layer, &layerNum);
-	accelerator_running = 1;
-}
-
-static void stop_accelerator()
-{
-	accelerator_running = 0;
-	pthread_join(&read_layer1_t, NULL);
-}
-
-static void read_output_layer(int layerNumber)
-{
-	int layerArrIdx = layerNumber - 1;
-	/* 3 states
-	 * Option 1: Valid is true, we want to fill the buffer
-	 * Option 2: Valid is false, ignore the value, but still fill the buffer
-	 * Option 3: Buffer filled, wait for new high flag
-	 */
-	while (accelerator_running) {
-		/* Option 3 */
-		if (layerOutputStreamIdx[layerArrIdx] == -1) {
-			while(!read_valid_flag(layerNumber)) {
-				/* Spin until the condition is met */
-				;
-			}
-
-			layerOutputStreamIdx[layerArrIdx] = 0;
-		} else {
-			/* Option 2 */
-			if (layerOutputStreamIdx[layerArrIdx] >= LAYER_OUTPUT_SIZES[layerArrIdx]) {
-				layerOutputStreamIdx[layerArrIdx] = -1;
-				pthread_mutex_unlock(&layer1OutputLock);
-			} else {
-				/* Option 1 */
-				int ret = pthread_mutex_trylock(&layer1OutputLock);
-				if (ret != 0 || ret != EBUSY) {
-					printf("Lock error!");
-					break;
-				}
-
-				ret = read_output_data_byte(layerNumber);
-				if (ret > 0) {
-					switch (layerNumber) {
-					case 1:
-						layer1Outputs[layerOutputStreamIdx[layerArrIdx]] = ret;
-					case 2:
-						layer2Outputs[layerOutputStreamIdx[layerArrIdx]] = ret;
-					default:
-						break;
-					}
-				}
-			}
-		}
-	}
-}
-
-/* Set the background color */
-void set_start_flag(int val, int layer_id)
-{
+int read_dense_outputs(dense_array10_t *dense_outputs) {
 	accelerator_arg_t vla;
-	if (layer_id == 1) {
-		vla.layer1.start_flag = val;
-		if (ioctl(accelerator_fd, ACCEL_WRITE_LAYER1_START_F, &vla)) {
-			perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
-			return;
-		}
-	} else if (layer_id == 2) {
-		vla.layer2.start_flag = val;
-		if (ioctl(accelerator_fd, ACCEL_WRITE_LAYER2_START_F, &vla)) {
-			perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
-			return;
-		}
+	if (ioctl(accelerator_fd, ACCEL_READ_DENSE_OUTPUTS, &vla)) {
+		perror("ioctl(ACCEL_READ_DENSE_OUTPUTS) failed");
+		return -1;
 	}
-
+	*dense_outputs = vla.data.prob;
+	return 0;
 }
 
-void set_load_complete_flag(int val, int layer_id)
-{
-	accelerator_arg_t vla;
-	if (layer_id == 1) {
-		vla.layer1.load_complete_flag = val;
-		if (ioctl(accelerator_fd, ACCEL_WRITE_LAYER1_LOADDONE_F, &vla)) {
-			perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
-			return;
-		}
-	} else if (layer_id == 2) {
-		vla.layer2.load_complete_flag = val;
-		if (ioctl(accelerator_fd, ACCEL_WRITE_LAYER2_LOADDONE_F, &vla)) {
-			perror("ioctl(VGA_BALL_SET_BACKGROUND) failed");
-			return;
-		}
-	}
+//static uint32_t create_image_data(int pixel)
 
-}
-
-int main()
-{
+int main() {
   accelerator_arg_t vla;
   int control_fd
   static const char filename[] = "/dev/control";
@@ -187,12 +62,50 @@ int main()
 
   if ( (control_fd = open(filename, O_RDWR)) == -1) {
     fprintf(stderr, "could not open %s\n", filename);
-    return -1;
+    return EXIT_FAILURE;
   }
 
+  /*
+ 1. GET PIXEL BITS (+2. CONVERSION OF EACH BIT/PIXEL IN IMAGE INTO FULL 32-BIT WORD)
+  while (fread(...) = 1) { --> still reading from image file
+  --> store reads into array
+  --> for each bit in array, convert to 32-bit word with corresponding address ==> pixel_word32
+  --> load_image(pixel_word32)
+  --> when done, assert image_load_done signal to kernel space to send to fpga
+  }
+  */
 
+  //3. POLL FOR DENSE DONE SIGNAL
+  uint32_t dense_done_status = 0; //at program start, initialize and set low
 
+  while (1) {
+	// Error checking for ioctl call
+	if (read_dense_done_sig(&dense_done_status) != 0) {
+		perror("ioctl(ACCEL_DENSE_DONE_SIG) failed");
+		return EXIT_FAILURE;
+	}
+
+	//when sig high, break out of loop
+	if (dense_done_status == 1) {
+		break;
+	}
+	usleep(50000); //wait 50ms
+  }
+
+  //3.5 -- SEND ADDRESS TRIGGER_DENSE_ADDRESSES
+  ioctl(accelerator_fd, CONTROL_TRIGGER_DENSE_ADDR, &vla);
+
+  //4. READ OUT DENSE OUTPUTS
+  if (read_dense_outputs(&dense_outputs) != 0) {
+	perror("ioctl(ACCEL_READ_DENSE_OUTPUTS) failed");
+	return EXIT_FAILURE;
+  } else {
+	for (int i = 0; i < 10; i++) {
+		printf("Dense output %d: %u\n", i, dense_outputs.prob_array[i]);
+	}
+  }
+
+  //5. CLOSE DEVICE KERNEL DRIVER || PROGRAM EXIT (CLOSE(accelerator_fd))?
   printf("Accelerator Userspace program terminating\n");
-  return 0;
-
+  return EXIT_SUCCESS;
 }
