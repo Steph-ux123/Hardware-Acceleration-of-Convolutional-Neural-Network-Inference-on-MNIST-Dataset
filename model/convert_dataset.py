@@ -13,6 +13,7 @@ x_test  = np.where(x_test  > 127, 1, 0).astype(np.float32)
 # add channel dim
 x_train = np.expand_dims(x_train, -1)
 x_test  = np.expand_dims(x_test, -1)
+print(y_test[0:1000])
 # one-hot labels
 y_train = keras.utils.to_categorical(y_train, num_classes)
 y_test  = keras.utils.to_categorical(y_test, num_classes)
