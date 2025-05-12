@@ -11,7 +11,7 @@
 //     row 3        //  write line
 //////////////////////
 module Line_Buff1#(
-    parameter WORD = 20,
+    parameter WORD = 32,
     parameter HOR = 26,
 
     parameter ADDR_W = $clog2(HOR) 
@@ -126,7 +126,7 @@ endmodule
 
 
 module pooling#(
-    parameter WORD = 20,
+    parameter WORD = 32,
     parameter HOR = 26,
 
     parameter ADDR_W = $clog2(HOR),

@@ -149,7 +149,7 @@ module convolver#(
     input logic signed [7:0] bias,
     //input logic [3:0] weight_add,
 
-    output logic signed [19:0] mac_out,
+    output logic signed [31:0] mac_out,
     output logic [ADDR_W-1:0] hcount,
     output logic signed [7:0] mem0_out [0:HOR-1],
     output logic signed [7:0] mem1_out [0:HOR-1],
@@ -188,27 +188,16 @@ logic signed [7:0] top_line [0:2];
 logic signed [7:0] mid_line [0:2];
 logic signed [7:0] bot_line [0:2];
 
-logic signed [15:0] part_mult0;
-logic signed [15:0] part_mult1;
-logic signed [15:0] part_mult2;
-logic signed [15:0] part_mult3;
-logic signed [15:0] part_mult4;
-logic signed [15:0] part_mult5;
-logic signed [15:0] part_mult6;
-logic signed [15:0] part_mult7;
-logic signed [15:0] part_mult8;
+logic signed [31:0] part_mult0, part_mult1, part_mult2;
+logic signed [31:0] part_mult3, part_mult4, part_mult5;
+logic signed [31:0] part_mult6, part_mult7, part_mult8;
 
-logic signed [16:0] partial1_add1;
-logic signed [16:0] partial1_add2;
-logic signed [16:0] partial1_add3;
-logic signed [16:0] partial1_add4;
+logic signed [31:0] partial1_add1, partial1_add2, partial1_add3, partial1_add4;
+logic signed [31:0] partial2_add1, partial2_add2;
+logic signed [31:0] partial3_add1;
+logic signed [31:0] acc;
 
-logic signed [17:0] partial2_add1;
-logic signed [17:0] partial2_add2;
-
-logic signed [18:0] partial3_add1;
-
-logic signed [19:0] acc;
+logic signed [31:0] acc;
 logic signed [7:0] weight [0:8];
 logic [3:0] weight_add;
 
@@ -288,15 +277,26 @@ always_ff @(posedge clock) begin
         acc <= 0;
     end
     else begin
-        part_mult0 <= ( bot_line[0] ) * weight[6];
-        part_mult1 <= ( bot_line[1] ) * weight[7];
-        part_mult2 <= ( bot_line[2] ) * weight[8];
-        part_mult3 <= ( mid_line[0] ) * weight[3];
-        part_mult4 <= ( mid_line[1] ) * weight[4];
-        part_mult5 <= ( mid_line[2] ) * weight[5];
-        part_mult6 <= ( top_line[0] ) * weight[0];
-        part_mult7 <= ( top_line[1] ) * weight[1];
-        part_mult8 <= ( top_line[2] ) * weight[2];
+        part_mult0 <= $signed({{24{bot_line[0][7]}}, bot_line[0]})
+               * $signed({{24{weight[6][7]}},  weight[6]});
+        part_mult1 <= $signed({{24{bot_line[1][7]}}, bot_line[1]})
+               * $signed({{24{weight[7][7]}},  weight[7]});
+        part_mult2 <= $signed({{24{bot_line[2][7]}}, bot_line[2]})
+               * $signed({{24{weight[8][7]}},  weight[8]});
+
+        part_mult3 <= $signed({{24{mid_line[0][7]}},  mid_line[0]})
+               * $signed({{24{weight[3][7]}},  weight[3]});
+        part_mult4 <= $signed({{24{mid_line[1][7]}},  mid_line[1]})
+               * $signed({{24{weight[4][7]}},  weight[4]});
+        part_mult5 <= $signed({{24{mid_line[2][7]}},  mid_line[2]})
+               * $signed({{24{weight[5][7]}},  weight[5]});
+
+        part_mult6 <= $signed({{24{top_line[0][7]}},  top_line[0]})
+               * $signed({{24{weight[0][7]}},  weight[0]});
+        part_mult7 <= $signed({{24{top_line[1][7]}},  top_line[1]})
+               * $signed({{24{weight[1][7]}},  weight[1]});
+        part_mult8 <= $signed({{24{top_line[2][7]}},  top_line[2]})
+               * $signed({{24{weight[2][7]}},  weight[2]});
 
         partial1_add1 <= part_mult0 + part_mult1;
         partial1_add2 <= part_mult2 + part_mult3;
@@ -308,8 +308,7 @@ always_ff @(posedge clock) begin
 
         partial3_add1 <= partial2_add1 + partial2_add2;
 
-        acc <= (partial3_add1 +part_mult8 +bias);
-
+        acc <= partial3_add1 + part_mult8 + $signed({{24{bias[7]}}, bias});
     end
 end
 
