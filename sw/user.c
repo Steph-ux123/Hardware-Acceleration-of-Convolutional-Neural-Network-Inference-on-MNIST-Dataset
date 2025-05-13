@@ -38,8 +38,16 @@ int read_dense_done_sig(uint32_t *dense_done_status) {
 		perror("ioctl(CONTROL_READ_DENSE_DONE) failed");
 		return -1;
 	}
-	//SEND DATA TO USERSPACE MEMORY FOR IT TO POLL AND CHECK VALUE, backwards
+	// SEND DATA TO USERSPACE MEMORY FOR IT TO POLL AND CHECK VALUE, backwards
 	*dense_done_status = vla.dense_done_f;
+	return 0;
+}
+
+int trigger_dense_addr(void) {
+	if (ioctl(control_fd, CONTROL_TRIGGER_DENSE_ADDR, &vla)) {
+		perror("ioctl(CONTROL_TRIGGER_DENSE_ADDR) failed");
+		return -1;
+	}
 	return 0;
 }
 
@@ -96,7 +104,10 @@ int main() {
     image_word |= (pixel_data & 0x1);
 
     /* Send image with ioctl */
-    ioctl(control_fd, CONTROL_WRITE_IMAGE, &vla);
+    if (load_image_data(&image_word) != 0) {
+      perror("ioctl(CONTROL_WRITE_IMAGE) failed");
+      return EXIT_FAILURE;
+    }
 
     pixel_count++;
   }
@@ -121,7 +132,10 @@ int main() {
   }
 
   // SEND ADDRESS TRIGGER_DENSE_ADDRESSES
-  ioctl(control_fd, CONTROL_TRIGGER_DENSE_ADDR, &vla);
+  if (trigger_dense_addr(&dense_outputs) != 0) {
+    perror("ioctl(CONTROL_TRIGGER_DENSE_ADDR) failed");
+    return EXIT_FAILURE;
+  }
 
   // READ OUT DENSE OUTPUTS
   if (read_dense_outputs(&dense_outputs) != 0) {
