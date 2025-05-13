@@ -214,10 +214,6 @@ always_ff @(posedge clock) begin
     end
 end
 
-always_comb begin
-    $display(bot_line[0]);
-end
-
 assign top_line_out =top_line;
 assign mid_line_out = mid_line;
 assign bot_line_out = bot_line;

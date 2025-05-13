@@ -16,13 +16,13 @@ logic image_write_en;
 logic [9:0] img_wr_addr;
 
 logic [3:0] dense_address;
-logic [31:0] desne_output;
+logic signed [31:0] dense_output;
 logic dense_done;
 
 
 // ------------ conv ->  Pool handshake
 logic conv_valid_out; // valid signal to pool layer
-logic signed [19:0] mac_out; // convolution output
+logic signed [31:0] mac_out; // convolution output
 logic [WORD-1:0] mem0_out [0:HOR-1];
 logic [WORD-1:0] mem1_out [0:HOR-1];
 logic [WORD-1:0] mem2_out [0:HOR-1];
@@ -166,11 +166,12 @@ initial begin
       @(negedge clock);
     end
     @(negedge clock);
-    for (int i = 0; i < 11; i++) begin
-      if (i< 10) begin
+   for (int i = 0; i < 11; i++) begin
+      if (i < 10) begin
         dense_address = i;
       end
       $display("Dense data: %0d", dense_output);
+      @(negedge clock);
     end
     
     $finish;

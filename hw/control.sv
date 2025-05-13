@@ -17,7 +17,7 @@ module control
     input logic [9:0] img_wr_addr,
 
     input logic [3:0] dense_address,
-    output logic [31:0] dense_output,
+    output logic signed [31:0] dense_output,
     output logic dense_done,
 
     // ------------ conv ->  Pool handshake debug
@@ -60,6 +60,7 @@ logic signed [7:0] dense_in;
 logic dense_valid;
 logic signed [31:0] dense_data;
 logic signed [7:0] bias;
+logic signed [7:0] dense_bias;
 
 assign pooled_out = pooled;
 
@@ -185,6 +186,19 @@ always_ff @(posedge clock) begin
     end
 end
 
+//---------------- Dense Bias Memory control -----------------------------
+
+logic [3:0] dense_b_addr;
+
+always_ff @(posedge clock) begin
+    if(reset) begin
+        dense_b_addr <= 0;
+    end
+    else if (dense_valid) begin
+        dense_b_addr <= dense_b_addr + 1;
+    end
+end
+
 
 /// ---------------------------- Control FSM -------------------------------------
 
@@ -296,16 +310,10 @@ pooling pool(
 );
 
 // ------------------------ Dense Layer instantiation logic ----------------------
-integer density;
-assign density = $fopen("dense_debug.txt", "w");
 
-always_ff @(posedge clock) begin
-    if(dense_valid) begin
-    $fdisplay(density,"Dense layer output: %0d", dense_data);
-    $fdisplay(density,"Dense layer valid: %0d", dense_valid);
-    $fdisplay(density,"---------------------------------");
-    $fdisplay(density," ");
-    end
+
+always_comb begin
+    $display( dense_done, dense_address, dense_output);
 end
 dense dense1(
     // ------------ INPUTS -------------------------------------------------------
@@ -319,7 +327,8 @@ dense dense1(
     .output_data(dense_data),
     .dense_valid(dense_valid),
     .count_dbg(),
-    .times_out(times_out)
+    .times_out(times_out),
+    .dense_bias(dense_bias)
 );
 
 // ----------------------- Image  Pixel Mem instantiation logic ----------------------------
@@ -374,6 +383,12 @@ Cbias_mem cbias_mem1(
     .clk(clock),
     .addr_a(bias_addr),
     .data_out_a(bias)
+);
+
+Dbias_mem dbias_mem1(
+    .clk(clock),
+    .addr_a(dense_b_addr),
+    .data_out_a(dense_bias)
 );
 
 

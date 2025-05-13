@@ -80,7 +80,8 @@ SOURCES     = control.sv\
 			  dense_mem.sv\
 			  pool_out_mem.sv\
 			  dense_out_mem.sv\
-			  conv_bias.sv
+			  conv_bias.sv\
+			  dense_bias.sv
 SYNTH_FILES = control.vg # P1 NOTE: synthesis is not tested in project 1
 MODULE_TOP  = control
 
