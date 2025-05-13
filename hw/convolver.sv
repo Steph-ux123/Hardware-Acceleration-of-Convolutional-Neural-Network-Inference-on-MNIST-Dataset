@@ -196,8 +196,6 @@ logic signed [31:0] partial1_add1, partial1_add2, partial1_add3, partial1_add4;
 logic signed [31:0] partial2_add1, partial2_add2;
 logic signed [31:0] partial3_add1;
 logic signed [31:0] acc;
-
-logic signed [31:0] acc;
 logic signed [7:0] weight [0:8];
 logic [3:0] weight_add;
 
