@@ -275,26 +275,17 @@ always_ff @(posedge clock) begin
         acc <= 0;
     end
     else begin
-        part_mult0 <= $signed({{24{bot_line[0][7]}}, bot_line[0]})
-               * $signed({{24{weight[6][7]}},  weight[6]});
-        part_mult1 <= $signed({{24{bot_line[1][7]}}, bot_line[1]})
-               * $signed({{24{weight[7][7]}},  weight[7]});
-        part_mult2 <= $signed({{24{bot_line[2][7]}}, bot_line[2]})
-               * $signed({{24{weight[8][7]}},  weight[8]});
+        part_mult0 <= $signed({{24{top_line[0][7]}}, top_line[0]}) * $signed({{24{weight[0][7]}}, weight[0]});
+        part_mult1 <= $signed({{24{top_line[1][7]}}, top_line[1]}) * $signed({{24{weight[1][7]}}, weight[1]});
+        part_mult2 <= $signed({{24{top_line[2][7]}}, top_line[2]}) * $signed({{24{weight[2][7]}}, weight[2]});
 
-        part_mult3 <= $signed({{24{mid_line[0][7]}},  mid_line[0]})
-               * $signed({{24{weight[3][7]}},  weight[3]});
-        part_mult4 <= $signed({{24{mid_line[1][7]}},  mid_line[1]})
-               * $signed({{24{weight[4][7]}},  weight[4]});
-        part_mult5 <= $signed({{24{mid_line[2][7]}},  mid_line[2]})
-               * $signed({{24{weight[5][7]}},  weight[5]});
+        part_mult3 <= $signed({{24{mid_line[0][7]}}, mid_line[0]}) * $signed({{24{weight[3][7]}}, weight[3]});
+        part_mult4 <= $signed({{24{mid_line[1][7]}}, mid_line[1]}) * $signed({{24{weight[4][7]}}, weight[4]});
+        part_mult5 <= $signed({{24{mid_line[2][7]}}, mid_line[2]}) * $signed({{24{weight[5][7]}}, weight[5]});
 
-        part_mult6 <= $signed({{24{top_line[0][7]}},  top_line[0]})
-               * $signed({{24{weight[0][7]}},  weight[0]});
-        part_mult7 <= $signed({{24{top_line[1][7]}},  top_line[1]})
-               * $signed({{24{weight[1][7]}},  weight[1]});
-        part_mult8 <= $signed({{24{top_line[2][7]}},  top_line[2]})
-               * $signed({{24{weight[2][7]}},  weight[2]});
+        part_mult6 <= $signed({{24{bot_line[0][7]}}, bot_line[0]}) * $signed({{24{weight[6][7]}}, weight[6]});
+        part_mult7 <= $signed({{24{bot_line[1][7]}}, bot_line[1]}) * $signed({{24{weight[7][7]}}, weight[7]});
+        part_mult8 <= $signed({{24{bot_line[2][7]}}, bot_line[2]}) * $signed({{24{weight[8][7]}}, weight[8]});
 
         partial1_add1 <= part_mult0 + part_mult1;
         partial1_add2 <= part_mult2 + part_mult3;
@@ -310,5 +301,7 @@ always_ff @(posedge clock) begin
     end
 end
 
-assign mac_out = acc; /// ReLu activation function
+// Add ReLU activation
+assign mac_out = (acc > 0) ? acc : 0;
+
 endmodule
