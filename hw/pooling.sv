@@ -208,7 +208,7 @@ always_ff @(posedge clock) begin
     end
 end
 
-assign pooled_out = (comparison3 > 127)? 127 : (comparison3 < -128)? -128 : comparison3[7:0];
+assign pooled_out =comparison3;
 
 endmodule
 

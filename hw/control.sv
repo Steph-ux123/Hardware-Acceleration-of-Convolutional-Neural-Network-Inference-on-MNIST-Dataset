@@ -22,7 +22,7 @@ module control
 
     // ------------ conv ->  Pool handshake debug
     output logic conv_valid_out, // valid signal to pool layer
-    output logic signed [19:0] mac_out, // convolution output to the pool layer
+    output logic signed [31:0] mac_out, // convolution output to the pool layer
     output logic pool_valid_out,
     output logic signed [7:0] pooled_out,
     output logic [16:0] counter_dbg
