@@ -11,7 +11,7 @@ module dense(
     output logic [3:0] times_out
 );
 
-logic signed [17:0] mult;
+logic signed [31:0] mult;
 logic signed [31:0] sum;
 
 logic [10:0] count;
@@ -29,7 +29,7 @@ always_ff @(posedge clock) begin
         sum <= mult;
     end
     else if (enable) begin
-        mult <= (data_in +128) * weight;
+        mult <= $signed({{23{data_in[7]}}, data_in}+128) * $signed({{24{weight[7]}}, weight});
         sum <=  sum + mult;
     end 
     else begin
@@ -58,7 +58,7 @@ always_ff @(posedge clock) begin
     end
 end
 
-assign output_data =  ((count == 2029) && (times < 10)) ? sum >>> 7 : 0;
+assign output_data =  ((count == 2029) && (times < 10)) ? (((3*sum) >>> 9)-128) : 0;
 assign dense_valid = ((count == 2029) && (times < 10)) ? 1 : 0;
 assign times_out = times;
 
