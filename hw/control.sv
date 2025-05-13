@@ -9,56 +9,36 @@ module control
 //--------------Software interface  ---------------
     input logic clock,
     input logic reset,
-    input logic start,
     
     //----------- image data ----------------------
     input logic image_load_done,
     input logic image_data,
+    input logic image_write_en,
+    input logic [9:0] img_wr_addr,
 
-    output logic pool_valid_out,
-    output logic signed [7:0] pooled_out,
-
-    input logic signed [7:0] dense_in,
-    input logic dense_start,
-
-    output logic signed [2045:0] dense_data,
-    output logic dense_valid,
-
-//--------- image memory interface (read-only) -----
-    //output logic image_write_en_out,
-    //output logic [11:0] img_wr_addr_out,
-    //output logic img_data_out,
-
-    //output logic [9:0] rd_img_addr,
-    output logic img_en_dbg,
-    //input logic rd_img_data,
-//--------- weight memory interface (read only)  -----
-    output logic [6:0] rd_wgt_addr,
-    output logic wgt_en_dbg,
-    input logic signed [7:0] rd_wgt_data,
-//------------ dense weights memory interface (read only) ---
-    input logic signed [7:0] dense_weight,
-    output logic [14:0] dense_wgt_addr,
-    output logic dense_wgt_en,
+    input logic [3:0] dense_address,
+    output logic signed [31:0] dense_output,
+    output logic dense_done,
 
     // ------------ conv ->  Pool handshake debug
     output logic conv_valid_out, // valid signal to pool layer
-    output logic signed [7:0] mac_out, // convolution output to the pool layer
+    output logic signed [31:0] mac_out, // convolution output to the pool layer
+    output logic pool_valid_out,
+    output logic signed [7:0] pooled_out,
+    output logic [16:0] counter_dbg
+
     // conv layer debug
-    output logic [WORD-1:0] mem0_out [0:HOR-1],
+   /* output logic [WORD-1:0] mem0_out [0:HOR-1],
     output logic [WORD-1:0] mem1_out [0:HOR-1],
     output logic [WORD-1:0] mem2_out [0:HOR-1],
     output logic [WORD-1:0] mem3_out [0:HOR-1],
     output logic [WORD-1:0] top_line_out [0:2],
     output logic [WORD-1:0] mid_line_out [0:2],
-    output logic [WORD-1:0] bot_line_out [0:2],
+    output logic [WORD-1:0] bot_line_out [0:2],*/
     // pool layer debug
-    output logic signed [7:0] top_line_pool [0:1],
-    output logic signed [7:0] mid_line_pool [0:1],
-    output logic [16:0] counter_dbg,
-    output logic [4:0] hcount_in_dbg,
-    output logic [4:0] hcount,
-    output logic [4:0] pool_h_count_out    
+   // output logic signed [7:0] top_line_pool [0:1],
+   // output logic signed [7:0] mid_line_pool [0:1],
+   // output logic [4:0] hcount, 
 );
 
 // ----------------- Internal signal ---------------------
@@ -66,44 +46,33 @@ logic [6:0] wgt_offset;
 logic rd_img_en; // enable signal to convolution module
 logic rd_wgt_en; // enable signal to convolution module
 logic [4:0] hcount_in;
-logic [16:0] counter;
+logic [9:0] counter;
 logic count_trig;
 logic conv_valid;
 logic dense_en;
+logic [3:0] times_out;
+logic [14:0] dense_wgt_addr;
+logic signed [7:0] dense_weight;
+logic [6:0] rd_wgt_addr;
+logic signed [7:0] rd_wgt_data;
+logic signed [7:0] pooled;
+logic signed [7:0] dense_in;
+logic dense_valid;
+logic signed [31:0] dense_data;
+logic signed [7:0] bias;
+logic signed [7:0] dense_bias;
 
+assign pooled_out = pooled;
 
-typedef enum logic [2:0] { S_IDLE, S_LOAD, S_COMPUTE, S_OFFSET, S_PAUSE, S_DENSE} state_t;
+typedef enum logic [2:0] { S_LOAD, S_COMPUTE, S_OFFSET, S_PAUSE, S_DENSE, S_DONE} state_t;
 state_t current_state, next_state;
 
 assign conv_valid_out = conv_valid;
-assign img_en_dbg = rd_img_en;
-assign wgt_en_dbg = rd_wgt_en;
 assign counter_dbg =counter;
-assign hcount_in_dbg = hcount_in;
-assign dense_wgt_en = dense_en;
 
 // ----------------- Write logic for image data from software into hardware --------
-logic image_write_en;
-logic [9:0] im_wr_addr;
-logic image_write_en_out;
-logic [9:0] img_wr_addr_out;
-logic img_data_out;
-
 logic [9:0] rd_img_addr;
 logic rd_img_data;
-
-assign image_write_en_out = image_write_en;
-assign img_wr_addr_out = im_wr_addr;
-assign img_data_out = image_data;
-
-always_ff @(posedge clock) begin
-    if(reset) begin
-        im_wr_addr <= 0;
-    end
-    else if (image_write_en && ~image_load_done) begin
-        im_wr_addr <=  im_wr_addr +1;
-    end
-end
 
 //----------------------------- Pooling layer h_count ------------------------------
 logic [4:0] pool_h_count;
@@ -116,8 +85,6 @@ always_ff @(posedge clock) begin
     end
 end
 
-assign pool_h_count_out = pool_h_count;
-
 //-------------------------- Pool valid output-------------------- 
 
 logic pool_valid;
@@ -127,6 +94,17 @@ logic in_all ;
 logic [4:0] phase; 
 logic [5:0] row_offset;
 logic [3:0] row_index;
+
+// ----------------Pooling address to Pool_out_mem.sv -----------------------------------
+logic [11:0] pool_mem_addr;
+always_ff @(posedge clock) begin
+    if(reset) begin
+        pool_mem_addr <= 0;
+    end
+    else if (pool_valid) begin
+        pool_mem_addr <= pool_mem_addr +1;
+    end
+end
 
 ///--------------- Start trigger for FSM ot move out of IDLE state -----------------------
 always_ff @(posedge clock) begin
@@ -159,6 +137,16 @@ always_ff @(posedge clock) begin
     end
 end
 
+logic [3:0] bias_addr;
+always_ff @(posedge clock) begin
+    if(reset) begin
+        bias_addr <= '0;
+    end
+    else if (current_state == S_OFFSET) begin
+        bias_addr <= bias_addr + 1;
+    end
+end
+
 ///--------------- Dense Weight logic ---------------------------------------
 always_ff @(posedge clock) begin
     if(reset) begin
@@ -169,29 +157,64 @@ always_ff @(posedge clock) begin
     end
 end
 
+// ----------------- Reading from pooling Mem logic --------------------------
+logic [11:0] pool_rd;
+
+always_ff @(posedge clock) begin
+    if(reset) begin
+        pool_rd <= '0;
+    end
+    else if (next_state == S_DENSE || current_state == S_DENSE) begin
+        if (pool_rd <2027) begin
+            pool_rd <= pool_rd + 1;
+        end
+        else begin
+            pool_rd <= 0;
+        end
+    end
+end
+
+//--------------- Dense Writing to RAM --------------------------------------
+logic [4:0] dense_wr;
+
+always_ff @(posedge clock) begin
+    if(reset) begin
+        dense_wr <= 0;
+    end
+    else if (dense_valid) begin
+        dense_wr <= dense_wr + 1;
+    end
+end
+
+//---------------- Dense Bias Memory control -----------------------------
+
+logic [3:0] dense_b_addr;
+
+always_ff @(posedge clock) begin
+    if(reset) begin
+        dense_b_addr <= 0;
+    end
+    else if (dense_valid) begin
+        dense_b_addr <= dense_b_addr + 1;
+    end
+end
+
+
 /// ---------------------------- Control FSM -------------------------------------
 
 always_comb begin
     case (current_state)
-        S_IDLE: begin // Dormant idle state, Waiting for state signal
-            if(start) begin
-                next_state = S_LOAD;
-            end
-        end
-
         S_LOAD: begin
-            image_write_en = 1;
             if(image_load_done) begin
                 next_state = S_COMPUTE;
             end
         end
 
         S_COMPUTE: begin 
-            image_write_en = 0;
             rd_img_en = ((0 < counter) && (counter < 785)) ? 1 : 0;
             rd_img_addr = (counter < 784) ? counter : 0;
             rd_wgt_en = ((0 < counter) && (counter < 10)) ? 1 : 0;
-            rd_wgt_addr = (counter < 9) ? counter + wgt_offset : 0; 
+            rd_wgt_addr = (counter < 9) ? counter + wgt_offset : 9+wgt_offset; 
             hcount_in = (counter-1) % 28;
             // logic for convolution valid signal
                 delta = counter - 94;
@@ -213,18 +236,21 @@ always_comb begin
         end
 
         S_PAUSE : begin
-            if(dense_start) begin
                 next_state = S_DENSE;
-            end
         end
 
         S_DENSE : begin
             dense_en = 1;
+            next_state = (times_out < 10) ? S_DENSE : S_DONE;
         end
 
-        default: begin next_state= S_IDLE;
+        S_DONE: begin
+            dense_done = 1;
+        end
+
+        default: begin next_state= S_LOAD;
+        dense_done = 0;
         dense_en = 0;
-        image_write_en = 0;
         rd_img_en = 0;
         rd_img_addr = 0;
         rd_wgt_en = 0;
@@ -254,16 +280,18 @@ convolver conv(
     .weight_en(rd_wgt_en),
     .weight_in(rd_wgt_data),
     .mac_out(mac_out),
+    .pool_valid(pool_valid),
+    .bias(bias)
 
     // ------------------- OUTPUTS --------------------------------------------------------
-    .mem0_out(mem0_out),
+    /*.mem0_out(mem0_out),
     .mem1_out(mem1_out),
     .mem2_out(mem2_out),
     .mem3_out(mem3_out),
     .top_line_out(top_line_out),
     .mid_line_out(mid_line_out),
     .bot_line_out(bot_line_out),
-    .hcount(hcount)
+    .hcount(hcount)*/
 );
 
 // ------------------------- Pooling Layer  instation logic ----------------------------------
@@ -276,13 +304,17 @@ pooling pool(
     .hcount_in(pool_h_count),
 
     // ----------  OUTPUTS --------------------------------------------------------------------
-    .pooled_out(pooled_out),
-    .top_line_out(top_line_pool),
-    .mid_line_out(mid_line_pool)  
+    .pooled_out(pooled)
+    //.top_line_out(top_line_pool),
+   // .mid_line_out(mid_line_pool)  
 );
 
 // ------------------------ Dense Layer instantiation logic ----------------------
 
+
+always_comb begin
+    $display( dense_done, dense_address, dense_output);
+end
 dense dense1(
     // ------------ INPUTS -------------------------------------------------------
     .clock(clock),
@@ -294,18 +326,69 @@ dense dense1(
     // -------------- OUTPUTS -----------------------------------------------------
     .output_data(dense_data),
     .dense_valid(dense_valid),
-    .count_dbg()
+    .count_dbg(),
+    .times_out(times_out),
+    .dense_bias(dense_bias)
 );
 
-// ----------------------- Image Mem instantiation logic ----------------------------
+// ----------------------- Image  Pixel Mem instantiation logic ----------------------------
 image_mem image(
     .clk(clock),
-    .we_b(image_write_en_out),
-    .data_in_b(img_data_out),
-    .addr_b(img_wr_addr_out),
+    .we_b(image_write_en),
+    .data_in_b(image_data),
+    .addr_b(img_wr_addr),
 
     .addr_a(rd_img_addr),
     .data_out_a(rd_img_data)
+);
+
+// --------------------- Dense Weight Mem instatiaition logic -----------------------------------
+dense_mem dense(
+  .clk(clock),
+  .addr_a(dense_wgt_addr),
+  .data_out_a(dense_weight) 
+);
+
+// ---------------------- Conv Weight Mem instatiation logic -----------------------------------
+weight_mem weights(
+    .clk(clock),
+    .addr_a(rd_wgt_addr),
+    .data_out_a(rd_wgt_data)
+);
+
+// ----------------------  Pool out Mem instantiation logic -----------------------------------
+pool_out_mem pool_out(
+    .clk(clock),
+    .we_a(pool_valid),
+    .addr_a(pool_mem_addr),
+    .data_in_a(pooled),
+
+    .addr_b(pool_rd),
+    .data_out_b(dense_in)
+);
+
+// -------------------- Dense out Mem instantiation logic ---------------------------------------
+dense_out_mem dense_out(
+    .clk(clock),
+    .we_a(dense_valid),
+    .addr_a(dense_wr),
+    .data_in_a(dense_data),
+
+    .addr_b(dense_address),
+    .data_out_b(dense_output)
+);
+
+// --------------------- Conv Bias mem instatiation logic ------------------------------------------------
+Cbias_mem cbias_mem1(
+    .clk(clock),
+    .addr_a(bias_addr),
+    .data_out_a(bias)
+);
+
+Dbias_mem dbias_mem1(
+    .clk(clock),
+    .addr_a(dense_b_addr),
+    .data_out_a(dense_bias)
 );
 
 

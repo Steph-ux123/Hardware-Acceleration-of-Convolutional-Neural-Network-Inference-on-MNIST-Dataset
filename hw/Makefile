@@ -37,7 +37,7 @@
 ######################################################
 
 # this is a global clock period variable used in the tcl script and referenced in testbenches
-export CLOCK_PERIOD = 10000.0
+export CLOCK_PERIOD = 10.0
 
 # the Verilog Compiler command and arguments
 VCS = SW_VCS=2020.12-SP2-1 vcs -sverilog +vc -Mupdate -line -full64 -kdb -lca -nc \
@@ -77,7 +77,11 @@ SOURCES     = control.sv\
 			  image_mem.sv\
 			  pooling.sv\
 			  dense.sv\
-			  dense_mem.sv
+			  dense_mem.sv\
+			  pool_out_mem.sv\
+			  dense_out_mem.sv\
+			  conv_bias.sv\
+			  dense_bias.sv
 SYNTH_FILES = control.vg # P1 NOTE: synthesis is not tested in project 1
 MODULE_TOP  = control
 
