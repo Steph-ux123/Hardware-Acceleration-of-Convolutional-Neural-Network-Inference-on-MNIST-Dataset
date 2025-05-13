@@ -67,54 +67,73 @@ int main() {
     return -1;
   }
 
-  /* Open image file and create image buffer */
+  /* Open image file */
   FILE *im_fp;
-  int image_buffer[IMAGE_SIZE];
-  char *image_path = "";
-  im_fp = fopen(image_path, "rb");
+  char *image_path = "../model/quartus_weights_mif/x_test.mem";
+  im_fp = fopen(image_path, "r");
   if (im_fp == NULL) {
     fprintf(stderr, "could not open %s\n", image_path);
     return -1;
   }
   
-  /* Create image word buffer */
-  uint32_t image_word = 0;
-  unint8_t image_byte = 0;
+  /* Initialize line buffer */
+  char line_buff [8];
   int pixel_count = 0;
 
-  /* run fread(), build image_word and send with ioctl */
+  /* run fgets(), build image_word and send with ioctl */
+  while (fgets(line_buff, sizeof(line_buff), im_fp) && pixel_count < IMAGE_SIZE) {
+    /* Create image word to be sent */
+    uint32_t image_word = 0;
+    
+    /* Get building blocks of image word */
+    uint8_t flag = (pixel_count == IMAGE_SIZE - 1) 1 ? 0;
+    uint16_t addr = pixel_count;
+    uint8_t pixel_data = (line_buff[0] == '1') 1 ? 0;
 
-  //3. POLL FOR DENSE DONE SIGNAL
+    /* Build image word */
+    image_word |= (flag & 0x1) << 11; // make sure flag is 1 bit, shift it left 11 bits, and then 'or' it with image_word
+    image_word |= (addr & 0x3ff) << 1;
+    image_word |= (pixel_data & 0x1);
+
+    /* Send image with ioctl */
+    ioctl(control_fd, CONTROL_WRITE_IMAGE, &vla);
+
+    pixel_count++;
+  }
+
+  fclose(im_fp);
+
+  // POLL FOR DENSE DONE SIGNAL
   uint32_t dense_done_status = 0; //at program start, initialize and set low
 
   while (1) {
-	// Error checking for ioctl call
-	if (read_dense_done_sig(&dense_done_status) != 0) {
-		perror("ioctl(CONTROL_READ_DENSE_DONE) failed");
-		return EXIT_FAILURE;
-	}
+    // Error checking for ioctl call
+    if (read_dense_done_sig(&dense_done_status) != 0) {
+      perror("ioctl(CONTROL_READ_DENSE_DONE) failed");
+      return EXIT_FAILURE;
+    }
 
-	//when sig high, break out of loop
-	if (dense_done_status == 1) {
-		break;
-	}
-	usleep(50000); //wait 50ms
+    // when sig high, break out of loop
+    if (dense_done_status == 1) {
+      break;
+    }
+    usleep(10000); // wait 10ms
   }
 
-  //3.5 -- SEND ADDRESS TRIGGER_DENSE_ADDRESSES
+  // SEND ADDRESS TRIGGER_DENSE_ADDRESSES
   ioctl(control_fd, CONTROL_TRIGGER_DENSE_ADDR, &vla);
 
-  //4. READ OUT DENSE OUTPUTS
+  // READ OUT DENSE OUTPUTS
   if (read_dense_outputs(&dense_outputs) != 0) {
-	perror("ioctl(CONTROL_READ_DENSE_DATA) failed");
-	return EXIT_FAILURE;
+    perror("ioctl(CONTROL_READ_DENSE_DATA) failed");
+    return EXIT_FAILURE;
   } else {
-	for (int i = 0; i < 10; i++) {
-		printf("Dense output %d: %u\n", i, dense_outputs[i]);
-	}
+    for (int i = 0; i < 10; i++) {
+      printf("Dense output %d: %u\n", i, dense_outputs[i]);
+    }
   }
 
-  //5. CLOSE DEVICE KERNEL DRIVER || PROGRAM EXIT (CLOSE(control_fd))?
+  // CLOSE DEVICE KERNEL DRIVER || PROGRAM EXIT (CLOSE(control_fd))?
   printf("Control Userspace program terminating\n");
   return EXIT_SUCCESS;
 }
