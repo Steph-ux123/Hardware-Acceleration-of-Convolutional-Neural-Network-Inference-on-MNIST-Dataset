@@ -1,40 +1,40 @@
-Dense layer output: -12657
+Dense layer output: -5007
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -6109
+Dense layer output: -6966
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -2294
+Dense layer output: -37
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -5749
+Dense layer output: -3106
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -9562
+Dense layer output: -1725
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -2375
+Dense layer output: -3414
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -9280
+Dense layer output: -4543
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -8757
+Dense layer output: -3253
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -11137
+Dense layer output: -3794
 Dense layer valid: 1
 ---------------------------------
  
-Dense layer output: -13215
+Dense layer output: -7792
 Dense layer valid: 1
 ---------------------------------
  
