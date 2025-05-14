@@ -119,7 +119,7 @@ always_ff @(posedge clock) begin
 end
 
 always_ff @( posedge clock ) begin 
-    if (reset || (next_state == S_OFFSET)) begin
+    if (reset || (next_state == S_OFFSET && current_state == S_COMPUTE)) begin // on transition from S_COMPUTE to S_OFFSET
         counter <= 0;
     end
     else if (count_trig) begin
@@ -132,7 +132,7 @@ always_ff @(posedge clock) begin
     if(reset) begin
         wgt_offset <= 0;
     end
-    else if (current_state == S_OFFSET) begin
+    else if (current_state == S_OFFSET && next_state == S_COMPUTE) begin //increment on transition from S_COMPUTE TO S_OFFSET
         wgt_offset <= wgt_offset + 9;
     end
 end
@@ -142,7 +142,7 @@ always_ff @(posedge clock) begin
     if(reset) begin
         bias_addr <= '0;
     end
-    else if (current_state == S_OFFSET) begin
+    else if (current_state == S_OFFSET && next_state == S_COMPUTE) begin //increment on transition from S_COMPUTE TO S_OFFSET
         bias_addr <= bias_addr + 1;
     end
 end
@@ -221,6 +221,12 @@ always_comb begin
     dense_en = 0;
     dense_done = 0;
 
+    delta = 0;
+    in_all = 0;
+    phase = 0;
+    row_offset = 0;
+    row_index = 0;
+
     case (current_state)
         S_LOAD: begin
             if(image_load_done) begin
@@ -234,11 +240,11 @@ always_comb begin
             rd_img_addr = (counter < 784) ? counter : 0;
             rd_wgt_en = ((0 < counter) && (counter < 10)) ? 1 : 0;
             rd_wgt_addr = (counter < 9) ? counter + wgt_offset : 9+wgt_offset; 
-            hcount_in = (counter-1) % 28;
+            hcount_in = (counter > 0) ? (counter-1) % 28 : 0;
             // logic for convolution valid signal
                 delta = counter - 94;
                 in_all = (counter >= 94) && (counter < 822);
-                phase = delta % 28;
+                phase = (counter >= 94) ? (delta % 28) : 0;
             conv_valid = in_all && (phase < 26);
             // logic for pooling valid signal
                 row_offset = (counter >= 183) ? ((counter - 183) % 56): '0;
@@ -286,9 +292,17 @@ end
 
 //--------------------- FSM update state logic --------------------------------
 always_ff @(posedge clock) begin
-    current_state <=  next_state;
+    if (reset) begin
+        current_state <= S_LOAD;
+    end
+    else begin
+        current_state <= next_state;
+    end
 end
 
+always_comb begin
+    $display("Weight Addr: %0d, Weight_en: %0d, weight_in: %0d", rd_wgt_addr, rd_wgt_en, rd_wgt_data);
+end
 // ------------------ Convolution Layer instatiation logic -----------------------------
 convolver conv(
     // -------------------- INPUTS -------------------------------------------------------
@@ -342,13 +356,13 @@ dense dense1(
     .data_in(dense_in),
     .weight(dense_weight),
     .enable(dense_en),
+    .dense_bias(dense_bias)
 
     // -------------- OUTPUTS -----------------------------------------------------
     .output_data(dense_data),
     .dense_valid(dense_valid),
     .count_dbg(),
     .times_out(times_out),
-    .dense_bias(dense_bias)
 );
 
 // ----------------------- Image  Pixel Mem instantiation logic ----------------------------

@@ -43,7 +43,7 @@ assign mem2_out = mem2;
 assign mem3_out = mem3;
 
 logic[1:0] current_write;
-logic [WORD-1:0] out0,out1,out2;
+logic signed [WORD-1:0] out0,out1,out2;
 logic valid;
 
 always_ff @(posedge clock) begin
@@ -213,6 +213,9 @@ always_ff @(posedge clock) begin
         weight_add <= (weight_add +1) % 9;
     end
 end
+/*always_comb begin
+$display("Weight_Add: %0d, Weight_in:%0d, Weight_en: %0d", weight_add, weight_in, weight_en);
+end*/
 
 assign top_line_out =top_line;
 assign mid_line_out = mid_line;
@@ -307,7 +310,7 @@ always_ff @(posedge clock) begin
     $fdisplay(fd," First stage of adder tree: %0d, %0d, %0d, %0d",partial1_add1,partial1_add2,partial1_add3,partial1_add4);
     $fdisplay(fd,"Second stage of adder tree: %0d, %0d", partial2_add1, partial2_add2);
     $fdisplay(fd,"Third Stage of adder tree: %0d", partial3_add1);
-    $fdisplay(fd, " Final acc value: %0d", mac_out);
+    $fdisplay(fd, " Final acc value: %0d", acc);
     $fdisplay(fd,"                ");
 end
 
