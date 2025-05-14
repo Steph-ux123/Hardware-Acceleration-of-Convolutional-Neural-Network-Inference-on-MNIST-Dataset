@@ -33,7 +33,7 @@ always_comb begin
             4'h8 : readdata = dense_data;
             4'h9 : readdata = dense_data;
             4'hF : readdata = {31'b0, dense_done};
-            default: readdata = dense_data
+            default: readdata = dense_data;
         endcase
     end
 end
