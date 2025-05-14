@@ -248,8 +248,8 @@ always_comb begin
                 phase = (counter >= 94) ? (delta % 28) : 0;
             conv_valid = in_all && (phase < 26);
             // logic for pooling valid signal
-                row_offset = (counter >= 183) ? ((counter - 183) % 56): '0;
-                row_index  = (counter >= 183) ? ((counter - 183) / 56): '0;
+                row_offset = (counter >= 183) ? ((counter - 183) % 56): 6'b0;
+                row_index  = (counter >= 183) ? ((counter - 183) / 56): 4'b0;
             pool_valid = (counter >= 183) ? ( (row_index < 13)&& (row_offset < 26) && ((row_offset % 2) == 0)): 1'b0;
 
             next_state = (counter == 879) ? S_OFFSET : S_COMPUTE;
@@ -301,9 +301,12 @@ always_ff @(posedge clock) begin
     end
 end
 
+/*
 always_comb begin
     $display("Weight Addr: %0d, Weight_en: %0d, weight_in: %0d", rd_wgt_addr, rd_wgt_en, rd_wgt_data);
 end
+*/
+
 // ------------------ Convolution Layer instatiation logic -----------------------------
 convolver conv(
     // -------------------- INPUTS -------------------------------------------------------
@@ -346,10 +349,12 @@ pooling pool(
 
 // ------------------------ Dense Layer instantiation logic ----------------------
 
-
+/*
 always_comb begin
     $display( dense_done, dense_address, dense_output);
 end
+*/
+
 dense dense1(
     // ------------ INPUTS -------------------------------------------------------
     .clock(clock),
