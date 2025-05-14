@@ -25,14 +25,6 @@
          type = "int";
       }
    }
-   element soc_system
-   {
-      datum _originalDeviceFamily
-      {
-         value = "Cyclone V";
-         type = "String";
-      }
-   }
    element topmnist_0
    {
       datum _sortIndex
