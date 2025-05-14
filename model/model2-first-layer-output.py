@@ -35,6 +35,14 @@ img0_q = np.clip(
 ).astype(np.int8)
 feat_interp.set_tensor(in_info["index"], img0_q)
 
+out_dir = pathlib.Path("first_layer_output")
+out_dir.mkdir(exist_ok=True)
+
+fname = out_dir / f"adjusted_input"
+with open(fname, "w") as f:
+	for val in img0_q:
+		f.write(f"{val}")
+
 print(y_test[0:1])
 print(f"in_scale: {in_scale}")
 print(f"in_zp: {in_zp}")
@@ -59,9 +67,6 @@ conv1_f = (conv1_q.astype(np.float32) - c_zp) * c_scale
 #print(conv1_i[0,:,:,:])
 #print(conv1_f[0,:,:,:])
 #print(conv1_f[0, :5, :5, 0])
-
-out_dir = pathlib.Path("first_layer_output")
-out_dir.mkdir(exist_ok=True)
 
 for filter in range(12):
 	quantized_filter = conv1_i[0,:,:,filter]
