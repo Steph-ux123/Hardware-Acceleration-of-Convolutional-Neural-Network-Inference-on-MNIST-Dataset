@@ -211,7 +211,7 @@ end*/
 always_comb begin
     // default values
     next_state = current_state;
-    rd_img_en = 0
+    rd_img_en = 0;
     rd_img_addr = 0;
     rd_wgt_en = 0;
     rd_wgt_addr = 0;
@@ -226,7 +226,8 @@ always_comb begin
             if(image_load_done) begin
                 next_state = S_COMPUTE;
             end
-        end else begin
+        end 
+        else begin
             next_state = S_LOAD; // stay in S_load
         end
 
