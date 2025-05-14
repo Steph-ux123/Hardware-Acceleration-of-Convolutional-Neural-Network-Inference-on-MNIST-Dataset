@@ -41,6 +41,7 @@ int read_dense_done_sig(uint32_t *dense_done_status) {
 }
 
 int trigger_dense_addr(void) {
+  control_arg_t vla;
 	if (ioctl(control_fd, CONTROL_TRIGGER_DENSE_ADDR, &vla)) {
 		perror("ioctl(CONTROL_TRIGGER_DENSE_ADDR) failed");
 		return -1;
@@ -133,7 +134,7 @@ int main() {
   }
 
   // READ OUT DENSE OUTPUTS
-  if (read_dense_outputs(&dense_outputs) != 0) {
+  if (read_dense_outputs(dense_outputs) != 0) {
     perror("ioctl(CONTROL_READ_DENSE_DATA) failed");
     return EXIT_FAILURE;
   } else {

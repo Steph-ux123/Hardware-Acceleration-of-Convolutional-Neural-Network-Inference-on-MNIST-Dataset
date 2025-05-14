@@ -2,6 +2,7 @@
 #define _CONTROL_H
 
 #include <linux/ioctl.h>
+#include <stdint.h>
 
 typedef struct {
   uint32_t dense_data [10];
