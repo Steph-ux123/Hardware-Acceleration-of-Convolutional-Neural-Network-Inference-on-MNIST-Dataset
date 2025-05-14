@@ -1,0 +1,21 @@
+-- begin_signature
+-- Dbias_mem
+-- end_signature
+WIDTH=8;
+DEPTH=10;
+
+ADDRESS_RADIX=UNS;
+DATA_RADIX=BIN;
+
+CONTENT BEGIN
+	9 :	00000011;
+	8 :	01101100;
+	7 :	11001001;
+	6 :	10000010;
+	5 :	01011111;
+	4 :	11011101;
+	3 :	11011001;
+	2 :	10001011;
+	1 :	01001011;
+	0 :	00111101;
+END;
