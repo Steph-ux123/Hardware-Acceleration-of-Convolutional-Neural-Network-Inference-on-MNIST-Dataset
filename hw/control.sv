@@ -209,6 +209,17 @@ end*/
 /// ---------------------------- Control FSM -------------------------------------
 
 always_comb begin
+    // default values
+    next_state = current_state;
+    rd_img_en = 0
+    rd_img_addr = 0;
+    rd_wgt_en = 0;
+    rd_wgt_addr = 0;
+    hcount_in = 0;
+    conv_valid = 0;
+    pool_valid = 0;
+    dense_en = 0;
+    dense_done = 0;
     case (current_state)
         S_LOAD: begin
             if(image_load_done) begin
