@@ -226,9 +226,6 @@ always_comb begin
             if(image_load_done) begin
                 next_state = S_COMPUTE;
             end
-        end 
-        else begin
-            next_state = S_LOAD; // stay in S_load
         end
 
 
