@@ -17,7 +17,7 @@ logic load_done;
 always_comb begin
      if (reset) begin
         readdata = 0;
-     end 
+     end
      else if (chipselect &&  ~write) begin
        case (address)
 	    4'h0 : readdata = dense_data;
@@ -31,6 +31,7 @@ always_comb begin
         4'h8 : readdata = dense_data;
         4'h9 : readdata = dense_data;
         4'h15 :readdata = {31'b0, dense_done};
+		default: readdata = dense_data
        endcase
      end
 end
