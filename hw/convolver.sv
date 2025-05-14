@@ -166,11 +166,7 @@ logic [ADDR_W-1:0] hcount_out;
 logic signed[7:0] pixel;
 
 assign pixel = (pixel_data_in) ? 127: -128;
-integer fd;
-assign fd = $fopen(" image pixel with zero point", "w");
-always_ff @(posedge clock) begin
-	$fdisplay(fd, pixel);
-end
+
 /////////////////////////////////
 
 Line_Buff lb(
@@ -301,7 +297,19 @@ always_ff @(posedge clock) begin
     end
 end
 
+integer fd;
+assign fd = $fopen("internals_conv.txt", "w");
+always_ff @(posedge clock) begin
+    $fdisplay(fd,"Multiplications: %0d, %0d, %0d, %0d, %0d, %0d, %0d, %0d, %0d", 
+    part_mult0,part_mult1,part_mult2,part_mult3,part_mult4,part_mult5,part_mult6,part_mult7,part_mult8);
+    $fdisplay(fd," First stage of adder tree: %0d, %0d, %0d, %0d",partial1_add1,partial1_add2,partial1_add3,partial1_add4);
+    $fdisplay(fd,"Second stage of adder tree: %0d, %0d", partial2_add1, partial2_add2);
+    $fdisplay(fd,"Third Stage of adder tree: %0d", partial3_add1);
+    $fdisplay(fd, " Final acc value: %0d", acc);
+    $fdisplay(fd,"                ");
+end
+
 // Add ReLU activation
-assign mac_out = (acc > 0) ? acc : 0;
+assign mac_out = (acc > 0) ? acc-128 : -128;
 
 endmodule

@@ -203,7 +203,7 @@ always_ff @(posedge clock) begin
     else begin
         comparison1 <= (mid_line[1] > mid_line[0]) ? mid_line[1] : mid_line[0];
         comparison2 <= (top_line[1] > top_line[0]) ? top_line[1] : top_line[0];
-        comparison3 <= (comparison1 > comparison2) ? (((11*comparison1) >>> 10) -128) : (((11*comparison2) >>> 10)-128);
+        comparison3 <= (comparison1 > comparison2) ? (((11*comparison1) >>> 10)) : (((11*comparison2) >>> 10));
         
     end
 end
