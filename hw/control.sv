@@ -274,7 +274,9 @@ end
 always_ff @(posedge clock) begin
     current_state <=  next_state;
 end
-
+always_comb begin
+    $display("Weight Addr: %0d, Weight_en: %0d, weight_in: %0d", rd_wgt_addr, rd_wgt_en, rd_wgt_data);
+end
 // ------------------ Convolution Layer instatiation logic -----------------------------
 convolver conv(
     // -------------------- INPUTS -------------------------------------------------------
