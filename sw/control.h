@@ -7,9 +7,9 @@
 typedef unsigned int uint32_t;
 
 typedef struct {
-  u32 dense_data [10];
-  u32 image_data;
-  u32 dense_done_f;
+  uint32_t dense_data [10];
+  uint32_t image_data;
+  uint32_t dense_done_f;
 } control_arg_t;
 
 #define CONTROL_MAGIC 'q'
