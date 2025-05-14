@@ -90,7 +90,7 @@ end
 logic pool_valid;
 assign pool_valid_out = pool_valid;
 logic signed [15:0] delta;
-logic in_all ;
+logic in_all;
 logic [4:0] phase; 
 logic [5:0] row_offset;
 logic [3:0] row_index;
@@ -220,12 +220,16 @@ always_comb begin
     pool_valid = 0;
     dense_en = 0;
     dense_done = 0;
+
     case (current_state)
         S_LOAD: begin
             if(image_load_done) begin
                 next_state = S_COMPUTE;
             end
+        end else begin
+            next_state = S_LOAD; // stay in S_load
         end
+
 
         S_COMPUTE: begin 
             rd_img_en = ((0 < counter) && (counter < 785)) ? 1 : 0;
@@ -263,6 +267,7 @@ always_comb begin
 
         S_DONE: begin
             dense_done = 1;
+            next_state = S_DONE; //^^CAN ALSO BE S_LOAD, S_DONE ASSUMING ONE IMAGE?
         end
 
         default: begin next_state= S_LOAD;
