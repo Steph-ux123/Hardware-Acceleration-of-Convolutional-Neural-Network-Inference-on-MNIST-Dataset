@@ -161,9 +161,9 @@ int main() {
   }
 
   // Calculate the difference in milliseconds
-  total_milliseconds = (end_ts.tv_sec - start_ts.tv_sec) * 1000.0;       // Convert seconds to milliseconds
-  total_milliseconds += (end_ts.tv_nsec - start_ts.tv_nsec) / 1000000.0; // Convert nanoseconds to milliseconds and add
-  printf("Runtime: %.3f milliseconds\n", total_milliseconds);
+  total_ms = (end_ts.tv_sec - start_ts.tv_sec) * 1000.0;       // Convert secs to ms
+  total_ms += (end_ts.tv_nsec - start_ts.tv_nsec) / 1000000.0; // Convert ns to ms and add
+  printf("Runtime: %.3f ms\n", total_ms);
   
   if (close(control_fd) == -1) {
     perror("Failed to close /dev/control");
