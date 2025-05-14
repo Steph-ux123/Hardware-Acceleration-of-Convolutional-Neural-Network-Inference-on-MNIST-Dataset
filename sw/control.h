@@ -1,14 +1,24 @@
 #ifndef _CONTROL_H
 #define _CONTROL_H
 
-#include <linux/ioctl.h>
-#include <linux/types.h>
+#ifdef __KERNEL__
+  #include <linux/ioctl.h>
+  #include <linux/types.h>
 
-typedef struct {
-  u32 dense_data [10];
-  u32 image_data;
-  u32 dense_done_f;
-} control_arg_t;
+  typedef struct {
+    u32 dense_data [10];
+    u32 image_data;
+    u32 dense_done_f;
+  } control_arg_t;
+#else
+  #include <stdint.h>
+  
+  typedef struct {
+    u32 dense_data [10];
+    u32 image_data;
+    u32 dense_done_f;
+  } control_arg_t;
+#endif
 
 #define CONTROL_MAGIC 'q'
 
