@@ -300,12 +300,14 @@ end
 integer fd;
 assign fd = $fopen("internals_conv.txt", "w");
 always_ff @(posedge clock) begin
+    $fdisplay(fd,"Inputs: %0d, %0d, %0d, %0d, %0d, %0d, %0d, %0d, %0d",
+    top_line[0],top_line[1],top_line[2],mid_line[0], mid_line[1],mid_line[2], bot_line[0],bot_line[1], bot_line[2]);
     $fdisplay(fd,"Multiplications: %0d, %0d, %0d, %0d, %0d, %0d, %0d, %0d, %0d", 
     part_mult0,part_mult1,part_mult2,part_mult3,part_mult4,part_mult5,part_mult6,part_mult7,part_mult8);
     $fdisplay(fd," First stage of adder tree: %0d, %0d, %0d, %0d",partial1_add1,partial1_add2,partial1_add3,partial1_add4);
     $fdisplay(fd,"Second stage of adder tree: %0d, %0d", partial2_add1, partial2_add2);
     $fdisplay(fd,"Third Stage of adder tree: %0d", partial3_add1);
-    $fdisplay(fd, " Final acc value: %0d", acc);
+    $fdisplay(fd, " Final acc value: %0d", mac_out);
     $fdisplay(fd,"                ");
 end
 
