@@ -5,11 +5,12 @@
 #include <linux/types.h>
 
 typedef unsigned int uint32_t;
+typedef int int32_t;
 
 typedef struct {
   uint32_t dense_data [10];
   uint32_t image_data;
-  uint32_t dense_done_f;
+  int32_t dense_done_f;
 } control_arg_t;
 
 #define CONTROL_MAGIC 'q'
