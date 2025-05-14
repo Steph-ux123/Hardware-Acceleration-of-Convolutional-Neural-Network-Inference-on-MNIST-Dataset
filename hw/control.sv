@@ -214,7 +214,8 @@ always_comb begin
     rd_img_en = 0;
     rd_img_addr = 0;
     rd_wgt_en = 0;
-    rd_wgt_addr = 0;
+    rd_wgt_addr = 0;'
+    
     hcount_in = 0;
     conv_valid = 0;
     pool_valid = 0;
@@ -356,13 +357,13 @@ dense dense1(
     .data_in(dense_in),
     .weight(dense_weight),
     .enable(dense_en),
-    .dense_bias(dense_bias)
+    .dense_bias(dense_bias),
 
     // -------------- OUTPUTS -----------------------------------------------------
     .output_data(dense_data),
     .dense_valid(dense_valid),
     .count_dbg(),
-    .times_out(times_out),
+    .times_out(times_out)
 );
 
 // ----------------------- Image  Pixel Mem instantiation logic ----------------------------
