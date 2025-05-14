@@ -300,6 +300,7 @@ always_ff @(posedge clock) begin
     end
 end
 
+/*
 integer fd;
 assign fd = $fopen("internals_conv.txt", "w");
 always_ff @(posedge clock) begin
@@ -313,6 +314,7 @@ always_ff @(posedge clock) begin
     $fdisplay(fd, " Final acc value: %0d", acc);
     $fdisplay(fd,"                ");
 end
+*/
 
 // Add ReLU activation
 assign mac_out = (acc > 0) ? acc-128 : -128;
