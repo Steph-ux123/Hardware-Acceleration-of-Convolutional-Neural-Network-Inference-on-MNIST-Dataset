@@ -62,7 +62,7 @@ int read_dense_outputs(uint32_t *dense_outputs) {
 int main() {
   control_arg_t vla;
   static const char filename[] = "/dev/control";
-  uint32_t dense_outputs[10];
+  int32_t dense_outputs[10];
 
   printf("Control Userspace program started\n");
 
