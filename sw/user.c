@@ -139,7 +139,7 @@ int main() {
     return EXIT_FAILURE;
   } else {
     for (int i = 0; i < 10; i++) {
-      printf("Dense output %d: %u\n", i, dense_outputs[i]);
+      printf("Dense output %d: %d\n", i, dense_outputs[i]);
     }
   }
 
