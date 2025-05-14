@@ -1,0 +1,11 @@
+Dense data: x
+Dense data: -181
+Dense data: -217
+Dense data: -122
+Dense data: -153
+Dense data: -153
+Dense data: -180
+Dense data: -163
+Dense data: -140
+Dense data: -171
+Dense data: -198

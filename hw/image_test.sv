@@ -170,7 +170,7 @@ initial begin
       if (i < 10) begin
         dense_address = i;
       end
-      $display("Dense data: %0d", dense_output);
+      $fdisplay(logfile,"Dense data: %0d", dense_output);
       @(negedge clock);
     end
     

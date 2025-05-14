@@ -60,7 +60,7 @@ always_ff @(posedge clock) begin
     end
 end
 
-assign output_data =  ((count == 2029) && (times < 10)) ? (((sum+dense_bias +32)>>>6)-128) : 0;
+assign output_data =  ((count == 2029) && (times < 10)) ? ((11*(sum+dense_bias +44)>>>15)-128) : 0;
 assign dense_valid = ((count == 2029) && (times < 10)) ? 1 : 0;
 assign times_out = times;
 

@@ -198,7 +198,13 @@ always_ff @(posedge clock) begin
         dense_b_addr <= dense_b_addr + 1;
     end
 end
-
+/*integer
+assign fd = $fopen(" image pixel with zero point", "w");
+always_ff @(posedge clock) begin
+    if(data_valid_in) begin
+	$fdisplay(fd, pixel);
+    end
+end*/
 
 /// ---------------------------- Control FSM -------------------------------------
 
