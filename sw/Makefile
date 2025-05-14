@@ -1,5 +1,7 @@
 ifneq (${KERNELRELEASE},)
 
+	EXTRA_CFLAGS += -std=gnu99
+
 # KERNELRELEASE defined: we are being compiled as part of the Kernel
         obj-m := control.o
 
