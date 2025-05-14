@@ -10,12 +10,14 @@
 #include <stdbool.h>
 #include <errno.h>
 
-#include "user.h" //header file
+#include "control.h" //header file
 
 #include <stdint.h>
 #include <stdlib.h>
 
 #define IMAGE_SIZE 784
+
+int control_fd;
 
 int load_image_data(uint32_t *image_data_word) {
 	control_arg_t vla;
@@ -58,8 +60,8 @@ int read_dense_outputs(uint32_t *dense_outputs) {
 
 int main() {
   control_arg_t vla;
-  int control_fd;
   static const char filename[] = "/dev/control";
+  uint32_t dense_outputs[10];
 
   printf("Control Userspace program started\n");
 
@@ -87,9 +89,9 @@ int main() {
     uint32_t image_word = 0;
     
     /* Get building blocks of image word */
-    uint8_t flag = (pixel_count == IMAGE_SIZE - 1) 1 ? 0;
+    uint8_t flag = (pixel_count == IMAGE_SIZE - 1) ? 1 : 0;
     uint16_t addr = pixel_count;
-    uint8_t pixel_data = (line_buff[0] == '1') 1 ? 0;
+    uint8_t pixel_data = (line_buff[0] == '1') ? 1 : 0;
 
     /* Build image word */
     image_word |= (flag & 0x1) << 11; // make sure flag is 1 bit, shift it left 11 bits, and then 'or' it with image_word
@@ -125,7 +127,7 @@ int main() {
   }
 
   // SEND ADDRESS TRIGGER_DENSE_ADDRESSES
-  if (trigger_dense_addr(&dense_outputs) != 0) {
+  if (trigger_dense_addr() != 0) {
     perror("ioctl(CONTROL_TRIGGER_DENSE_ADDR) failed");
     return EXIT_FAILURE;
   }
