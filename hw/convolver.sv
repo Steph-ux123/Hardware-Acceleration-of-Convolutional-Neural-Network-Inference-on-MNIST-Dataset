@@ -166,7 +166,11 @@ logic [ADDR_W-1:0] hcount_out;
 logic signed[7:0] pixel;
 
 assign pixel = (pixel_data_in) ? 127: -128;
-
+integer fd;
+assign fd = $fopen(" image pixel with zero point", "w");
+always_ff @(posedge clock) begin
+	$fdisplay(fd, pixel);
+end
 /////////////////////////////////
 
 Line_Buff lb(
