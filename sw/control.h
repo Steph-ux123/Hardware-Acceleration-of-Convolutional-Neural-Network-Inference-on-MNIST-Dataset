@@ -2,12 +2,12 @@
 #define _CONTROL_H
 
 #include <linux/ioctl.h>
-#include <stdint.h>
+#include <linux/types.h>
 
 typedef struct {
-  uint32_t dense_data [10];
-  uint32_t image_data;
-  uint32_t dense_done_f;
+  u32 dense_data [10];
+  u32 image_data;
+  u32 dense_done_f;
 } control_arg_t;
 
 #define CONTROL_MAGIC 'q'
