@@ -4,7 +4,7 @@
 #include <linux/ioctl.h>
 #include <linux/types.h>
 
-typedef unsigned int uint32_t
+typedef unsigned int uint32_t;
 
 typedef struct {
   u32 dense_data [10];
