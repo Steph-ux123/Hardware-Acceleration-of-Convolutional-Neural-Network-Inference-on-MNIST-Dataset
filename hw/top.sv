@@ -35,7 +35,7 @@ always_comb begin
        endcase
      end
 end
-always_ff @(posedge clock) begin
+always_ff @(posedge clk) begin
     if(reset) begin
         image_data <= 0;
         image_address <= 0;
@@ -58,6 +58,6 @@ control control1(
     .dense_done(dense_done),
     .dense_address(address),
     .dense_output(dense_data)
-)
+);
 
 endmodule
