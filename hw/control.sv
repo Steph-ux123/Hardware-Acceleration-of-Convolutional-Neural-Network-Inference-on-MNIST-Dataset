@@ -211,22 +211,22 @@ end*/
 always_comb begin
     // default values
     next_state = current_state;
-    rd_img_en = 0;
-    rd_img_addr = 0;
-    rd_wgt_en = 0;
-    rd_wgt_addr = 0;'
+    rd_img_en = 1'b0;
+    rd_img_addr = 10'b0;
+    rd_wgt_en = 1'b0;
+    rd_wgt_addr = 7'b0;
     
-    hcount_in = 0;
-    conv_valid = 0;
-    pool_valid = 0;
-    dense_en = 0;
-    dense_done = 0;
+    hcount_in = 5'b0;
+    conv_valid = 1'b0;
+    pool_valid = 1'b0;
+    dense_en = 1'b0;
+    dense_done = 1'b0;
 
-    delta = 0;
-    in_all = 0;
-    phase = 0;
-    row_offset = 0;
-    row_index = 0;
+    delta = 16'sd0;
+    in_all = 1'b0;
+    phase = 5'b0;
+    row_offset = 6'b0;
+    row_index = 4'b0;
 
     case (current_state)
         S_LOAD: begin
