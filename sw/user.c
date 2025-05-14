@@ -17,11 +17,6 @@
 
 #define IMAGE_SIZE 784
 
-int control_fd;
-//static const char *device_node = "/dev/control"; // As per DRIVER_NAME in original control.c 
-
-//^^function for wait_for_image_load ready(keep polling with while loop, return 0 on success)
-
 int load_image_data(uint32_t *image_data_word) {
 	control_arg_t vla;
 	vla.image_data = *image_data_word;
@@ -60,8 +55,6 @@ int read_dense_outputs(uint32_t *dense_outputs) {
 	memcpy(dense_outputs, vla.dense_data, sizeof(vla.dense_data));
 	return 0;
 }
-
-//static uint32_t create_image_data(int pixel)
 
 int main() {
   control_arg_t vla;
