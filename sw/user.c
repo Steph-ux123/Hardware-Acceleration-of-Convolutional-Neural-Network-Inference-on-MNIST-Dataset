@@ -14,6 +14,7 @@
 
 #include <stdint.h>
 #include <stdlib.h>
+#include <time.h>
 
 #define IMAGE_SIZE 784
 
@@ -64,7 +65,16 @@ int main() {
   static const char filename[] = "/dev/control";
   int32_t dense_outputs[10];
 
+  struct timespec start_ts, end_ts;
+  double total_ms;
+
   printf("Control Userspace program started\n");
+
+  // Get start time
+  if (clock_gettime(CLOCK_MONOTONIC, &start_ts) == -1) {
+    perror("clock_gettime start failed");
+    return EXIT_FAILURE;
+  }
 
   if ( (control_fd = open(filename, O_RDWR)) == -1 ) {
     fprintf(stderr, "could not open %s\n", filename);
@@ -141,6 +151,23 @@ int main() {
     for (int i = 0; i < 10; i++) {
       printf("Dense output %d: %d\n", i, dense_outputs[i]);
     }
+  }
+
+  // Get end time
+  if (clock_gettime(CLOCK_MONOTONIC, &end_ts) == -1) {
+    perror("clock_gettime end failed");
+    close(control_fd);
+    return EXIT_FAILURE;
+  }
+
+  // Calculate the difference in milliseconds
+  total_milliseconds = (end_ts.tv_sec - start_ts.tv_sec) * 1000.0;       // Convert seconds to milliseconds
+  total_milliseconds += (end_ts.tv_nsec - start_ts.tv_nsec) / 1000000.0; // Convert nanoseconds to milliseconds and add
+  printf("Runtime: %.3f milliseconds\n", total_milliseconds);
+  
+  if (close(control_fd) == -1) {
+    perror("Failed to close /dev/control");
+    // Potentially return EXIT_FAILURE or log, but program is ending anyway
   }
 
   // CLOSE DEVICE KERNEL DRIVER || PROGRAM EXIT (CLOSE(control_fd))?
